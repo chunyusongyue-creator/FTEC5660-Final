@@ -1,0 +1,4888 @@
+{
+ "company": "000333",
+ "company_name": "美的集团 Midea Group",
+ "unit": "CNY_thousand",
+ "history_years": [
+  2023,
+  2024,
+  2025
+ ],
+ "forecast_years": [
+  2027,
+  2028,
+  2029
+ ],
+ "historical": {
+  "statements": {
+   "2023": {
+    "filing": {
+     "filing_id": "22f4915d91ada74a37eab8d074aef4c15420f3b1a8b5f5bd5777c00f97d58b86",
+     "published_at": "2024-03-28",
+     "kind": "annual"
+    },
+    "values": {
+     "revenue": 372037280.0,
+     "cogs": -273481373.0,
+     "taxes_surcharges": -1816502.0,
+     "selling_expense": -34880875.0,
+     "admin_expense": -13476908.0,
+     "rd_expense": -14583311.0,
+     "finance_income": 3261656.0,
+     "operating_profit": 40317441.0,
+     "profit_before_tax": 40277163.0,
+     "income_tax": -6531811.0,
+     "net_profit": 33745352.0,
+     "net_profit_parent": 33719935.0,
+     "cash": 81673846.0,
+     "accounts_receivable": 32884739.0,
+     "inventory": 47339255.0,
+     "current_assets": 281320980.0,
+     "total_assets": 486038184.0,
+     "short_term_debt": 8819176.0,
+     "current_portion_lt_debt": 14457710.0,
+     "long_term_debt": 46138736.0,
+     "bonds_payable": 3217969.0,
+     "accounts_payable": 72530465.0,
+     "notes_payable": 21707608.0,
+     "contract_liabilities": 41765475.0,
+     "payroll_payable": 9076027.0,
+     "taxes_payable": 5455102.0,
+     "other_payables": 4442928.0,
+     "deferred_income": 1734932.0,
+     "lt_payroll_payable": 1433874.0,
+     "other_current_liabilities": 71297928.0,
+     "trading_fin_liabilities": 1346674.0,
+     "derivative_fin_liabilities": 257668.0,
+     "lease_liability": 2047319.0,
+     "provisions": 782539.0,
+     "deferred_tax_liability": 5098280.0,
+     "other_noncurrent_liabilities": 39165.0,
+     "deposits_taken": 88960.0,
+     "current_liabilities": 251245721.0,
+     "total_liabilities": 311738535.0,
+     "equity_parent": 162878825.0,
+     "total_equity": 174299649.0,
+     "cfo": 57902611.0,
+     "cfi": -31219855.0,
+     "cff": -17910213.0,
+     "capex": -6314051.0,
+     "fx_effect": -17251.0,
+     "cash_begin": 51131968.0,
+     "cash_end": 59887260.0,
+     "da": 7348921.0
+    },
+    "fields": {
+     "revenue": {
+      "label": "营业收入",
+      "page": 161,
+      "statement": "income",
+      "filing_id": "22f4915d91ada74a37eab8d074aef4c15420f3b1a8b5f5bd5777c00f97d58b86",
+      "published_at": "2024-03-28",
+      "unit": "CNY_thousand",
+      "row": "其中：营业收入 十八(3) 372,037,280 343,917,531 1,028,572 1,385,528",
+      "match_mode": "line",
+      "alternatives": [],
+      "prior_value": 343917531.0,
+      "source_id": "22f4915d91ada74a37eab8d074aef4c15420f3b1a8b5f5bd5777c00f97d58b86:161:0"
+     },
+     "cogs": {
+      "label": "营业成本",
+      "page": 161,
+      "statement": "income",
+      "filing_id": "22f4915d91ada74a37eab8d074aef4c15420f3b1a8b5f5bd5777c00f97d58b86",
+      "published_at": "2024-03-28",
+      "unit": "CNY_thousand",
+      "row": "减：营业成本 四(48) (273,481,373) (260,538,701) (40,060) (42,071)",
+      "match_mode": "line",
+      "alternatives": [],
+      "prior_value": -260538701.0,
+      "source_id": "22f4915d91ada74a37eab8d074aef4c15420f3b1a8b5f5bd5777c00f97d58b86:161:0"
+     },
+     "taxes_surcharges": {
+      "label": "税金及附加",
+      "page": 161,
+      "statement": "income",
+      "filing_id": "22f4915d91ada74a37eab8d074aef4c15420f3b1a8b5f5bd5777c00f97d58b86",
+      "published_at": "2024-03-28",
+      "unit": "CNY_thousand",
+      "row": "税金及附加 四(50) (1,816,502) (1,565,884) (41,009) (32,814)",
+      "match_mode": "line",
+      "alternatives": [],
+      "prior_value": -1565884.0,
+      "source_id": "22f4915d91ada74a37eab8d074aef4c15420f3b1a8b5f5bd5777c00f97d58b86:161:0"
+     },
+     "selling_expense": {
+      "label": "销售费用",
+      "page": 161,
+      "statement": "income",
+      "filing_id": "22f4915d91ada74a37eab8d074aef4c15420f3b1a8b5f5bd5777c00f97d58b86",
+      "published_at": "2024-03-28",
+      "unit": "CNY_thousand",
+      "row": "销售费用 四(51) (34,880,875) (28,716,121) - -",
+      "match_mode": "line",
+      "alternatives": [],
+      "prior_value": -28716121.0,
+      "source_id": "22f4915d91ada74a37eab8d074aef4c15420f3b1a8b5f5bd5777c00f97d58b86:161:0"
+     },
+     "admin_expense": {
+      "label": "管理费用",
+      "page": 161,
+      "statement": "income",
+      "filing_id": "22f4915d91ada74a37eab8d074aef4c15420f3b1a8b5f5bd5777c00f97d58b86",
+      "published_at": "2024-03-28",
+      "unit": "CNY_thousand",
+      "row": "管理费用 四(52) (13,476,908) (11,582,664) (1,465,397) (1,125,438)",
+      "match_mode": "line",
+      "alternatives": [],
+      "prior_value": -11582664.0,
+      "source_id": "22f4915d91ada74a37eab8d074aef4c15420f3b1a8b5f5bd5777c00f97d58b86:161:0"
+     },
+     "rd_expense": {
+      "label": "研发费用",
+      "page": 161,
+      "statement": "income",
+      "filing_id": "22f4915d91ada74a37eab8d074aef4c15420f3b1a8b5f5bd5777c00f97d58b86",
+      "published_at": "2024-03-28",
+      "unit": "CNY_thousand",
+      "row": "研发费用 四(53) (14,583,311) (12,618,506) - -",
+      "match_mode": "line",
+      "alternatives": [],
+      "prior_value": -12618506.0,
+      "source_id": "22f4915d91ada74a37eab8d074aef4c15420f3b1a8b5f5bd5777c00f97d58b86:161:0"
+     },
+     "finance_income": {
+      "label": "财务收入",
+      "page": 161,
+      "statement": "income",
+      "filing_id": "22f4915d91ada74a37eab8d074aef4c15420f3b1a8b5f5bd5777c00f97d58b86",
+      "published_at": "2024-03-28",
+      "unit": "CNY_thousand",
+      "row": "财务收入 四(54) 3,261,656 3,387,491 1,864,380",
+      "match_mode": "line",
+      "alternatives": [],
+      "prior_value": 3387491.0,
+      "source_id": "22f4915d91ada74a37eab8d074aef4c15420f3b1a8b5f5bd5777c00f97d58b86:161:0"
+     },
+     "operating_profit": {
+      "label": "营业利润",
+      "page": 161,
+      "statement": "income",
+      "filing_id": "22f4915d91ada74a37eab8d074aef4c15420f3b1a8b5f5bd5777c00f97d58b86",
+      "published_at": "2024-03-28",
+      "unit": "CNY_thousand",
+      "row": "二、营业利润 40,317,441 34,763,272 17,433,772 12,831,063",
+      "match_mode": "line",
+      "alternatives": [],
+      "prior_value": 34763272.0,
+      "source_id": "22f4915d91ada74a37eab8d074aef4c15420f3b1a8b5f5bd5777c00f97d58b86:161:1"
+     },
+     "profit_before_tax": {
+      "label": "利润总额",
+      "page": 161,
+      "statement": "income",
+      "filing_id": "22f4915d91ada74a37eab8d074aef4c15420f3b1a8b5f5bd5777c00f97d58b86",
+      "published_at": "2024-03-28",
+      "unit": "CNY_thousand",
+      "row": "三、利润总额 40,277,163 34,955,931 17,490,792 12,855,038",
+      "match_mode": "line",
+      "alternatives": [],
+      "prior_value": 34955931.0,
+      "source_id": "22f4915d91ada74a37eab8d074aef4c15420f3b1a8b5f5bd5777c00f97d58b86:161:2"
+     },
+     "income_tax": {
+      "label": "所得税费用",
+      "page": 161,
+      "statement": "income",
+      "filing_id": "22f4915d91ada74a37eab8d074aef4c15420f3b1a8b5f5bd5777c00f97d58b86",
+      "published_at": "2024-03-28",
+      "unit": "CNY_thousand",
+      "row": "减：所得税费用 四(61) (6,531,811) (5,145,700) (164,631) (324,773)",
+      "match_mode": "line",
+      "alternatives": [],
+      "prior_value": -5145700.0,
+      "source_id": "22f4915d91ada74a37eab8d074aef4c15420f3b1a8b5f5bd5777c00f97d58b86:161:2"
+     },
+     "net_profit": {
+      "label": "净利润",
+      "page": 161,
+      "statement": "income",
+      "filing_id": "22f4915d91ada74a37eab8d074aef4c15420f3b1a8b5f5bd5777c00f97d58b86",
+      "published_at": "2024-03-28",
+      "unit": "CNY_thousand",
+      "row": "四、净利润 33,745,352 29,810,231 17,326,161 12,530,265",
+      "match_mode": "line",
+      "alternatives": [
+       33719935.0
+      ],
+      "prior_value": 29810231.0,
+      "source_id": "22f4915d91ada74a37eab8d074aef4c15420f3b1a8b5f5bd5777c00f97d58b86:161:2"
+     },
+     "net_profit_parent": {
+      "label": "归属于母公司股东的净利润",
+      "page": 161,
+      "statement": "income",
+      "filing_id": "22f4915d91ada74a37eab8d074aef4c15420f3b1a8b5f5bd5777c00f97d58b86",
+      "published_at": "2024-03-28",
+      "unit": "CNY_thousand",
+      "row": "归属于母公司股东的净利润 33,719,935 29,553,507 17,326,161 12,530,265",
+      "match_mode": "joined",
+      "alternatives": [],
+      "prior_value": 29553507.0,
+      "source_id": "22f4915d91ada74a37eab8d074aef4c15420f3b1a8b5f5bd5777c00f97d58b86:161:2"
+     },
+     "cash": {
+      "label": "货币资金",
+      "page": 159,
+      "statement": "balance_sheet",
+      "filing_id": "22f4915d91ada74a37eab8d074aef4c15420f3b1a8b5f5bd5777c00f97d58b86",
+      "published_at": "2024-03-28",
+      "unit": "CNY_thousand",
+      "row": "货币资金 四(1) 81,673,846 55,270,099 30,260,602 28,492,401",
+      "match_mode": "line",
+      "alternatives": [],
+      "prior_value": 55270099.0,
+      "source_id": "22f4915d91ada74a37eab8d074aef4c15420f3b1a8b5f5bd5777c00f97d58b86:159:0"
+     },
+     "accounts_receivable": {
+      "label": "应收账款",
+      "page": 159,
+      "statement": "balance_sheet",
+      "filing_id": "22f4915d91ada74a37eab8d074aef4c15420f3b1a8b5f5bd5777c00f97d58b86",
+      "published_at": "2024-03-28",
+      "unit": "CNY_thousand",
+      "row": "应收账款 四(4) 32,884,739 28,237,973 - -",
+      "match_mode": "line",
+      "alternatives": [],
+      "prior_value": 28237973.0,
+      "source_id": "22f4915d91ada74a37eab8d074aef4c15420f3b1a8b5f5bd5777c00f97d58b86:159:0"
+     },
+     "inventory": {
+      "label": "存货",
+      "page": 159,
+      "statement": "balance_sheet",
+      "filing_id": "22f4915d91ada74a37eab8d074aef4c15420f3b1a8b5f5bd5777c00f97d58b86",
+      "published_at": "2024-03-28",
+      "unit": "CNY_thousand",
+      "row": "存货 四(10) 47,339,255 46,044,897",
+      "match_mode": "line",
+      "alternatives": [],
+      "prior_value": 46044897.0,
+      "source_id": "22f4915d91ada74a37eab8d074aef4c15420f3b1a8b5f5bd5777c00f97d58b86:159:0"
+     },
+     "current_assets": {
+      "label": "流动资产合计",
+      "page": 159,
+      "statement": "balance_sheet",
+      "filing_id": "22f4915d91ada74a37eab8d074aef4c15420f3b1a8b5f5bd5777c00f97d58b86",
+      "published_at": "2024-03-28",
+      "unit": "CNY_thousand",
+      "row": "流动资产合计 281,320,980 261,099,271 103,331,792 121,621,368",
+      "match_mode": "line",
+      "alternatives": [],
+      "prior_value": 261099271.0,
+      "source_id": "22f4915d91ada74a37eab8d074aef4c15420f3b1a8b5f5bd5777c00f97d58b86:159:1"
+     },
+     "total_assets": {
+      "label": "资产总计",
+      "page": 159,
+      "statement": "balance_sheet",
+      "filing_id": "22f4915d91ada74a37eab8d074aef4c15420f3b1a8b5f5bd5777c00f97d58b86",
+      "published_at": "2024-03-28",
+      "unit": "CNY_thousand",
+      "row": "资产总计 486,038,184 422,555,267 257,433,423 240,900,340",
+      "match_mode": "line",
+      "alternatives": [],
+      "prior_value": 422555267.0,
+      "source_id": "22f4915d91ada74a37eab8d074aef4c15420f3b1a8b5f5bd5777c00f97d58b86:159:2"
+     },
+     "short_term_debt": {
+      "label": "短期借款",
+      "page": 160,
+      "statement": "balance_sheet",
+      "filing_id": "22f4915d91ada74a37eab8d074aef4c15420f3b1a8b5f5bd5777c00f97d58b86",
+      "published_at": "2024-03-28",
+      "unit": "CNY_thousand",
+      "row": "短期借款 四(27) 8,819,176 5,169,480 400,000 -",
+      "match_mode": "line",
+      "alternatives": [],
+      "prior_value": 5169480.0,
+      "source_id": "22f4915d91ada74a37eab8d074aef4c15420f3b1a8b5f5bd5777c00f97d58b86:160:0"
+     },
+     "current_portion_lt_debt": {
+      "label": "一年内到期的非流动负债",
+      "page": 160,
+      "statement": "balance_sheet",
+      "filing_id": "22f4915d91ada74a37eab8d074aef4c15420f3b1a8b5f5bd5777c00f97d58b86",
+      "published_at": "2024-03-28",
+      "unit": "CNY_thousand",
+      "row": "一年内到期的非流动负债 四(35) 14,457,710 7,240,626 6,621,910 5,896,701",
+      "match_mode": "line",
+      "alternatives": [],
+      "prior_value": 7240626.0,
+      "source_id": "22f4915d91ada74a37eab8d074aef4c15420f3b1a8b5f5bd5777c00f97d58b86:160:0"
+     },
+     "long_term_debt": {
+      "label": "长期借款",
+      "page": 160,
+      "statement": "balance_sheet",
+      "filing_id": "22f4915d91ada74a37eab8d074aef4c15420f3b1a8b5f5bd5777c00f97d58b86",
+      "published_at": "2024-03-28",
+      "unit": "CNY_thousand",
+      "row": "长期借款 四(37) 46,138,736 50,685,948 16,600,000 15,619,900",
+      "match_mode": "line",
+      "alternatives": [],
+      "prior_value": 50685948.0,
+      "source_id": "22f4915d91ada74a37eab8d074aef4c15420f3b1a8b5f5bd5777c00f97d58b86:160:1"
+     },
+     "bonds_payable": {
+      "label": "应付债券",
+      "page": 160,
+      "statement": "balance_sheet",
+      "filing_id": "22f4915d91ada74a37eab8d074aef4c15420f3b1a8b5f5bd5777c00f97d58b86",
+      "published_at": "2024-03-28",
+      "unit": "CNY_thousand",
+      "row": "应付债券 四(38) 3,217,969 3,163,616 - -",
+      "match_mode": "line",
+      "alternatives": [],
+      "prior_value": 3163616.0,
+      "source_id": "22f4915d91ada74a37eab8d074aef4c15420f3b1a8b5f5bd5777c00f97d58b86:160:1"
+     },
+     "accounts_payable": {
+      "label": "应付账款",
+      "page": 160,
+      "statement": "balance_sheet",
+      "filing_id": "22f4915d91ada74a37eab8d074aef4c15420f3b1a8b5f5bd5777c00f97d58b86",
+      "published_at": "2024-03-28",
+      "unit": "CNY_thousand",
+      "row": "应付账款 四(30) 72,530,465 64,233,225 - -",
+      "match_mode": "line",
+      "alternatives": [],
+      "prior_value": 64233225.0,
+      "source_id": "22f4915d91ada74a37eab8d074aef4c15420f3b1a8b5f5bd5777c00f97d58b86:160:0"
+     },
+     "notes_payable": {
+      "label": "应付票据",
+      "page": 160,
+      "statement": "balance_sheet",
+      "filing_id": "22f4915d91ada74a37eab8d074aef4c15420f3b1a8b5f5bd5777c00f97d58b86",
+      "published_at": "2024-03-28",
+      "unit": "CNY_thousand",
+      "row": "应付票据 四(29) 21,707,608 25,572,421 - -",
+      "match_mode": "line",
+      "alternatives": [],
+      "prior_value": 25572421.0,
+      "source_id": "22f4915d91ada74a37eab8d074aef4c15420f3b1a8b5f5bd5777c00f97d58b86:160:0"
+     },
+     "contract_liabilities": {
+      "label": "合同负债",
+      "page": 160,
+      "statement": "balance_sheet",
+      "filing_id": "22f4915d91ada74a37eab8d074aef4c15420f3b1a8b5f5bd5777c00f97d58b86",
+      "published_at": "2024-03-28",
+      "unit": "CNY_thousand",
+      "row": "合同负债 四(31) 41,765,475 27,960,038 - -",
+      "match_mode": "line",
+      "alternatives": [],
+      "prior_value": 27960038.0,
+      "source_id": "22f4915d91ada74a37eab8d074aef4c15420f3b1a8b5f5bd5777c00f97d58b86:160:0"
+     },
+     "payroll_payable": {
+      "label": "应付职工薪酬",
+      "page": 160,
+      "statement": "balance_sheet",
+      "filing_id": "22f4915d91ada74a37eab8d074aef4c15420f3b1a8b5f5bd5777c00f97d58b86",
+      "published_at": "2024-03-28",
+      "unit": "CNY_thousand",
+      "row": "应付职工薪酬 四(32) 9,076,027 7,152,217 169,349 173,824",
+      "match_mode": "line",
+      "alternatives": [],
+      "prior_value": 7152217.0,
+      "source_id": "22f4915d91ada74a37eab8d074aef4c15420f3b1a8b5f5bd5777c00f97d58b86:160:0"
+     },
+     "taxes_payable": {
+      "label": "应交税费",
+      "page": 160,
+      "statement": "balance_sheet",
+      "filing_id": "22f4915d91ada74a37eab8d074aef4c15420f3b1a8b5f5bd5777c00f97d58b86",
+      "published_at": "2024-03-28",
+      "unit": "CNY_thousand",
+      "row": "应交税费 四(33) 5,455,102 4,955,335 411,715 718,181",
+      "match_mode": "line",
+      "alternatives": [],
+      "prior_value": 4955335.0,
+      "source_id": "22f4915d91ada74a37eab8d074aef4c15420f3b1a8b5f5bd5777c00f97d58b86:160:0"
+     },
+     "other_payables": {
+      "label": "其他应付款",
+      "page": 160,
+      "statement": "balance_sheet",
+      "filing_id": "22f4915d91ada74a37eab8d074aef4c15420f3b1a8b5f5bd5777c00f97d58b86",
+      "published_at": "2024-03-28",
+      "unit": "CNY_thousand",
+      "row": "其他应付款 四(34) 4,442,928 4,322,025 170,693,950 159,953,351",
+      "match_mode": "line",
+      "alternatives": [],
+      "prior_value": 4322025.0,
+      "source_id": "22f4915d91ada74a37eab8d074aef4c15420f3b1a8b5f5bd5777c00f97d58b86:160:0"
+     },
+     "deferred_income": {
+      "label": "递延收益",
+      "page": 160,
+      "statement": "balance_sheet",
+      "filing_id": "22f4915d91ada74a37eab8d074aef4c15420f3b1a8b5f5bd5777c00f97d58b86",
+      "published_at": "2024-03-28",
+      "unit": "CNY_thousand",
+      "row": "递延收益 四(40) 1,734,932 1,721,092 157,917 152,548",
+      "match_mode": "line",
+      "alternatives": [],
+      "prior_value": 1721092.0,
+      "source_id": "22f4915d91ada74a37eab8d074aef4c15420f3b1a8b5f5bd5777c00f97d58b86:160:1"
+     },
+     "lt_payroll_payable": {
+      "label": "长期应付职工薪酬",
+      "page": 160,
+      "statement": "balance_sheet",
+      "filing_id": "22f4915d91ada74a37eab8d074aef4c15420f3b1a8b5f5bd5777c00f97d58b86",
+      "published_at": "2024-03-28",
+      "unit": "CNY_thousand",
+      "row": "长期应付职工薪酬 四(41) 1,433,874 1,488,456 - -",
+      "match_mode": "line",
+      "alternatives": [],
+      "prior_value": 1488456.0,
+      "source_id": "22f4915d91ada74a37eab8d074aef4c15420f3b1a8b5f5bd5777c00f97d58b86:160:1"
+     },
+     "other_current_liabilities": {
+      "label": "其他流动负债",
+      "page": 160,
+      "statement": "balance_sheet",
+      "filing_id": "22f4915d91ada74a37eab8d074aef4c15420f3b1a8b5f5bd5777c00f97d58b86",
+      "published_at": "2024-03-28",
+      "unit": "CNY_thousand",
+      "row": "其他流动负债 四(36) 71,297,928 57,843,528 147,552 77,066",
+      "match_mode": "line",
+      "alternatives": [],
+      "prior_value": 57843528.0,
+      "source_id": "22f4915d91ada74a37eab8d074aef4c15420f3b1a8b5f5bd5777c00f97d58b86:160:1"
+     },
+     "trading_fin_liabilities": {
+      "label": "交易性金融负债",
+      "page": 160,
+      "statement": "balance_sheet",
+      "filing_id": "22f4915d91ada74a37eab8d074aef4c15420f3b1a8b5f5bd5777c00f97d58b86",
+      "published_at": "2024-03-28",
+      "unit": "CNY_thousand",
+      "row": "交易性金融负债 四(28) 1,346,674 1,580,771 - -",
+      "match_mode": "line",
+      "alternatives": [],
+      "prior_value": 1580771.0,
+      "source_id": "22f4915d91ada74a37eab8d074aef4c15420f3b1a8b5f5bd5777c00f97d58b86:160:0"
+     },
+     "derivative_fin_liabilities": {
+      "label": "衍生金融负债",
+      "page": 160,
+      "statement": "balance_sheet",
+      "filing_id": "22f4915d91ada74a37eab8d074aef4c15420f3b1a8b5f5bd5777c00f97d58b86",
+      "published_at": "2024-03-28",
+      "unit": "CNY_thousand",
+      "row": "衍生金融负债 257,668 234,606 - -",
+      "match_mode": "line",
+      "alternatives": [],
+      "prior_value": 234606.0,
+      "source_id": "22f4915d91ada74a37eab8d074aef4c15420f3b1a8b5f5bd5777c00f97d58b86:160:0"
+     },
+     "lease_liability": {
+      "label": "租赁负债",
+      "page": 160,
+      "statement": "balance_sheet",
+      "filing_id": "22f4915d91ada74a37eab8d074aef4c15420f3b1a8b5f5bd5777c00f97d58b86",
+      "published_at": "2024-03-28",
+      "unit": "CNY_thousand",
+      "row": "租赁负债 四(39) 2,047,319 1,507,480 - 2,350",
+      "match_mode": "line",
+      "alternatives": [],
+      "prior_value": 1507480.0,
+      "source_id": "22f4915d91ada74a37eab8d074aef4c15420f3b1a8b5f5bd5777c00f97d58b86:160:1"
+     },
+     "provisions": {
+      "label": "预计负债",
+      "page": 160,
+      "statement": "balance_sheet",
+      "filing_id": "22f4915d91ada74a37eab8d074aef4c15420f3b1a8b5f5bd5777c00f97d58b86",
+      "published_at": "2024-03-28",
+      "unit": "CNY_thousand",
+      "row": "预计负债 782,539 394,977 - -",
+      "match_mode": "line",
+      "alternatives": [],
+      "prior_value": 394977.0,
+      "source_id": "22f4915d91ada74a37eab8d074aef4c15420f3b1a8b5f5bd5777c00f97d58b86:160:1"
+     },
+     "deferred_tax_liability": {
+      "label": "递延所得税负债",
+      "page": 160,
+      "statement": "balance_sheet",
+      "filing_id": "22f4915d91ada74a37eab8d074aef4c15420f3b1a8b5f5bd5777c00f97d58b86",
+      "published_at": "2024-03-28",
+      "unit": "CNY_thousand",
+      "row": "递延所得税负债 四(23) 5,098,280 4,647,673 - -",
+      "match_mode": "line",
+      "alternatives": [],
+      "prior_value": 4647673.0,
+      "source_id": "22f4915d91ada74a37eab8d074aef4c15420f3b1a8b5f5bd5777c00f97d58b86:160:1"
+     },
+     "other_noncurrent_liabilities": {
+      "label": "其他非流动负债",
+      "page": 160,
+      "statement": "balance_sheet",
+      "filing_id": "22f4915d91ada74a37eab8d074aef4c15420f3b1a8b5f5bd5777c00f97d58b86",
+      "published_at": "2024-03-28",
+      "unit": "CNY_thousand",
+      "row": "其他非流动负债 39,165 680,482 - -",
+      "match_mode": "line",
+      "alternatives": [],
+      "prior_value": 680482.0,
+      "source_id": "22f4915d91ada74a37eab8d074aef4c15420f3b1a8b5f5bd5777c00f97d58b86:160:1"
+     },
+     "deposits_taken": {
+      "label": "吸收存款及同业存放",
+      "page": 160,
+      "statement": "balance_sheet",
+      "filing_id": "22f4915d91ada74a37eab8d074aef4c15420f3b1a8b5f5bd5777c00f97d58b86",
+      "published_at": "2024-03-28",
+      "unit": "CNY_thousand",
+      "row": "吸收存款及同业存放 88,960 77,469 - -",
+      "match_mode": "line",
+      "alternatives": [],
+      "prior_value": 77469.0,
+      "source_id": "22f4915d91ada74a37eab8d074aef4c15420f3b1a8b5f5bd5777c00f97d58b86:160:0"
+     },
+     "current_liabilities": {
+      "label": "流动负债合计",
+      "page": 160,
+      "statement": "balance_sheet",
+      "filing_id": "22f4915d91ada74a37eab8d074aef4c15420f3b1a8b5f5bd5777c00f97d58b86",
+      "published_at": "2024-03-28",
+      "unit": "CNY_thousand",
+      "row": "流动负债合计 251,245,721 206,341,741 178,444,476 166,819,123",
+      "match_mode": "line",
+      "alternatives": [],
+      "prior_value": 206341741.0,
+      "source_id": "22f4915d91ada74a37eab8d074aef4c15420f3b1a8b5f5bd5777c00f97d58b86:160:1"
+     },
+     "total_liabilities": {
+      "label": "负债合计",
+      "page": 160,
+      "statement": "balance_sheet",
+      "filing_id": "22f4915d91ada74a37eab8d074aef4c15420f3b1a8b5f5bd5777c00f97d58b86",
+      "published_at": "2024-03-28",
+      "unit": "CNY_thousand",
+      "row": "负债合计 311,738,535 27",
+      "match_mode": "line",
+      "alternatives": [],
+      "prior_value": 27.0,
+      "source_id": "22f4915d91ada74a37eab8d074aef4c15420f3b1a8b5f5bd5777c00f97d58b86:160:1"
+     },
+     "equity_parent": {
+      "label": "归属于母公司股东权益合计",
+      "page": 160,
+      "statement": "balance_sheet",
+      "filing_id": "22f4915d91ada74a37eab8d074aef4c15420f3b1a8b5f5bd5777c00f97d58b86",
+      "published_at": "2024-03-28",
+      "unit": "CNY_thousand",
+      "row": "归属于母公司股东权益合计 162,878,825 142,935,236 62,231,030 58,306,419",
+      "match_mode": "line",
+      "alternatives": [],
+      "prior_value": 142935236.0,
+      "source_id": "22f4915d91ada74a37eab8d074aef4c15420f3b1a8b5f5bd5777c00f97d58b86:160:2"
+     },
+     "total_equity": {
+      "label": "股东权益合计",
+      "page": 160,
+      "statement": "balance_sheet",
+      "filing_id": "22f4915d91ada74a37eab8d074aef4c15420f3b1a8b5f5bd5777c00f97d58b86",
+      "published_at": "2024-03-28",
+      "unit": "CNY_thousand",
+      "row": "股东权益合计 174,299,649 151,923,802 62,231,030 58,306,419",
+      "match_mode": "line",
+      "alternatives": [],
+      "prior_value": 151923802.0,
+      "source_id": "22f4915d91ada74a37eab8d074aef4c15420f3b1a8b5f5bd5777c00f97d58b86:160:2"
+     },
+     "cfo": {
+      "label": "经营活动产生的现金流量净额",
+      "page": 163,
+      "statement": "cashflow",
+      "filing_id": "22f4915d91ada74a37eab8d074aef4c15420f3b1a8b5f5bd5777c00f97d58b86",
+      "published_at": "2024-03-28",
+      "unit": "CNY_thousand",
+      "row": "经营活动产生的现金流量净额 四(63)(h) 57,902,611 34,657,828 17,516,442 14,946,438",
+      "match_mode": "line",
+      "alternatives": [],
+      "prior_value": 34657828.0,
+      "source_id": "22f4915d91ada74a37eab8d074aef4c15420f3b1a8b5f5bd5777c00f97d58b86:163:2"
+     },
+     "cfi": {
+      "label": "投资活动使用的现金流量净额",
+      "page": 163,
+      "statement": "cashflow",
+      "filing_id": "22f4915d91ada74a37eab8d074aef4c15420f3b1a8b5f5bd5777c00f97d58b86",
+      "published_at": "2024-03-28",
+      "unit": "CNY_thousand",
+      "row": "投资活动使用的现金流量净额 (31,219,855) (13,509,510) (423,659) (1,649,661)",
+      "match_mode": "line",
+      "alternatives": [],
+      "prior_value": -13509510.0,
+      "source_id": "22f4915d91ada74a37eab8d074aef4c15420f3b1a8b5f5bd5777c00f97d58b86:163:3"
+     },
+     "cff": {
+      "label": "筹资活动使用的现金流量净额",
+      "page": 163,
+      "statement": "cashflow",
+      "filing_id": "22f4915d91ada74a37eab8d074aef4c15420f3b1a8b5f5bd5777c00f97d58b86",
+      "published_at": "2024-03-28",
+      "unit": "CNY_thousand",
+      "row": "筹资活动使用的现金流量净额 (17,910,213) (10,854,881) (15,713,854) (7,349,590)",
+      "match_mode": "line",
+      "alternatives": [],
+      "prior_value": -10854881.0,
+      "source_id": "22f4915d91ada74a37eab8d074aef4c15420f3b1a8b5f5bd5777c00f97d58b86:163:4"
+     },
+     "capex": {
+      "label": "购建固定资产、无形资产和其他长期资产支付的现金",
+      "page": 163,
+      "statement": "cashflow",
+      "filing_id": "22f4915d91ada74a37eab8d074aef4c15420f3b1a8b5f5bd5777c00f97d58b86",
+      "published_at": "2024-03-28",
+      "unit": "CNY_thousand",
+      "row": "购建固定资产、无形资产和其他长期资产支付的现金 (6,314,051) (7,352,115) (872,027) (518,305)",
+      "match_mode": "joined",
+      "alternatives": [],
+      "prior_value": -7352115.0,
+      "source_id": "22f4915d91ada74a37eab8d074aef4c15420f3b1a8b5f5bd5777c00f97d58b86:163:2"
+     },
+     "fx_effect": {
+      "label": "汇率变动对现金及现金等价物的影响",
+      "page": 163,
+      "statement": "cashflow",
+      "filing_id": "22f4915d91ada74a37eab8d074aef4c15420f3b1a8b5f5bd5777c00f97d58b86",
+      "published_at": "2024-03-28",
+      "unit": "CNY_thousand",
+      "row": "四、汇率变动对现金及现金等价物的影响 (17,251) 288,492 - -",
+      "match_mode": "line",
+      "alternatives": [],
+      "prior_value": 288492.0,
+      "source_id": "22f4915d91ada74a37eab8d074aef4c15420f3b1a8b5f5bd5777c00f97d58b86:163:4"
+     },
+     "cash_begin": {
+      "label": "年初现金及现金等价物余额",
+      "page": 163,
+      "statement": "cashflow",
+      "filing_id": "22f4915d91ada74a37eab8d074aef4c15420f3b1a8b5f5bd5777c00f97d58b86",
+      "published_at": "2024-03-28",
+      "unit": "CNY_thousand",
+      "row": "加：年初现金及现金等价物余额 51,131,968 40,550,039 27,904,229 21,957,042",
+      "match_mode": "line",
+      "alternatives": [],
+      "prior_value": 40550039.0,
+      "source_id": "22f4915d91ada74a37eab8d074aef4c15420f3b1a8b5f5bd5777c00f97d58b86:163:5"
+     },
+     "cash_end": {
+      "label": "年末现金及现金等价物余额",
+      "page": 163,
+      "statement": "cashflow",
+      "filing_id": "22f4915d91ada74a37eab8d074aef4c15420f3b1a8b5f5bd5777c00f97d58b86",
+      "published_at": "2024-03-28",
+      "unit": "CNY_thousand",
+      "row": "六、年末现金及现金等价物余额 四(63)(i) 59,887,260 51,131,968 29,283,158 27,904,229",
+      "match_mode": "line",
+      "alternatives": [],
+      "prior_value": 51131968.0,
+      "source_id": "22f4915d91ada74a37eab8d074aef4c15420f3b1a8b5f5bd5777c00f97d58b86:163:5"
+     },
+     "da": {
+      "label": "折旧和摊销",
+      "page": 254,
+      "statement": "cashflow",
+      "filing_id": "22f4915d91ada74a37eab8d074aef4c15420f3b1a8b5f5bd5777c00f97d58b86",
+      "published_at": "2024-03-28",
+      "unit": "CNY_thousand",
+      "row": "折旧和摊销 7,348,921 6,507,920",
+      "match_mode": "line",
+      "alternatives": [],
+      "prior_value": 6507920.0,
+      "source_id": "22f4915d91ada74a37eab8d074aef4c15420f3b1a8b5f5bd5777c00f97d58b86:254:0"
+     }
+    },
+    "missing": [],
+    "warnings": [
+     "net_profit: secondary rows report other values [33719935.0]; first statement row used"
+    ]
+   },
+   "2024": {
+    "filing": {
+     "filing_id": "b17a9b9b84bca1d2a4e4a3cadc5dd5ba5c85e3f1fd2d758acd3315b5b040ecd9",
+     "published_at": "2025-03-29",
+     "kind": "annual"
+    },
+    "values": {
+     "revenue": 407149600.0,
+     "cogs": -299584935.0,
+     "taxes_surcharges": -2119625.0,
+     "selling_expense": -38753649.0,
+     "admin_expense": -14505864.0,
+     "rd_expense": -16232771.0,
+     "finance_income": 3329248.0,
+     "operating_profit": 46393752.0,
+     "profit_before_tax": 46689746.0,
+     "income_tax": -7932532.0,
+     "net_profit": 38757214.0,
+     "net_profit_parent": 38537237.0,
+     "cash": 140410308.0,
+     "accounts_receivable": 35798974.0,
+     "inventory": 63339188.0,
+     "current_assets": 389063786.0,
+     "total_assets": 604351853.0,
+     "short_term_debt": 31008549.0,
+     "current_portion_lt_debt": 39662733.0,
+     "long_term_debt": 10491757.0,
+     "bonds_payable": 3266775.0,
+     "accounts_payable": 92800426.0,
+     "notes_payable": 25973822.0,
+     "contract_liabilities": 49254717.0,
+     "payroll_payable": 9160841.0,
+     "taxes_payable": 6194057.0,
+     "other_payables": 3686814.0,
+     "deferred_income": 2196222.0,
+     "lt_payroll_payable": 1360484.0,
+     "other_current_liabilities": 90434867.0,
+     "trading_fin_liabilities": 873776.0,
+     "derivative_fin_liabilities": 2631860.0,
+     "lease_liability": 1825258.0,
+     "provisions": 781733.0,
+     "deferred_tax_liability": 4896815.0,
+     "other_noncurrent_liabilities": 45612.0,
+     "deposits_taken": 137344.0,
+     "current_liabilities": 351819806.0,
+     "total_liabilities": 376684462.0,
+     "equity_parent": 216750057.0,
+     "total_equity": 227667391.0,
+     "cfo": 60511572.0,
+     "cfi": -87901802.0,
+     "cff": 22697954.0,
+     "capex": -7839636.0,
+     "fx_effect": -76256.0,
+     "cash_begin": 59887260.0,
+     "cash_end": 55118728.0,
+     "da": 7823840.0
+    },
+    "fields": {
+     "revenue": {
+      "label": "营业收入",
+      "page": 158,
+      "statement": "income",
+      "filing_id": "b17a9b9b84bca1d2a4e4a3cadc5dd5ba5c85e3f1fd2d758acd3315b5b040ecd9",
+      "published_at": "2025-03-29",
+      "unit": "CNY_thousand",
+      "row": "其中：营业收入 十八(3) 407,149,600 372,037,280 946,607 1,028,572",
+      "match_mode": "line",
+      "alternatives": [],
+      "prior_value": 372037280.0,
+      "source_id": "b17a9b9b84bca1d2a4e4a3cadc5dd5ba5c85e3f1fd2d758acd3315b5b040ecd9:158:0"
+     },
+     "cogs": {
+      "label": "营业成本",
+      "page": 158,
+      "statement": "income",
+      "filing_id": "b17a9b9b84bca1d2a4e4a3cadc5dd5ba5c85e3f1fd2d758acd3315b5b040ecd9",
+      "published_at": "2025-03-29",
+      "unit": "CNY_thousand",
+      "row": "减：营业成本 四(49) (299,584,935) (276,409,404) (40,440) (40,060)",
+      "match_mode": "line",
+      "alternatives": [],
+      "prior_value": -276409404.0,
+      "source_id": "b17a9b9b84bca1d2a4e4a3cadc5dd5ba5c85e3f1fd2d758acd3315b5b040ecd9:158:0"
+     },
+     "taxes_surcharges": {
+      "label": "税金及附加",
+      "page": 158,
+      "statement": "income",
+      "filing_id": "b17a9b9b84bca1d2a4e4a3cadc5dd5ba5c85e3f1fd2d758acd3315b5b040ecd9",
+      "published_at": "2025-03-29",
+      "unit": "CNY_thousand",
+      "row": "税金及附加 四(51) (2,119,625) (1,816,502) (49,254) (41,009)",
+      "match_mode": "line",
+      "alternatives": [],
+      "prior_value": -1816502.0,
+      "source_id": "b17a9b9b84bca1d2a4e4a3cadc5dd5ba5c85e3f1fd2d758acd3315b5b040ecd9:158:0"
+     },
+     "selling_expense": {
+      "label": "销售费用",
+      "page": 158,
+      "statement": "income",
+      "filing_id": "b17a9b9b84bca1d2a4e4a3cadc5dd5ba5c85e3f1fd2d758acd3315b5b040ecd9",
+      "published_at": "2025-03-29",
+      "unit": "CNY_thousand",
+      "row": "销售费用 四(52) (38,753,649) (31,952,844) - -",
+      "match_mode": "line",
+      "alternatives": [],
+      "prior_value": -31952844.0,
+      "source_id": "b17a9b9b84bca1d2a4e4a3cadc5dd5ba5c85e3f1fd2d758acd3315b5b040ecd9:158:0"
+     },
+     "admin_expense": {
+      "label": "管理费用",
+      "page": 158,
+      "statement": "income",
+      "filing_id": "b17a9b9b84bca1d2a4e4a3cadc5dd5ba5c85e3f1fd2d758acd3315b5b040ecd9",
+      "published_at": "2025-03-29",
+      "unit": "CNY_thousand",
+      "row": "管理费用 四(53) (14,505,864) (13,476,908) (1,516,146) (1,465,397)",
+      "match_mode": "line",
+      "alternatives": [],
+      "prior_value": -13476908.0,
+      "source_id": "b17a9b9b84bca1d2a4e4a3cadc5dd5ba5c85e3f1fd2d758acd3315b5b040ecd9:158:0"
+     },
+     "rd_expense": {
+      "label": "研发费用",
+      "page": 158,
+      "statement": "income",
+      "filing_id": "b17a9b9b84bca1d2a4e4a3cadc5dd5ba5c85e3f1fd2d758acd3315b5b040ecd9",
+      "published_at": "2025-03-29",
+      "unit": "CNY_thousand",
+      "row": "研发费用 四(54) (16,232,771) (14,583,311) - -",
+      "match_mode": "line",
+      "alternatives": [],
+      "prior_value": -14583311.0,
+      "source_id": "b17a9b9b84bca1d2a4e4a3cadc5dd5ba5c85e3f1fd2d758acd3315b5b040ecd9:158:0"
+     },
+     "finance_income": {
+      "label": "财务收入",
+      "page": 158,
+      "statement": "income",
+      "filing_id": "b17a9b9b84bca1d2a4e4a3cadc5dd5ba5c85e3f1fd2d758acd3315b5b040ecd9",
+      "published_at": "2025-03-29",
+      "unit": "CNY_thousand",
+      "row": "财务收入 四(55) 3,329,248 3,261,656 2,009,608 1,864,380",
+      "match_mode": "line",
+      "alternatives": [
+       -14505864.0
+      ],
+      "prior_value": 3261656.0,
+      "source_id": "b17a9b9b84bca1d2a4e4a3cadc5dd5ba5c85e3f1fd2d758acd3315b5b040ecd9:158:1"
+     },
+     "operating_profit": {
+      "label": "营业利润",
+      "page": 158,
+      "statement": "income",
+      "filing_id": "b17a9b9b84bca1d2a4e4a3cadc5dd5ba5c85e3f1fd2d758acd3315b5b040ecd9",
+      "published_at": "2025-03-29",
+      "unit": "CNY_thousand",
+      "row": "二、营业利润 46,393,752 40,317,441 28,720,667 17,433,772",
+      "match_mode": "line",
+      "alternatives": [],
+      "prior_value": 40317441.0,
+      "source_id": "b17a9b9b84bca1d2a4e4a3cadc5dd5ba5c85e3f1fd2d758acd3315b5b040ecd9:158:1"
+     },
+     "profit_before_tax": {
+      "label": "利润总额",
+      "page": 158,
+      "statement": "income",
+      "filing_id": "b17a9b9b84bca1d2a4e4a3cadc5dd5ba5c85e3f1fd2d758acd3315b5b040ecd9",
+      "published_at": "2025-03-29",
+      "unit": "CNY_thousand",
+      "row": "三、利润总额 46,689,746 40,277,163 28,788,211 17,490,792",
+      "match_mode": "line",
+      "alternatives": [],
+      "prior_value": 40277163.0,
+      "source_id": "b17a9b9b84bca1d2a4e4a3cadc5dd5ba5c85e3f1fd2d758acd3315b5b040ecd9:158:2"
+     },
+     "income_tax": {
+      "label": "所得税费用",
+      "page": 158,
+      "statement": "income",
+      "filing_id": "b17a9b9b84bca1d2a4e4a3cadc5dd5ba5c85e3f1fd2d758acd3315b5b040ecd9",
+      "published_at": "2025-03-29",
+      "unit": "CNY_thousand",
+      "row": "减：所得税费用 四(63) (7,932,532) (6,531,811) (271,147) (164,631)",
+      "match_mode": "line",
+      "alternatives": [],
+      "prior_value": -6531811.0,
+      "source_id": "b17a9b9b84bca1d2a4e4a3cadc5dd5ba5c85e3f1fd2d758acd3315b5b040ecd9:158:2"
+     },
+     "net_profit": {
+      "label": "净利润",
+      "page": 158,
+      "statement": "income",
+      "filing_id": "b17a9b9b84bca1d2a4e4a3cadc5dd5ba5c85e3f1fd2d758acd3315b5b040ecd9",
+      "published_at": "2025-03-29",
+      "unit": "CNY_thousand",
+      "row": "四、净利润 38,757,214 33,745,352 28,517,064 17,326,161",
+      "match_mode": "line",
+      "alternatives": [
+       38537237.0
+      ],
+      "prior_value": 33745352.0,
+      "source_id": "b17a9b9b84bca1d2a4e4a3cadc5dd5ba5c85e3f1fd2d758acd3315b5b040ecd9:158:2"
+     },
+     "net_profit_parent": {
+      "label": "归属于母公司股东的净利润",
+      "page": 158,
+      "statement": "income",
+      "filing_id": "b17a9b9b84bca1d2a4e4a3cadc5dd5ba5c85e3f1fd2d758acd3315b5b040ecd9",
+      "published_at": "2025-03-29",
+      "unit": "CNY_thousand",
+      "row": "归属于母公司股东的净利润 38,537,237 33,719,935 28,517,064 17,326,161",
+      "match_mode": "joined",
+      "alternatives": [],
+      "prior_value": 33719935.0,
+      "source_id": "b17a9b9b84bca1d2a4e4a3cadc5dd5ba5c85e3f1fd2d758acd3315b5b040ecd9:158:2"
+     },
+     "cash": {
+      "label": "货币资金",
+      "page": 156,
+      "statement": "balance_sheet",
+      "filing_id": "b17a9b9b84bca1d2a4e4a3cadc5dd5ba5c85e3f1fd2d758acd3315b5b040ecd9",
+      "published_at": "2025-03-29",
+      "unit": "CNY_thousand",
+      "row": "货币资金 四(1) 140,410,308 81,673,846 18,441,820 30,260,602",
+      "match_mode": "line",
+      "alternatives": [],
+      "prior_value": 81673846.0,
+      "source_id": "b17a9b9b84bca1d2a4e4a3cadc5dd5ba5c85e3f1fd2d758acd3315b5b040ecd9:156:0"
+     },
+     "accounts_receivable": {
+      "label": "应收账款",
+      "page": 156,
+      "statement": "balance_sheet",
+      "filing_id": "b17a9b9b84bca1d2a4e4a3cadc5dd5ba5c85e3f1fd2d758acd3315b5b040ecd9",
+      "published_at": "2025-03-29",
+      "unit": "CNY_thousand",
+      "row": "应收账款 四(5) 35,798,974 32,884,739 - -",
+      "match_mode": "line",
+      "alternatives": [],
+      "prior_value": 32884739.0,
+      "source_id": "b17a9b9b84bca1d2a4e4a3cadc5dd5ba5c85e3f1fd2d758acd3315b5b040ecd9:156:0"
+     },
+     "inventory": {
+      "label": "存货",
+      "page": 156,
+      "statement": "balance_sheet",
+      "filing_id": "b17a9b9b84bca1d2a4e4a3cadc5dd5ba5c85e3f1fd2d758acd3315b5b040ecd9",
+      "published_at": "2025-03-29",
+      "unit": "CNY_thousand",
+      "row": "存货 四(11) 63,339,188 47,339,255 -",
+      "match_mode": "line",
+      "alternatives": [],
+      "prior_value": 47339255.0,
+      "source_id": "b17a9b9b84bca1d2a4e4a3cadc5dd5ba5c85e3f1fd2d758acd3315b5b040ecd9:156:0"
+     },
+     "current_assets": {
+      "label": "流动资产合计",
+      "page": 156,
+      "statement": "balance_sheet",
+      "filing_id": "b17a9b9b84bca1d2a4e4a3cadc5dd5ba5c85e3f1fd2d758acd3315b5b040ecd9",
+      "published_at": "2025-03-29",
+      "unit": "CNY_thousand",
+      "row": "流动资产合计 389,063,786 281,320,980 99,393,257 103,331,792",
+      "match_mode": "line",
+      "alternatives": [],
+      "prior_value": 281320980.0,
+      "source_id": "b17a9b9b84bca1d2a4e4a3cadc5dd5ba5c85e3f1fd2d758acd3315b5b040ecd9:156:1"
+     },
+     "total_assets": {
+      "label": "资产总计",
+      "page": 156,
+      "statement": "balance_sheet",
+      "filing_id": "b17a9b9b84bca1d2a4e4a3cadc5dd5ba5c85e3f1fd2d758acd3315b5b040ecd9",
+      "published_at": "2025-03-29",
+      "unit": "CNY_thousand",
+      "row": "资产总计 604,351,853 486,038,184 300,151,455 257,433,423",
+      "match_mode": "line",
+      "alternatives": [],
+      "prior_value": 486038184.0,
+      "source_id": "b17a9b9b84bca1d2a4e4a3cadc5dd5ba5c85e3f1fd2d758acd3315b5b040ecd9:156:2"
+     },
+     "short_term_debt": {
+      "label": "短期借款",
+      "page": 157,
+      "statement": "balance_sheet",
+      "filing_id": "b17a9b9b84bca1d2a4e4a3cadc5dd5ba5c85e3f1fd2d758acd3315b5b040ecd9",
+      "published_at": "2025-03-29",
+      "unit": "CNY_thousand",
+      "row": "短期借款 四(28) 31,008,549 8,819,176 1,850,000 400,000",
+      "match_mode": "line",
+      "alternatives": [],
+      "prior_value": 8819176.0,
+      "source_id": "b17a9b9b84bca1d2a4e4a3cadc5dd5ba5c85e3f1fd2d758acd3315b5b040ecd9:157:0"
+     },
+     "current_portion_lt_debt": {
+      "label": "一年内到期的非流动负债",
+      "page": 157,
+      "statement": "balance_sheet",
+      "filing_id": "b17a9b9b84bca1d2a4e4a3cadc5dd5ba5c85e3f1fd2d758acd3315b5b040ecd9",
+      "published_at": "2025-03-29",
+      "unit": "CNY_thousand",
+      "row": "一年内到期的非流动负债 四(36) 39,662,733 14,457,710 9,001,153 6,621,910",
+      "match_mode": "line",
+      "alternatives": [],
+      "prior_value": 14457710.0,
+      "source_id": "b17a9b9b84bca1d2a4e4a3cadc5dd5ba5c85e3f1fd2d758acd3315b5b040ecd9:157:0"
+     },
+     "long_term_debt": {
+      "label": "长期借款",
+      "page": 157,
+      "statement": "balance_sheet",
+      "filing_id": "b17a9b9b84bca1d2a4e4a3cadc5dd5ba5c85e3f1fd2d758acd3315b5b040ecd9",
+      "published_at": "2025-03-29",
+      "unit": "CNY_thousand",
+      "row": "长期借款 四(38) 10,491,757 46,138,736 7,599,900 16,600,000",
+      "match_mode": "line",
+      "alternatives": [],
+      "prior_value": 46138736.0,
+      "source_id": "b17a9b9b84bca1d2a4e4a3cadc5dd5ba5c85e3f1fd2d758acd3315b5b040ecd9:157:1"
+     },
+     "bonds_payable": {
+      "label": "应付债券",
+      "page": 157,
+      "statement": "balance_sheet",
+      "filing_id": "b17a9b9b84bca1d2a4e4a3cadc5dd5ba5c85e3f1fd2d758acd3315b5b040ecd9",
+      "published_at": "2025-03-29",
+      "unit": "CNY_thousand",
+      "row": "应付债券 四(39) 3,266,775 3,217,969 - -",
+      "match_mode": "line",
+      "alternatives": [],
+      "prior_value": 3217969.0,
+      "source_id": "b17a9b9b84bca1d2a4e4a3cadc5dd5ba5c85e3f1fd2d758acd3315b5b040ecd9:157:1"
+     },
+     "accounts_payable": {
+      "label": "应付账款",
+      "page": 157,
+      "statement": "balance_sheet",
+      "filing_id": "b17a9b9b84bca1d2a4e4a3cadc5dd5ba5c85e3f1fd2d758acd3315b5b040ecd9",
+      "published_at": "2025-03-29",
+      "unit": "CNY_thousand",
+      "row": "应付账款 四(31) 92,800,426 72,530,465 - -",
+      "match_mode": "line",
+      "alternatives": [],
+      "prior_value": 72530465.0,
+      "source_id": "b17a9b9b84bca1d2a4e4a3cadc5dd5ba5c85e3f1fd2d758acd3315b5b040ecd9:157:0"
+     },
+     "notes_payable": {
+      "label": "应付票据",
+      "page": 157,
+      "statement": "balance_sheet",
+      "filing_id": "b17a9b9b84bca1d2a4e4a3cadc5dd5ba5c85e3f1fd2d758acd3315b5b040ecd9",
+      "published_at": "2025-03-29",
+      "unit": "CNY_thousand",
+      "row": "应付票据 四(30) 25,973,822 21,707,608 - -",
+      "match_mode": "line",
+      "alternatives": [],
+      "prior_value": 21707608.0,
+      "source_id": "b17a9b9b84bca1d2a4e4a3cadc5dd5ba5c85e3f1fd2d758acd3315b5b040ecd9:157:0"
+     },
+     "contract_liabilities": {
+      "label": "合同负债",
+      "page": 157,
+      "statement": "balance_sheet",
+      "filing_id": "b17a9b9b84bca1d2a4e4a3cadc5dd5ba5c85e3f1fd2d758acd3315b5b040ecd9",
+      "published_at": "2025-03-29",
+      "unit": "CNY_thousand",
+      "row": "合同负债 四(32) 49,254,717 41,765,475 - -",
+      "match_mode": "line",
+      "alternatives": [],
+      "prior_value": 41765475.0,
+      "source_id": "b17a9b9b84bca1d2a4e4a3cadc5dd5ba5c85e3f1fd2d758acd3315b5b040ecd9:157:0"
+     },
+     "payroll_payable": {
+      "label": "应付职工薪酬",
+      "page": 157,
+      "statement": "balance_sheet",
+      "filing_id": "b17a9b9b84bca1d2a4e4a3cadc5dd5ba5c85e3f1fd2d758acd3315b5b040ecd9",
+      "published_at": "2025-03-29",
+      "unit": "CNY_thousand",
+      "row": "应付职工薪酬 四(33) 9,160,841 9,076,027 197,096 169,349",
+      "match_mode": "line",
+      "alternatives": [],
+      "prior_value": 9076027.0,
+      "source_id": "b17a9b9b84bca1d2a4e4a3cadc5dd5ba5c85e3f1fd2d758acd3315b5b040ecd9:157:0"
+     },
+     "taxes_payable": {
+      "label": "应交税费",
+      "page": 157,
+      "statement": "balance_sheet",
+      "filing_id": "b17a9b9b84bca1d2a4e4a3cadc5dd5ba5c85e3f1fd2d758acd3315b5b040ecd9",
+      "published_at": "2025-03-29",
+      "unit": "CNY_thousand",
+      "row": "应交税费 四(34) 6,194,057 5,455,102 695,302 411,715",
+      "match_mode": "line",
+      "alternatives": [],
+      "prior_value": 5455102.0,
+      "source_id": "b17a9b9b84bca1d2a4e4a3cadc5dd5ba5c85e3f1fd2d758acd3315b5b040ecd9:157:0"
+     },
+     "other_payables": {
+      "label": "其他应付款",
+      "page": 157,
+      "statement": "balance_sheet",
+      "filing_id": "b17a9b9b84bca1d2a4e4a3cadc5dd5ba5c85e3f1fd2d758acd3315b5b040ecd9",
+      "published_at": "2025-03-29",
+      "unit": "CNY_thousand",
+      "row": "其他应付款 四(35) 3,686,814 4,442,928 173,890,776 170,693,950",
+      "match_mode": "line",
+      "alternatives": [],
+      "prior_value": 4442928.0,
+      "source_id": "b17a9b9b84bca1d2a4e4a3cadc5dd5ba5c85e3f1fd2d758acd3315b5b040ecd9:157:0"
+     },
+     "deferred_income": {
+      "label": "递延收益",
+      "page": 157,
+      "statement": "balance_sheet",
+      "filing_id": "b17a9b9b84bca1d2a4e4a3cadc5dd5ba5c85e3f1fd2d758acd3315b5b040ecd9",
+      "published_at": "2025-03-29",
+      "unit": "CNY_thousand",
+      "row": "递延收益 四(41) 2,196,222 1,734,932 204,289 157,917",
+      "match_mode": "line",
+      "alternatives": [],
+      "prior_value": 1734932.0,
+      "source_id": "b17a9b9b84bca1d2a4e4a3cadc5dd5ba5c85e3f1fd2d758acd3315b5b040ecd9:157:1"
+     },
+     "lt_payroll_payable": {
+      "label": "长期应付职工薪酬",
+      "page": 157,
+      "statement": "balance_sheet",
+      "filing_id": "b17a9b9b84bca1d2a4e4a3cadc5dd5ba5c85e3f1fd2d758acd3315b5b040ecd9",
+      "published_at": "2025-03-29",
+      "unit": "CNY_thousand",
+      "row": "长期应付职工薪酬 四(42) 1,360,484 1,433,874 - -",
+      "match_mode": "line",
+      "alternatives": [],
+      "prior_value": 1433874.0,
+      "source_id": "b17a9b9b84bca1d2a4e4a3cadc5dd5ba5c85e3f1fd2d758acd3315b5b040ecd9:157:1"
+     },
+     "other_current_liabilities": {
+      "label": "其他流动负债",
+      "page": 157,
+      "statement": "balance_sheet",
+      "filing_id": "b17a9b9b84bca1d2a4e4a3cadc5dd5ba5c85e3f1fd2d758acd3315b5b040ecd9",
+      "published_at": "2025-03-29",
+      "unit": "CNY_thousand",
+      "row": "其他流动负债 四(37) 90,434,867 71,297,928 206,390 147,552",
+      "match_mode": "line",
+      "alternatives": [
+       5455102.0
+      ],
+      "prior_value": 71297928.0,
+      "source_id": "b17a9b9b84bca1d2a4e4a3cadc5dd5ba5c85e3f1fd2d758acd3315b5b040ecd9:157:1"
+     },
+     "trading_fin_liabilities": {
+      "label": "交易性金融负债",
+      "page": 157,
+      "statement": "balance_sheet",
+      "filing_id": "b17a9b9b84bca1d2a4e4a3cadc5dd5ba5c85e3f1fd2d758acd3315b5b040ecd9",
+      "published_at": "2025-03-29",
+      "unit": "CNY_thousand",
+      "row": "交易性金融负债 四(29) 873,776 1,346,674 - -",
+      "match_mode": "line",
+      "alternatives": [],
+      "prior_value": 1346674.0,
+      "source_id": "b17a9b9b84bca1d2a4e4a3cadc5dd5ba5c85e3f1fd2d758acd3315b5b040ecd9:157:0"
+     },
+     "derivative_fin_liabilities": {
+      "label": "衍生金融负债",
+      "page": 157,
+      "statement": "balance_sheet",
+      "filing_id": "b17a9b9b84bca1d2a4e4a3cadc5dd5ba5c85e3f1fd2d758acd3315b5b040ecd9",
+      "published_at": "2025-03-29",
+      "unit": "CNY_thousand",
+      "row": "衍生金融负债 四(3) 2,631,860 257,668 - -",
+      "match_mode": "line",
+      "alternatives": [],
+      "prior_value": 257668.0,
+      "source_id": "b17a9b9b84bca1d2a4e4a3cadc5dd5ba5c85e3f1fd2d758acd3315b5b040ecd9:157:0"
+     },
+     "lease_liability": {
+      "label": "租赁负债",
+      "page": 157,
+      "statement": "balance_sheet",
+      "filing_id": "b17a9b9b84bca1d2a4e4a3cadc5dd5ba5c85e3f1fd2d758acd3315b5b040ecd9",
+      "published_at": "2025-03-29",
+      "unit": "CNY_thousand",
+      "row": "租赁负债 四(40) 1,825,258 2,047,319 1,523 -",
+      "match_mode": "line",
+      "alternatives": [],
+      "prior_value": 2047319.0,
+      "source_id": "b17a9b9b84bca1d2a4e4a3cadc5dd5ba5c85e3f1fd2d758acd3315b5b040ecd9:157:1"
+     },
+     "provisions": {
+      "label": "预计负债",
+      "page": 157,
+      "statement": "balance_sheet",
+      "filing_id": "b17a9b9b84bca1d2a4e4a3cadc5dd5ba5c85e3f1fd2d758acd3315b5b040ecd9",
+      "published_at": "2025-03-29",
+      "unit": "CNY_thousand",
+      "row": "预计负债 781,733 782,539 - -",
+      "match_mode": "line",
+      "alternatives": [],
+      "prior_value": 782539.0,
+      "source_id": "b17a9b9b84bca1d2a4e4a3cadc5dd5ba5c85e3f1fd2d758acd3315b5b040ecd9:157:1"
+     },
+     "deferred_tax_liability": {
+      "label": "递延所得税负债",
+      "page": 157,
+      "statement": "balance_sheet",
+      "filing_id": "b17a9b9b84bca1d2a4e4a3cadc5dd5ba5c85e3f1fd2d758acd3315b5b040ecd9",
+      "published_at": "2025-03-29",
+      "unit": "CNY_thousand",
+      "row": "递延所得税负债 四(24) 4,896,815 5,098,280 - -",
+      "match_mode": "line",
+      "alternatives": [],
+      "prior_value": 5098280.0,
+      "source_id": "b17a9b9b84bca1d2a4e4a3cadc5dd5ba5c85e3f1fd2d758acd3315b5b040ecd9:157:1"
+     },
+     "other_noncurrent_liabilities": {
+      "label": "其他非流动负债",
+      "page": 157,
+      "statement": "balance_sheet",
+      "filing_id": "b17a9b9b84bca1d2a4e4a3cadc5dd5ba5c85e3f1fd2d758acd3315b5b040ecd9",
+      "published_at": "2025-03-29",
+      "unit": "CNY_thousand",
+      "row": "其他非流动负债 45,612 39,165 - -",
+      "match_mode": "line",
+      "alternatives": [],
+      "prior_value": 39165.0,
+      "source_id": "b17a9b9b84bca1d2a4e4a3cadc5dd5ba5c85e3f1fd2d758acd3315b5b040ecd9:157:1"
+     },
+     "deposits_taken": {
+      "label": "吸收存款及同业存放",
+      "page": 157,
+      "statement": "balance_sheet",
+      "filing_id": "b17a9b9b84bca1d2a4e4a3cadc5dd5ba5c85e3f1fd2d758acd3315b5b040ecd9",
+      "published_at": "2025-03-29",
+      "unit": "CNY_thousand",
+      "row": "吸收存款及同业存放 137,344 88,960 - -",
+      "match_mode": "line",
+      "alternatives": [],
+      "prior_value": 88960.0,
+      "source_id": "b17a9b9b84bca1d2a4e4a3cadc5dd5ba5c85e3f1fd2d758acd3315b5b040ecd9:157:0"
+     },
+     "current_liabilities": {
+      "label": "流动负债合计",
+      "page": 157,
+      "statement": "balance_sheet",
+      "filing_id": "b17a9b9b84bca1d2a4e4a3cadc5dd5ba5c85e3f1fd2d758acd3315b5b040ecd9",
+      "published_at": "2025-03-29",
+      "unit": "CNY_thousand",
+      "row": "流动负债合计 351,819,806 251,245,721 185,840,717 178,444,476",
+      "match_mode": "line",
+      "alternatives": [],
+      "prior_value": 251245721.0,
+      "source_id": "b17a9b9b84bca1d2a4e4a3cadc5dd5ba5c85e3f1fd2d758acd3315b5b040ecd9:157:1"
+     },
+     "total_liabilities": {
+      "label": "负债合计",
+      "page": 157,
+      "statement": "balance_sheet",
+      "filing_id": "b17a9b9b84bca1d2a4e4a3cadc5dd5ba5c85e3f1fd2d758acd3315b5b040ecd9",
+      "published_at": "2025-03-29",
+      "unit": "CNY_thousand",
+      "row": "负债合计 376,684,462 311,738,5",
+      "match_mode": "line",
+      "alternatives": [],
+      "prior_value": null,
+      "source_id": "b17a9b9b84bca1d2a4e4a3cadc5dd5ba5c85e3f1fd2d758acd3315b5b040ecd9:157:1"
+     },
+     "equity_parent": {
+      "label": "归属于母公司股东权益合计",
+      "page": 157,
+      "statement": "balance_sheet",
+      "filing_id": "b17a9b9b84bca1d2a4e4a3cadc5dd5ba5c85e3f1fd2d758acd3315b5b040ecd9",
+      "published_at": "2025-03-29",
+      "unit": "CNY_thousand",
+      "row": "归属于母公司股东权益合计 216,750,057 162,878,825 106,505,026 62,231,030",
+      "match_mode": "line",
+      "alternatives": [],
+      "prior_value": 162878825.0,
+      "source_id": "b17a9b9b84bca1d2a4e4a3cadc5dd5ba5c85e3f1fd2d758acd3315b5b040ecd9:157:2"
+     },
+     "total_equity": {
+      "label": "股东权益合计",
+      "page": 157,
+      "statement": "balance_sheet",
+      "filing_id": "b17a9b9b84bca1d2a4e4a3cadc5dd5ba5c85e3f1fd2d758acd3315b5b040ecd9",
+      "published_at": "2025-03-29",
+      "unit": "CNY_thousand",
+      "row": "股东权益合计 227,667,391 174,299,649 106,505,026 62,231,030",
+      "match_mode": "line",
+      "alternatives": [],
+      "prior_value": 174299649.0,
+      "source_id": "b17a9b9b84bca1d2a4e4a3cadc5dd5ba5c85e3f1fd2d758acd3315b5b040ecd9:157:2"
+     },
+     "cfo": {
+      "label": "经营活动产生的现金流量净额",
+      "page": 160,
+      "statement": "cashflow",
+      "filing_id": "b17a9b9b84bca1d2a4e4a3cadc5dd5ba5c85e3f1fd2d758acd3315b5b040ecd9",
+      "published_at": "2025-03-29",
+      "unit": "CNY_thousand",
+      "row": "经营活动产生的现金流量净额 四(65)(h) 60,511,572 57,902,611 4,645,875 17,516,442",
+      "match_mode": "line",
+      "alternatives": [],
+      "prior_value": 57902611.0,
+      "source_id": "b17a9b9b84bca1d2a4e4a3cadc5dd5ba5c85e3f1fd2d758acd3315b5b040ecd9:160:1"
+     },
+     "cfi": {
+      "label": "投资活动使用的现金流量净额",
+      "page": 160,
+      "statement": "cashflow",
+      "filing_id": "b17a9b9b84bca1d2a4e4a3cadc5dd5ba5c85e3f1fd2d758acd3315b5b040ecd9",
+      "published_at": "2025-03-29",
+      "unit": "CNY_thousand",
+      "row": "投资活动使用的现金流量净额 (87,901,802) (31,219,855) (32,782,384) (423,659)",
+      "match_mode": "line",
+      "alternatives": [],
+      "prior_value": -31219855.0,
+      "source_id": "b17a9b9b84bca1d2a4e4a3cadc5dd5ba5c85e3f1fd2d758acd3315b5b040ecd9:160:2"
+     },
+     "cff": {
+      "label": "筹资活动产生/(使用)的现金流量净额",
+      "page": 160,
+      "statement": "cashflow",
+      "filing_id": "b17a9b9b84bca1d2a4e4a3cadc5dd5ba5c85e3f1fd2d758acd3315b5b040ecd9",
+      "published_at": "2025-03-29",
+      "unit": "CNY_thousand",
+      "row": "筹资活动产生/(使用)的现金流量净额 22,697,954 (17,910,213) 5,736,041 (15,713,854)",
+      "match_mode": "line",
+      "alternatives": [
+       -2170885.0
+      ],
+      "prior_value": -17910213.0,
+      "source_id": "b17a9b9b84bca1d2a4e4a3cadc5dd5ba5c85e3f1fd2d758acd3315b5b040ecd9:160:4"
+     },
+     "capex": {
+      "label": "购建固定资产、无形资产和其他长期资产支付的现金",
+      "page": 160,
+      "statement": "cashflow",
+      "filing_id": "b17a9b9b84bca1d2a4e4a3cadc5dd5ba5c85e3f1fd2d758acd3315b5b040ecd9",
+      "published_at": "2025-03-29",
+      "unit": "CNY_thousand",
+      "row": "购建固定资产、无形资产和其他长期资产支付的现金 (7,839,636) (6,314,051) (570,950) (872,027)",
+      "match_mode": "joined",
+      "alternatives": [],
+      "prior_value": -6314051.0,
+      "source_id": "b17a9b9b84bca1d2a4e4a3cadc5dd5ba5c85e3f1fd2d758acd3315b5b040ecd9:160:2"
+     },
+     "fx_effect": {
+      "label": "汇率变动对现金及现金等价物的影响",
+      "page": 160,
+      "statement": "cashflow",
+      "filing_id": "b17a9b9b84bca1d2a4e4a3cadc5dd5ba5c85e3f1fd2d758acd3315b5b040ecd9",
+      "published_at": "2025-03-29",
+      "unit": "CNY_thousand",
+      "row": "四、汇率变动对现金及现金等价物的影响 (76,256) (17,251) - -",
+      "match_mode": "line",
+      "alternatives": [],
+      "prior_value": -17251.0,
+      "source_id": "b17a9b9b84bca1d2a4e4a3cadc5dd5ba5c85e3f1fd2d758acd3315b5b040ecd9:160:4"
+     },
+     "cash_begin": {
+      "label": "年初现金及现金等价物余额",
+      "page": 160,
+      "statement": "cashflow",
+      "filing_id": "b17a9b9b84bca1d2a4e4a3cadc5dd5ba5c85e3f1fd2d758acd3315b5b040ecd9",
+      "published_at": "2025-03-29",
+      "unit": "CNY_thousand",
+      "row": "加：年初现金及现金等价物余额 59,887,260 51,131,968 29,283,158 27,904,229",
+      "match_mode": "line",
+      "alternatives": [],
+      "prior_value": 51131968.0,
+      "source_id": "b17a9b9b84bca1d2a4e4a3cadc5dd5ba5c85e3f1fd2d758acd3315b5b040ecd9:160:4"
+     },
+     "cash_end": {
+      "label": "年末现金及现金等价物余额",
+      "page": 160,
+      "statement": "cashflow",
+      "filing_id": "b17a9b9b84bca1d2a4e4a3cadc5dd5ba5c85e3f1fd2d758acd3315b5b040ecd9",
+      "published_at": "2025-03-29",
+      "unit": "CNY_thousand",
+      "row": "六、年末现金及现金等价物余额 四(65)(i) 55,118,728 59,887,260 6,882,690 29,283,158",
+      "match_mode": "line",
+      "alternatives": [],
+      "prior_value": 59887260.0,
+      "source_id": "b17a9b9b84bca1d2a4e4a3cadc5dd5ba5c85e3f1fd2d758acd3315b5b040ecd9:160:4"
+     },
+     "da": {
+      "label": "折旧和摊销",
+      "page": 256,
+      "statement": "cashflow",
+      "filing_id": "b17a9b9b84bca1d2a4e4a3cadc5dd5ba5c85e3f1fd2d758acd3315b5b040ecd9",
+      "published_at": "2025-03-29",
+      "unit": "CNY_thousand",
+      "row": "折旧和摊销 7,823,840 7,348,921",
+      "match_mode": "line",
+      "alternatives": [],
+      "prior_value": 7348921.0,
+      "source_id": "b17a9b9b84bca1d2a4e4a3cadc5dd5ba5c85e3f1fd2d758acd3315b5b040ecd9:256:0"
+     }
+    },
+    "missing": [],
+    "warnings": [
+     "finance_income: secondary rows report other values [-14505864.0]; first statement row used",
+     "net_profit: secondary rows report other values [38537237.0]; first statement row used",
+     "other_current_liabilities: secondary rows report other values [5455102.0]; first statement row used",
+     "cff: secondary rows report other values [-2170885.0]; first statement row used"
+    ]
+   },
+   "2025": {
+    "filing": {
+     "filing_id": "16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6",
+     "published_at": "2026-03-31",
+     "kind": "annual"
+    },
+    "values": {
+     "revenue": 456451731.0,
+     "cogs": -335989528.0,
+     "taxes_surcharges": -2217289.0,
+     "selling_expense": -42891490.0,
+     "admin_expense": -16092311.0,
+     "rd_expense": -17787624.0,
+     "finance_income": 5903546.0,
+     "operating_profit": 52978773.0,
+     "profit_before_tax": 53085343.0,
+     "income_tax": -8565147.0,
+     "net_profit": 44520196.0,
+     "net_profit_parent": 43945411.0,
+     "cash": 85247150.0,
+     "accounts_receivable": 40450097.0,
+     "inventory": 64628834.0,
+     "current_assets": 416662341.0,
+     "total_assets": 608791766.0,
+     "short_term_debt": 43904550.0,
+     "current_portion_lt_debt": 5821777.0,
+     "long_term_debt": 12658843.0,
+     "bonds_payable": 3194774.0,
+     "accounts_payable": 103680491.0,
+     "notes_payable": 27121881.0,
+     "contract_liabilities": 46993060.0,
+     "payroll_payable": 9645445.0,
+     "taxes_payable": 7164093.0,
+     "other_payables": 4823476.0,
+     "deferred_income": 2638278.0,
+     "lt_payroll_payable": 1376865.0,
+     "other_current_liabilities": 92537419.0,
+     "trading_fin_liabilities": 706439.0,
+     "derivative_fin_liabilities": 850959.0,
+     "lease_liability": 1901053.0,
+     "provisions": 853874.0,
+     "deferred_tax_liability": 5891940.0,
+     "other_noncurrent_liabilities": 468216.0,
+     "deposits_taken": 134110.0,
+     "current_liabilities": 343383700.0,
+     "total_liabilities": 372367543.0,
+     "equity_parent": 223221305.0,
+     "total_equity": 236424223.0,
+     "cfo": 53345930.0,
+     "cfi": 25340273.0,
+     "cff": -64957779.0,
+     "capex": -11141889.0,
+     "fx_effect": -338482.0,
+     "cash_begin": 55118728.0,
+     "cash_end": 68508670.0,
+     "da": 9339695.0
+    },
+    "fields": {
+     "revenue": {
+      "label": "营业收入",
+      "page": 135,
+      "statement": "income",
+      "filing_id": "16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6",
+      "published_at": "2026-03-31",
+      "unit": "CNY_thousand",
+      "row": "其中：营业收入 十八(3) 456,451,731 407,149,600 936,519 946,607",
+      "match_mode": "line",
+      "alternatives": [],
+      "prior_value": 407149600.0,
+      "source_id": "16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6:135:0"
+     },
+     "cogs": {
+      "label": "营业成本",
+      "page": 135,
+      "statement": "income",
+      "filing_id": "16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6",
+      "published_at": "2026-03-31",
+      "unit": "CNY_thousand",
+      "row": "减：营业成本 四(48) (335,989,528) (299,584,935) (63,771) (40,440)",
+      "match_mode": "line",
+      "alternatives": [],
+      "prior_value": -299584935.0,
+      "source_id": "16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6:135:0"
+     },
+     "taxes_surcharges": {
+      "label": "税金及附加",
+      "page": 135,
+      "statement": "income",
+      "filing_id": "16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6",
+      "published_at": "2026-03-31",
+      "unit": "CNY_thousand",
+      "row": "税金及附加 四(50) (2,217,289) (2,119,625) (46,361) (49,254)",
+      "match_mode": "line",
+      "alternatives": [],
+      "prior_value": -2119625.0,
+      "source_id": "16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6:135:0"
+     },
+     "selling_expense": {
+      "label": "销售费用",
+      "page": 135,
+      "statement": "income",
+      "filing_id": "16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6",
+      "published_at": "2026-03-31",
+      "unit": "CNY_thousand",
+      "row": "销售费用 四(51) (42,891,490) (38,753,649) - -",
+      "match_mode": "line",
+      "alternatives": [],
+      "prior_value": -38753649.0,
+      "source_id": "16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6:135:0"
+     },
+     "admin_expense": {
+      "label": "管理费用",
+      "page": 135,
+      "statement": "income",
+      "filing_id": "16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6",
+      "published_at": "2026-03-31",
+      "unit": "CNY_thousand",
+      "row": "管理费用 四(52) (16,092,311) (14,505,864) (1,542,725) (1,516,146)",
+      "match_mode": "line",
+      "alternatives": [],
+      "prior_value": -14505864.0,
+      "source_id": "16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6:135:0"
+     },
+     "rd_expense": {
+      "label": "研发费用",
+      "page": 135,
+      "statement": "income",
+      "filing_id": "16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6",
+      "published_at": "2026-03-31",
+      "unit": "CNY_thousand",
+      "row": "研发费用 四(53) (17,787,624) (16,232,771) - -",
+      "match_mode": "line",
+      "alternatives": [],
+      "prior_value": -16232771.0,
+      "source_id": "16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6:135:0"
+     },
+     "finance_income": {
+      "label": "财务收入",
+      "page": 135,
+      "statement": "income",
+      "filing_id": "16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6",
+      "published_at": "2026-03-31",
+      "unit": "CNY_thousand",
+      "row": "财务收入 四(54) 5,903,546 3,329,248 521,123 2,0",
+      "match_mode": "line",
+      "alternatives": [],
+      "prior_value": 3329248.0,
+      "source_id": "16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6:135:0"
+     },
+     "operating_profit": {
+      "label": "营业利润",
+      "page": 135,
+      "statement": "income",
+      "filing_id": "16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6",
+      "published_at": "2026-03-31",
+      "unit": "CNY_thousand",
+      "row": "二、营业利润 52,978,773 46,393,752 29,166,472 28,720,667",
+      "match_mode": "line",
+      "alternatives": [],
+      "prior_value": 46393752.0,
+      "source_id": "16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6:135:1"
+     },
+     "profit_before_tax": {
+      "label": "利润总额",
+      "page": 135,
+      "statement": "income",
+      "filing_id": "16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6",
+      "published_at": "2026-03-31",
+      "unit": "CNY_thousand",
+      "row": "三、利润总额 53,085,343 46,689,746 29,210,298 28,788,211",
+      "match_mode": "line",
+      "alternatives": [],
+      "prior_value": 46689746.0,
+      "source_id": "16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6:135:2"
+     },
+     "income_tax": {
+      "label": "所得税(费用)/贷项",
+      "page": 135,
+      "statement": "income",
+      "filing_id": "16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6",
+      "published_at": "2026-03-31",
+      "unit": "CNY_thousand",
+      "row": "减：所得税(费用)/贷项 四(62) (8,565,147) (7,932,532) 204,833 (271,147)",
+      "match_mode": "line",
+      "alternatives": [],
+      "prior_value": -7932532.0,
+      "source_id": "16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6:135:2"
+     },
+     "net_profit": {
+      "label": "净利润",
+      "page": 135,
+      "statement": "income",
+      "filing_id": "16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6",
+      "published_at": "2026-03-31",
+      "unit": "CNY_thousand",
+      "row": "四、净利润 44,520,196 38,757,214 29,415,131 28,517,064",
+      "match_mode": "line",
+      "alternatives": [
+       43945411.0
+      ],
+      "prior_value": 38757214.0,
+      "source_id": "16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6:135:2"
+     },
+     "net_profit_parent": {
+      "label": "归属于母公司股东的净利润",
+      "page": 135,
+      "statement": "income",
+      "filing_id": "16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6",
+      "published_at": "2026-03-31",
+      "unit": "CNY_thousand",
+      "row": "归属于母公司股东的净利润 43,945,411 38,537,237 29,415,131 28,517,064",
+      "match_mode": "joined",
+      "alternatives": [],
+      "prior_value": 38537237.0,
+      "source_id": "16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6:135:2"
+     },
+     "cash": {
+      "label": "货币资金",
+      "page": 132,
+      "statement": "balance_sheet",
+      "filing_id": "16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6",
+      "published_at": "2026-03-31",
+      "unit": "CNY_thousand",
+      "row": "货币资金 四(1) 85,247,150 140,410,308 23,178,076 18,441,820",
+      "match_mode": "line",
+      "alternatives": [],
+      "prior_value": 140410308.0,
+      "source_id": "16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6:132:0"
+     },
+     "accounts_receivable": {
+      "label": "应收账款",
+      "page": 132,
+      "statement": "balance_sheet",
+      "filing_id": "16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6",
+      "published_at": "2026-03-31",
+      "unit": "CNY_thousand",
+      "row": "应收账款 四(5) 40,450,097 35,798,974 - -",
+      "match_mode": "line",
+      "alternatives": [],
+      "prior_value": 35798974.0,
+      "source_id": "16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6:132:0"
+     },
+     "inventory": {
+      "label": "存货",
+      "page": 132,
+      "statement": "balance_sheet",
+      "filing_id": "16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6",
+      "published_at": "2026-03-31",
+      "unit": "CNY_thousand",
+      "row": "存货 四(11) 64,628,834 63,339,188 -",
+      "match_mode": "line",
+      "alternatives": [],
+      "prior_value": 63339188.0,
+      "source_id": "16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6:132:0"
+     },
+     "current_assets": {
+      "label": "流动资产合计",
+      "page": 132,
+      "statement": "balance_sheet",
+      "filing_id": "16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6",
+      "published_at": "2026-03-31",
+      "unit": "CNY_thousand",
+      "row": "流动资产合计 416,662,341 389,063,786 127,272,108 99,393,257",
+      "match_mode": "line",
+      "alternatives": [],
+      "prior_value": 389063786.0,
+      "source_id": "16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6:132:1"
+     },
+     "total_assets": {
+      "label": "资产总计",
+      "page": 132,
+      "statement": "balance_sheet",
+      "filing_id": "16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6",
+      "published_at": "2026-03-31",
+      "unit": "CNY_thousand",
+      "row": "资产总计 608,791,766 604,351,853 295,444,621 300,151,455",
+      "match_mode": "line",
+      "alternatives": [],
+      "prior_value": 604351853.0,
+      "source_id": "16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6:132:2"
+     },
+     "short_term_debt": {
+      "label": "短期借款",
+      "page": 133,
+      "statement": "balance_sheet",
+      "filing_id": "16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6",
+      "published_at": "2026-03-31",
+      "unit": "CNY_thousand",
+      "row": "短期借款 四(27) 43,904,550 31,008,549 10,000,000 1,850,000",
+      "match_mode": "line",
+      "alternatives": [],
+      "prior_value": 31008549.0,
+      "source_id": "16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6:133:0"
+     },
+     "current_portion_lt_debt": {
+      "label": "一年内到期的非流动负债",
+      "page": 133,
+      "statement": "balance_sheet",
+      "filing_id": "16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6",
+      "published_at": "2026-03-31",
+      "unit": "CNY_thousand",
+      "row": "一年内到期的非流动负债 四(35) 5,821,777 39,662,733 3,998,242 9,001,153",
+      "match_mode": "line",
+      "alternatives": [],
+      "prior_value": 39662733.0,
+      "source_id": "16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6:133:0"
+     },
+     "long_term_debt": {
+      "label": "长期借款",
+      "page": 133,
+      "statement": "balance_sheet",
+      "filing_id": "16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6",
+      "published_at": "2026-03-31",
+      "unit": "CNY_thousand",
+      "row": "长期借款 四(37) 12,658,843 10,491,757 9,592,200 7,599,900",
+      "match_mode": "line",
+      "alternatives": [],
+      "prior_value": 10491757.0,
+      "source_id": "16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6:133:1"
+     },
+     "bonds_payable": {
+      "label": "应付债券",
+      "page": 133,
+      "statement": "balance_sheet",
+      "filing_id": "16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6",
+      "published_at": "2026-03-31",
+      "unit": "CNY_thousand",
+      "row": "应付债券 四(38) 3,194,774 3,266,775 - -",
+      "match_mode": "line",
+      "alternatives": [],
+      "prior_value": 3266775.0,
+      "source_id": "16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6:133:1"
+     },
+     "accounts_payable": {
+      "label": "应付账款",
+      "page": 133,
+      "statement": "balance_sheet",
+      "filing_id": "16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6",
+      "published_at": "2026-03-31",
+      "unit": "CNY_thousand",
+      "row": "应付账款 四(30) 103,680,491 92,800,426 - -",
+      "match_mode": "line",
+      "alternatives": [],
+      "prior_value": 92800426.0,
+      "source_id": "16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6:133:0"
+     },
+     "notes_payable": {
+      "label": "应付票据",
+      "page": 133,
+      "statement": "balance_sheet",
+      "filing_id": "16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6",
+      "published_at": "2026-03-31",
+      "unit": "CNY_thousand",
+      "row": "应付票据 四(29) 27,121,881 25,973,822 - -",
+      "match_mode": "line",
+      "alternatives": [],
+      "prior_value": 25973822.0,
+      "source_id": "16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6:133:0"
+     },
+     "contract_liabilities": {
+      "label": "合同负债",
+      "page": 133,
+      "statement": "balance_sheet",
+      "filing_id": "16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6",
+      "published_at": "2026-03-31",
+      "unit": "CNY_thousand",
+      "row": "合同负债 四(31) 46,993,060 49,254,717 - -",
+      "match_mode": "line",
+      "alternatives": [],
+      "prior_value": 49254717.0,
+      "source_id": "16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6:133:0"
+     },
+     "payroll_payable": {
+      "label": "应付职工薪酬",
+      "page": 133,
+      "statement": "balance_sheet",
+      "filing_id": "16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6",
+      "published_at": "2026-03-31",
+      "unit": "CNY_thousand",
+      "row": "应付职工薪酬 四(32) 9,645,445 9,160,841 184,936 197,096",
+      "match_mode": "line",
+      "alternatives": [],
+      "prior_value": 9160841.0,
+      "source_id": "16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6:133:0"
+     },
+     "taxes_payable": {
+      "label": "应交税费",
+      "page": 133,
+      "statement": "balance_sheet",
+      "filing_id": "16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6",
+      "published_at": "2026-03-31",
+      "unit": "CNY_thousand",
+      "row": "应交税费 四(33) 7,164,093 6,194,057 247,560 695,302",
+      "match_mode": "line",
+      "alternatives": [],
+      "prior_value": 6194057.0,
+      "source_id": "16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6:133:0"
+     },
+     "other_payables": {
+      "label": "其他应付款",
+      "page": 133,
+      "statement": "balance_sheet",
+      "filing_id": "16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6",
+      "published_at": "2026-03-31",
+      "unit": "CNY_thousand",
+      "row": "其他应付款 四(34) 4,823,476 3,686,814 172,931,222 173,890,776",
+      "match_mode": "line",
+      "alternatives": [],
+      "prior_value": 3686814.0,
+      "source_id": "16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6:133:0"
+     },
+     "deferred_income": {
+      "label": "递延收益",
+      "page": 133,
+      "statement": "balance_sheet",
+      "filing_id": "16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6",
+      "published_at": "2026-03-31",
+      "unit": "CNY_thousand",
+      "row": "递延收益 四(40) 2,638,278 2,196,222 267,856 204,289",
+      "match_mode": "line",
+      "alternatives": [],
+      "prior_value": 2196222.0,
+      "source_id": "16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6:133:1"
+     },
+     "lt_payroll_payable": {
+      "label": "长期应付职工薪酬",
+      "page": 133,
+      "statement": "balance_sheet",
+      "filing_id": "16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6",
+      "published_at": "2026-03-31",
+      "unit": "CNY_thousand",
+      "row": "长期应付职工薪酬 四(41) 1,376,865 1,360,484 - -",
+      "match_mode": "line",
+      "alternatives": [],
+      "prior_value": 1360484.0,
+      "source_id": "16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6:133:1"
+     },
+     "other_current_liabilities": {
+      "label": "其他流动负债",
+      "page": 133,
+      "statement": "balance_sheet",
+      "filing_id": "16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6",
+      "published_at": "2026-03-31",
+      "unit": "CNY_thousand",
+      "row": "其他流动负债 四(36) 92,537,419 90,434,867 166,729 206,390",
+      "match_mode": "line",
+      "alternatives": [
+       6194057.0
+      ],
+      "prior_value": 90434867.0,
+      "source_id": "16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6:133:1"
+     },
+     "trading_fin_liabilities": {
+      "label": "交易性金融负债",
+      "page": 133,
+      "statement": "balance_sheet",
+      "filing_id": "16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6",
+      "published_at": "2026-03-31",
+      "unit": "CNY_thousand",
+      "row": "交易性金融负债 四(28) 706,439 873,776 - -",
+      "match_mode": "line",
+      "alternatives": [],
+      "prior_value": 873776.0,
+      "source_id": "16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6:133:0"
+     },
+     "derivative_fin_liabilities": {
+      "label": "衍生金融负债",
+      "page": 133,
+      "statement": "balance_sheet",
+      "filing_id": "16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6",
+      "published_at": "2026-03-31",
+      "unit": "CNY_thousand",
+      "row": "衍生金融负债 四(3) 850,959 2,631,860 - -",
+      "match_mode": "line",
+      "alternatives": [],
+      "prior_value": 2631860.0,
+      "source_id": "16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6:133:0"
+     },
+     "lease_liability": {
+      "label": "租赁负债",
+      "page": 133,
+      "statement": "balance_sheet",
+      "filing_id": "16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6",
+      "published_at": "2026-03-31",
+      "unit": "CNY_thousand",
+      "row": "租赁负债 四(39) 1,901,053 1,825,258 3,206 1,523",
+      "match_mode": "line",
+      "alternatives": [],
+      "prior_value": 1825258.0,
+      "source_id": "16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6:133:1"
+     },
+     "provisions": {
+      "label": "预计负债",
+      "page": 133,
+      "statement": "balance_sheet",
+      "filing_id": "16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6",
+      "published_at": "2026-03-31",
+      "unit": "CNY_thousand",
+      "row": "预计负债 853,874 781,733 - -",
+      "match_mode": "line",
+      "alternatives": [],
+      "prior_value": 781733.0,
+      "source_id": "16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6:133:1"
+     },
+     "deferred_tax_liability": {
+      "label": "递延所得税负债",
+      "page": 133,
+      "statement": "balance_sheet",
+      "filing_id": "16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6",
+      "published_at": "2026-03-31",
+      "unit": "CNY_thousand",
+      "row": "递延所得税负债 四(23) 5,891,940 4,896,815 - -",
+      "match_mode": "line",
+      "alternatives": [],
+      "prior_value": 4896815.0,
+      "source_id": "16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6:133:1"
+     },
+     "other_noncurrent_liabilities": {
+      "label": "其他非流动负债",
+      "page": 133,
+      "statement": "balance_sheet",
+      "filing_id": "16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6",
+      "published_at": "2026-03-31",
+      "unit": "CNY_thousand",
+      "row": "其他非流动负债 468,216 45,612 - -",
+      "match_mode": "line",
+      "alternatives": [],
+      "prior_value": 45612.0,
+      "source_id": "16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6:133:1"
+     },
+     "deposits_taken": {
+      "label": "吸收存款及同业存放",
+      "page": 133,
+      "statement": "balance_sheet",
+      "filing_id": "16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6",
+      "published_at": "2026-03-31",
+      "unit": "CNY_thousand",
+      "row": "吸收存款及同业存放 134,110 137,344 - -",
+      "match_mode": "line",
+      "alternatives": [],
+      "prior_value": 137344.0,
+      "source_id": "16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6:133:0"
+     },
+     "current_liabilities": {
+      "label": "流动负债合计",
+      "page": 133,
+      "statement": "balance_sheet",
+      "filing_id": "16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6",
+      "published_at": "2026-03-31",
+      "unit": "CNY_thousand",
+      "row": "流动负债合计 343,383,700 351,819,806 187,528,689 185,840,717",
+      "match_mode": "line",
+      "alternatives": [],
+      "prior_value": 351819806.0,
+      "source_id": "16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6:133:1"
+     },
+     "total_liabilities": {
+      "label": "负债合计",
+      "page": 133,
+      "statement": "balance_sheet",
+      "filing_id": "16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6",
+      "published_at": "2026-03-31",
+      "unit": "CNY_thousand",
+      "row": "负债合计 372,367,543 376,684,462 197,3",
+      "match_mode": "line",
+      "alternatives": [],
+      "prior_value": 376684462.0,
+      "source_id": "16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6:133:1"
+     },
+     "equity_parent": {
+      "label": "归属于母公司股东权益合计",
+      "page": 133,
+      "statement": "balance_sheet",
+      "filing_id": "16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6",
+      "published_at": "2026-03-31",
+      "unit": "CNY_thousand",
+      "row": "归属于母公司股东权益合计 223,221,305 216,750,057 98,052,670 106,505,026",
+      "match_mode": "line",
+      "alternatives": [],
+      "prior_value": 216750057.0,
+      "source_id": "16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6:133:2"
+     },
+     "total_equity": {
+      "label": "股东权益合计",
+      "page": 133,
+      "statement": "balance_sheet",
+      "filing_id": "16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6",
+      "published_at": "2026-03-31",
+      "unit": "CNY_thousand",
+      "row": "股东权益合计 236,424,223 227,667,391 98,052,670 106,505,026",
+      "match_mode": "line",
+      "alternatives": [],
+      "prior_value": 227667391.0,
+      "source_id": "16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6:133:2"
+     },
+     "cfo": {
+      "label": "经营活动产生/(使用)的现金流量净额",
+      "page": 137,
+      "statement": "cashflow",
+      "filing_id": "16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6",
+      "published_at": "2026-03-31",
+      "unit": "CNY_thousand",
+      "row": "经营活动产生/(使用)的现金流量净额 四(64)(h) 53,345,930 60,511,572 (11,628,058) 4,645,875",
+      "match_mode": "line",
+      "alternatives": [],
+      "prior_value": 60511572.0,
+      "source_id": "16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6:137:1"
+     },
+     "cfi": {
+      "label": "投资活动产生/(使用)的现金流量净额",
+      "page": 137,
+      "statement": "cashflow",
+      "filing_id": "16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6",
+      "published_at": "2026-03-31",
+      "unit": "CNY_thousand",
+      "row": "投资活动产生/(使用)的现金流量净额 25,340,273 (87,901,802) 61,045,937 (32,782,384)",
+      "match_mode": "line",
+      "alternatives": [],
+      "prior_value": -87901802.0,
+      "source_id": "16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6:137:3"
+     },
+     "cff": {
+      "label": "筹资活动(使用)/产生的现金流量净额",
+      "page": 137,
+      "statement": "cashflow",
+      "filing_id": "16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6",
+      "published_at": "2026-03-31",
+      "unit": "CNY_thousand",
+      "row": "筹资活动(使用)/产生的现金流量净额 (64,957,779) 22,697,954 (37,445,961) 5,736,041",
+      "match_mode": "line",
+      "alternatives": [],
+      "prior_value": 22697954.0,
+      "source_id": "16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6:137:4"
+     },
+     "capex": {
+      "label": "购建固定资产、无形资产和其他长期资产支付的现金",
+      "page": 137,
+      "statement": "cashflow",
+      "filing_id": "16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6",
+      "published_at": "2026-03-31",
+      "unit": "CNY_thousand",
+      "row": "购建固定资产、无形资产和其他长期资产支付的现金 (11,141,889) (7,839,636) (386,032) (570,950)",
+      "match_mode": "joined",
+      "alternatives": [],
+      "prior_value": -7839636.0,
+      "source_id": "16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6:137:2"
+     },
+     "fx_effect": {
+      "label": "汇率变动对现金及现金等价物的影响",
+      "page": 137,
+      "statement": "cashflow",
+      "filing_id": "16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6",
+      "published_at": "2026-03-31",
+      "unit": "CNY_thousand",
+      "row": "四、汇率变动对现金及现金等价物的影响 (338,482) (76,256) - -",
+      "match_mode": "line",
+      "alternatives": [],
+      "prior_value": -76256.0,
+      "source_id": "16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6:137:4"
+     },
+     "cash_begin": {
+      "label": "年初现金及现金等价物余额",
+      "page": 137,
+      "statement": "cashflow",
+      "filing_id": "16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6",
+      "published_at": "2026-03-31",
+      "unit": "CNY_thousand",
+      "row": "加：年初现金及现金等价物余额 55,118,728 59,887,260 6,882,690 29,283,158",
+      "match_mode": "line",
+      "alternatives": [],
+      "prior_value": 59887260.0,
+      "source_id": "16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6:137:4"
+     },
+     "cash_end": {
+      "label": "年末现金及现金等价物余额",
+      "page": 137,
+      "statement": "cashflow",
+      "filing_id": "16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6",
+      "published_at": "2026-03-31",
+      "unit": "CNY_thousand",
+      "row": "六、年末现金及现金等价物余额 四(64)(i) 68,508,670 55,118,728 18,854,608 6,882,690",
+      "match_mode": "line",
+      "alternatives": [],
+      "prior_value": 55118728.0,
+      "source_id": "16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6:137:4"
+     },
+     "da": {
+      "label": "折旧和摊销",
+      "page": 234,
+      "statement": "cashflow",
+      "filing_id": "16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6",
+      "published_at": "2026-03-31",
+      "unit": "CNY_thousand",
+      "row": "折旧和摊销 9,339,695 7,823,840",
+      "match_mode": "line",
+      "alternatives": [],
+      "prior_value": 7823840.0,
+      "source_id": "16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6:234:0"
+     }
+    },
+    "missing": [],
+    "warnings": [
+     "net_profit: secondary rows report other values [43945411.0]; first statement row used",
+     "other_current_liabilities: secondary rows report other values [6194057.0]; first statement row used"
+    ]
+   },
+   "2026": {
+    "filing": {
+     "filing_id": "9c52a6175a6f41e4dec481127e278dfe3dc832901defd0e4ed053a47cc597805",
+     "kind": "q3",
+     "published_at": "2026-10-30",
+     "period_end": "2026-09-30"
+    },
+    "values": {
+     "revenue": 461868180.34380585,
+     "cogs": -341853779.52694166,
+     "taxes_surcharges": -2170592.9490476986,
+     "selling_expense": -39555291.35848771,
+     "admin_expense": -16755694.062499521,
+     "rd_expense": -17194522.499542393,
+     "finance_income": 5973599.974355129,
+     "operating_profit": 58745403.16387949,
+     "profit_before_tax": 58843057.890585504,
+     "income_tax": -11071699.262232319,
+     "net_profit": 47816460.12230843,
+     "net_profit_parent": 44466885.838210724,
+     "cash": 111370597.20144364,
+     "accounts_receivable": 45937821.54920643,
+     "inventory": 73497943.04319337,
+     "current_assets": 421606632.60900277,
+     "total_assets": 635428710.1223085,
+     "short_term_debt": 44425539.964298315,
+     "current_portion_lt_debt": 5890860.66880842,
+     "long_term_debt": 12809058.186412979,
+     "bonds_payable": 3232684.5398461246,
+     "accounts_payable": 98551760.24837682,
+     "notes_payable": 27443720.713967986,
+     "contract_liabilities": 47550699.53056502,
+     "payroll_payable": 9759901.930914707,
+     "taxes_payable": 7249105.15833666,
+     "other_payables": 4880713.406807126,
+     "deferred_income": 2669584.9228822305,
+     "lt_payroll_payable": 1393203.4625783341,
+     "other_current_liabilities": 93635507.16218519,
+     "trading_fin_liabilities": 714821.90403589,
+     "derivative_fin_liabilities": 861056.8394956634,
+     "lease_liability": 1923611.6991461979,
+     "provisions": 864006.430118866,
+     "deferred_tax_liability": 5961856.252649163,
+     "other_noncurrent_liabilities": 473772.0491366817,
+     "deposits_taken": 135701.40599578054,
+     "current_liabilities": 347458436.25406986,
+     "total_liabilities": 392706309.0,
+     "equity_parent": 225870143.43981028,
+     "total_equity": 242722401.12230843,
+     "cfo": 37567552.78311803,
+     "cfi": 14027384.418325623,
+     "cff": null,
+     "capex": -11274103.368495423,
+     "fx_effect": null,
+     "cash_begin": 55772790.14464989,
+     "cash_end": 94632117.20144364,
+     "da": 9450523.772065926
+    },
+    "fields": {},
+    "missing": [
+     "cff",
+     "fx_effect"
+    ],
+    "warnings": []
+   }
+  },
+  "ratios": {
+   "2023": {
+    "year": 2023,
+    "revenue": 372037280.0,
+    "revenue_growth": null,
+    "gross_margin": 0.264909,
+    "opex_ratio": 0.16918,
+    "taxes_ratio": 0.004883,
+    "other_operating_ratio": 0.008756,
+    "net_finance_ratio": 0.008767,
+    "nonop_ratio": -0.000108,
+    "tax_rate": 0.162172,
+    "ebit_core": 37055785.0,
+    "net_profit": 33745352.0,
+    "ar_days": 32.262707,
+    "inv_days": 63.181005,
+    "ap_days": 96.802277,
+    "capex_ratio": 0.016972,
+    "da_ratio": 0.019753,
+    "payout_ratio": null,
+    "other_assets": 324140344.0,
+    "operating_other_liab": 82447140.0,
+    "operating_other_liab_ratio": 0.22161,
+    "debt": 74680910.0,
+    "unclassified_liab": 82080020.0,
+    "unclassified_liab_ratio": 0.220623,
+    "named_unclassified_liab": 82080020.0,
+    "accounts_payable": 72530465.0,
+    "cash_monetary": 81673846.0,
+    "cash_equivalents": 59887260.0,
+    "cash_basis_gap": 21786586.0,
+    "cash": 81673846.0,
+    "equity": 174299649.0,
+    "assets": 486038184.0,
+    "liabilities": 311738535.0,
+    "cfo": 57902611.0,
+    "liability_breakdown": {
+     "accounts_payable": 72530465.0,
+     "operating_other": 82447140.0,
+     "operating_other_items": {
+      "notes_payable": 21707608.0,
+      "contract_liabilities": 41765475.0,
+      "payroll_payable": 9076027.0,
+      "taxes_payable": 5455102.0,
+      "other_payables": 4442928.0
+     },
+     "debt": 74680910.0,
+     "debt_items": {
+      "short_term_debt": 8819176.0,
+      "current_portion_lt_debt": 14457710.0,
+      "long_term_debt": 46138736.0,
+      "bonds_payable": 3217969.0,
+      "lease_liability": 2047319.0
+     },
+     "unclassified": 82080020.0,
+     "unclassified_items": {
+      "other_current_liabilities": 71297928.0,
+      "trading_fin_liabilities": 1346674.0,
+      "derivative_fin_liabilities": 257668.0,
+      "deposits_taken": 88960.0,
+      "provisions": 782539.0,
+      "deferred_tax_liability": 5098280.0,
+      "other_noncurrent_liabilities": 39165.0,
+      "deferred_income": 1734932.0,
+      "lt_payroll_payable": 1433874.0
+     }
+    }
+   },
+   "2024": {
+    "year": 2024,
+    "revenue": 407149600.0,
+    "revenue_growth": 0.094378,
+    "gross_margin": 0.26419,
+    "opex_ratio": 0.17068,
+    "taxes_ratio": 0.005206,
+    "other_operating_ratio": 0.017467,
+    "net_finance_ratio": 0.008177,
+    "nonop_ratio": 0.000727,
+    "tax_rate": 0.169899,
+    "ebit_core": 43064504.0,
+    "net_profit": 38757214.0,
+    "ar_days": 32.092935,
+    "inv_days": 77.169447,
+    "ap_days": 113.063614,
+    "capex_ratio": 0.019255,
+    "da_ratio": 0.019216,
+    "payout_ratio": null,
+    "other_assets": 364803383.0,
+    "operating_other_liab": 94270251.0,
+    "operating_other_liab_ratio": 0.231537,
+    "debt": 86255072.0,
+    "unclassified_liab": 103358713.0,
+    "unclassified_liab_ratio": 0.253859,
+    "named_unclassified_liab": 103358713.0,
+    "accounts_payable": 92800426.0,
+    "cash_monetary": 140410308.0,
+    "cash_equivalents": 55118728.0,
+    "cash_basis_gap": 85291580.0,
+    "cash": 140410308.0,
+    "equity": 227667391.0,
+    "assets": 604351853.0,
+    "liabilities": 376684462.0,
+    "cfo": 60511572.0,
+    "liability_breakdown": {
+     "accounts_payable": 92800426.0,
+     "operating_other": 94270251.0,
+     "operating_other_items": {
+      "notes_payable": 25973822.0,
+      "contract_liabilities": 49254717.0,
+      "payroll_payable": 9160841.0,
+      "taxes_payable": 6194057.0,
+      "other_payables": 3686814.0
+     },
+     "debt": 86255072.0,
+     "debt_items": {
+      "short_term_debt": 31008549.0,
+      "current_portion_lt_debt": 39662733.0,
+      "long_term_debt": 10491757.0,
+      "bonds_payable": 3266775.0,
+      "lease_liability": 1825258.0
+     },
+     "unclassified": 103358713.0,
+     "unclassified_items": {
+      "other_current_liabilities": 90434867.0,
+      "trading_fin_liabilities": 873776.0,
+      "derivative_fin_liabilities": 2631860.0,
+      "deposits_taken": 137344.0,
+      "provisions": 781733.0,
+      "deferred_tax_liability": 4896815.0,
+      "other_noncurrent_liabilities": 45612.0,
+      "deferred_income": 2196222.0,
+      "lt_payroll_payable": 1360484.0
+     }
+    }
+   },
+   "2025": {
+    "year": 2025,
+    "revenue": 456451731.0,
+    "revenue_growth": 0.121091,
+    "gross_margin": 0.26391,
+    "opex_ratio": 0.168192,
+    "taxes_ratio": 0.004858,
+    "other_operating_ratio": 0.012272,
+    "net_finance_ratio": 0.012934,
+    "nonop_ratio": 0.000233,
+    "tax_rate": 0.161347,
+    "ebit_core": 47075227.0,
+    "net_profit": 44520196.0,
+    "ar_days": 32.345776,
+    "inv_days": 70.209106,
+    "ap_days": 112.632615,
+    "capex_ratio": 0.02441,
+    "da_ratio": 0.020462,
+    "payout_ratio": null,
+    "other_assets": 418465685.0,
+    "operating_other_liab": 95747955.0,
+    "operating_other_liab_ratio": 0.209766,
+    "debt": 67480997.0,
+    "unclassified_liab": 105458100.0,
+    "unclassified_liab_ratio": 0.231039,
+    "named_unclassified_liab": 105458100.0,
+    "accounts_payable": 103680491.0,
+    "cash_monetary": 85247150.0,
+    "cash_equivalents": 68508670.0,
+    "cash_basis_gap": 16738480.0,
+    "cash": 85247150.0,
+    "equity": 236424223.0,
+    "assets": 608791766.0,
+    "liabilities": 372367543.0,
+    "cfo": 53345930.0,
+    "liability_breakdown": {
+     "accounts_payable": 103680491.0,
+     "operating_other": 95747955.0,
+     "operating_other_items": {
+      "notes_payable": 27121881.0,
+      "contract_liabilities": 46993060.0,
+      "payroll_payable": 9645445.0,
+      "taxes_payable": 7164093.0,
+      "other_payables": 4823476.0
+     },
+     "debt": 67480997.0,
+     "debt_items": {
+      "short_term_debt": 43904550.0,
+      "current_portion_lt_debt": 5821777.0,
+      "long_term_debt": 12658843.0,
+      "bonds_payable": 3194774.0,
+      "lease_liability": 1901053.0
+     },
+     "unclassified": 105458100.0,
+     "unclassified_items": {
+      "other_current_liabilities": 92537419.0,
+      "trading_fin_liabilities": 706439.0,
+      "derivative_fin_liabilities": 850959.0,
+      "deposits_taken": 134110.0,
+      "provisions": 853874.0,
+      "deferred_tax_liability": 5891940.0,
+      "other_noncurrent_liabilities": 468216.0,
+      "deferred_income": 2638278.0,
+      "lt_payroll_payable": 1376865.0
+     }
+    }
+   },
+   "2026": {
+    "year": 2026,
+    "revenue": 461868180.34380585,
+    "revenue_growth": 0.011866,
+    "gross_margin": 0.259846,
+    "opex_ratio": 0.159148,
+    "taxes_ratio": 0.0047,
+    "other_operating_ratio": 0.01826,
+    "net_finance_ratio": 0.012934,
+    "nonop_ratio": 0.000211,
+    "tax_rate": 0.188156,
+    "ebit_core": 52771803.189524,
+    "net_profit": 47816460.12230843,
+    "ar_days": 36.303226,
+    "inv_days": 78.474338,
+    "ap_days": 105.224498,
+    "capex_ratio": 0.02441,
+    "da_ratio": 0.020462,
+    "payout_ratio": null,
+    "other_assets": 404622348.328465,
+    "operating_other_liab": 96884140.740591,
+    "operating_other_liab_ratio": 0.209766,
+    "debt": 68281755.058512,
+    "unclassified_liab": 128988652.95252,
+    "unclassified_liab_ratio": 0.279276,
+    "named_unclassified_liab": 106709510.429078,
+    "accounts_payable": 98551760.248377,
+    "cash_monetary": 111370597.201444,
+    "cash_equivalents": 94632117.201444,
+    "cash_basis_gap": 16738480.0,
+    "cash": 111370597.201444,
+    "equity": 242722401.122308,
+    "assets": 635428710.122308,
+    "liabilities": 392706309.0,
+    "cfo": 37567552.783118,
+    "liability_breakdown": {
+     "accounts_payable": 98551760.248377,
+     "operating_other": 96884140.740591,
+     "operating_other_items": {
+      "notes_payable": 27443720.713967986,
+      "contract_liabilities": 47550699.53056502,
+      "payroll_payable": 9759901.930914707,
+      "taxes_payable": 7249105.15833666,
+      "other_payables": 4880713.406807126
+     },
+     "debt": 68281755.058512,
+     "debt_items": {
+      "short_term_debt": 44425539.964298315,
+      "current_portion_lt_debt": 5890860.66880842,
+      "long_term_debt": 12809058.186412979,
+      "bonds_payable": 3232684.5398461246,
+      "lease_liability": 1923611.6991461979
+     },
+     "unclassified": 128988652.95252,
+     "unclassified_items": {
+      "other_current_liabilities": 93635507.16218519,
+      "trading_fin_liabilities": 714821.90403589,
+      "derivative_fin_liabilities": 861056.8394956634,
+      "deposits_taken": 135701.40599578054,
+      "provisions": 864006.430118866,
+      "deferred_tax_liability": 5961856.252649163,
+      "other_noncurrent_liabilities": 473772.0491366817,
+      "deferred_income": 2669584.9228822305,
+      "lt_payroll_payable": 1393203.4625783341
+     }
+    }
+   }
+  },
+  "cash_basis": {
+   "2023": {
+    "monetary_funds": 81673846.0,
+    "cash_equivalents": 59887260.0,
+    "difference": 21786586.0
+   },
+   "2024": {
+    "monetary_funds": 140410308.0,
+    "cash_equivalents": 55118728.0,
+    "difference": 85291580.0
+   },
+   "2025": {
+    "monetary_funds": 85247150.0,
+    "cash_equivalents": 68508670.0,
+    "difference": 16738480.0
+   },
+   "2026": {
+    "monetary_funds": 111370597.201444,
+    "cash_equivalents": 94632117.201444,
+    "difference": 16738480.0
+   }
+  },
+  "liability_classification": {
+   "2023": {
+    "accounts_payable": 72530465.0,
+    "operating_other": 82447140.0,
+    "operating_other_items": {
+     "notes_payable": 21707608.0,
+     "contract_liabilities": 41765475.0,
+     "payroll_payable": 9076027.0,
+     "taxes_payable": 5455102.0,
+     "other_payables": 4442928.0
+    },
+    "debt": 74680910.0,
+    "debt_items": {
+     "short_term_debt": 8819176.0,
+     "current_portion_lt_debt": 14457710.0,
+     "long_term_debt": 46138736.0,
+     "bonds_payable": 3217969.0,
+     "lease_liability": 2047319.0
+    },
+    "unclassified": 82080020.0,
+    "unclassified_items": {
+     "other_current_liabilities": 71297928.0,
+     "trading_fin_liabilities": 1346674.0,
+     "derivative_fin_liabilities": 257668.0,
+     "deposits_taken": 88960.0,
+     "provisions": 782539.0,
+     "deferred_tax_liability": 5098280.0,
+     "other_noncurrent_liabilities": 39165.0,
+     "deferred_income": 1734932.0,
+     "lt_payroll_payable": 1433874.0
+    }
+   },
+   "2024": {
+    "accounts_payable": 92800426.0,
+    "operating_other": 94270251.0,
+    "operating_other_items": {
+     "notes_payable": 25973822.0,
+     "contract_liabilities": 49254717.0,
+     "payroll_payable": 9160841.0,
+     "taxes_payable": 6194057.0,
+     "other_payables": 3686814.0
+    },
+    "debt": 86255072.0,
+    "debt_items": {
+     "short_term_debt": 31008549.0,
+     "current_portion_lt_debt": 39662733.0,
+     "long_term_debt": 10491757.0,
+     "bonds_payable": 3266775.0,
+     "lease_liability": 1825258.0
+    },
+    "unclassified": 103358713.0,
+    "unclassified_items": {
+     "other_current_liabilities": 90434867.0,
+     "trading_fin_liabilities": 873776.0,
+     "derivative_fin_liabilities": 2631860.0,
+     "deposits_taken": 137344.0,
+     "provisions": 781733.0,
+     "deferred_tax_liability": 4896815.0,
+     "other_noncurrent_liabilities": 45612.0,
+     "deferred_income": 2196222.0,
+     "lt_payroll_payable": 1360484.0
+    }
+   },
+   "2025": {
+    "accounts_payable": 103680491.0,
+    "operating_other": 95747955.0,
+    "operating_other_items": {
+     "notes_payable": 27121881.0,
+     "contract_liabilities": 46993060.0,
+     "payroll_payable": 9645445.0,
+     "taxes_payable": 7164093.0,
+     "other_payables": 4823476.0
+    },
+    "debt": 67480997.0,
+    "debt_items": {
+     "short_term_debt": 43904550.0,
+     "current_portion_lt_debt": 5821777.0,
+     "long_term_debt": 12658843.0,
+     "bonds_payable": 3194774.0,
+     "lease_liability": 1901053.0
+    },
+    "unclassified": 105458100.0,
+    "unclassified_items": {
+     "other_current_liabilities": 92537419.0,
+     "trading_fin_liabilities": 706439.0,
+     "derivative_fin_liabilities": 850959.0,
+     "deposits_taken": 134110.0,
+     "provisions": 853874.0,
+     "deferred_tax_liability": 5891940.0,
+     "other_noncurrent_liabilities": 468216.0,
+     "deferred_income": 2638278.0,
+     "lt_payroll_payable": 1376865.0
+    }
+   },
+   "2026": {
+    "accounts_payable": 98551760.248377,
+    "operating_other": 96884140.740591,
+    "operating_other_items": {
+     "notes_payable": 27443720.713967986,
+     "contract_liabilities": 47550699.53056502,
+     "payroll_payable": 9759901.930914707,
+     "taxes_payable": 7249105.15833666,
+     "other_payables": 4880713.406807126
+    },
+    "debt": 68281755.058512,
+    "debt_items": {
+     "short_term_debt": 44425539.964298315,
+     "current_portion_lt_debt": 5890860.66880842,
+     "long_term_debt": 12809058.186412979,
+     "bonds_payable": 3232684.5398461246,
+     "lease_liability": 1923611.6991461979
+    },
+    "unclassified": 128988652.95252,
+    "unclassified_items": {
+     "other_current_liabilities": 93635507.16218519,
+     "trading_fin_liabilities": 714821.90403589,
+     "derivative_fin_liabilities": 861056.8394956634,
+     "deposits_taken": 135701.40599578054,
+     "provisions": 864006.430118866,
+     "deferred_tax_liability": 5961856.252649163,
+     "other_noncurrent_liabilities": 473772.0491366817,
+     "deferred_income": 2669584.9228822305,
+     "lt_payroll_payable": 1393203.4625783341
+    }
+   }
+  }
+ },
+ "coverage": {
+  "per_year": {
+   "2023": {
+    "missing": [],
+    "available": 49,
+    "total": 49,
+    "errors": [
+     "net_profit: secondary rows report other values [33719935.0]; first statement row used"
+    ]
+   },
+   "2024": {
+    "missing": [],
+    "available": 49,
+    "total": 49,
+    "errors": [
+     "finance_income: secondary rows report other values [-14505864.0]; first statement row used",
+     "net_profit: secondary rows report other values [38537237.0]; first statement row used",
+     "other_current_liabilities: secondary rows report other values [5455102.0]; first statement row used",
+     "cff: secondary rows report other values [-2170885.0]; first statement row used"
+    ]
+   },
+   "2025": {
+    "missing": [],
+    "available": 49,
+    "total": 49,
+    "errors": [
+     "net_profit: secondary rows report other values [43945411.0]; first statement row used",
+     "other_current_liabilities: secondary rows report other values [6194057.0]; first statement row used"
+    ]
+   },
+   "2026": {
+    "missing": [
+     "cff",
+     "fx_effect"
+    ],
+    "available": 47,
+    "total": 49,
+    "errors": []
+   }
+  },
+  "missing_anywhere": [
+   "cff",
+   "fx_effect"
+  ],
+  "required_fields": [
+   "accounts_payable",
+   "accounts_receivable",
+   "admin_expense",
+   "bonds_payable",
+   "capex",
+   "cash",
+   "cash_begin",
+   "cash_end",
+   "cff",
+   "cfi",
+   "cfo",
+   "cogs",
+   "contract_liabilities",
+   "current_assets",
+   "current_liabilities",
+   "current_portion_lt_debt",
+   "da",
+   "deferred_income",
+   "deferred_tax_liability",
+   "deposits_taken",
+   "derivative_fin_liabilities",
+   "equity_parent",
+   "finance_income",
+   "fx_effect",
+   "income_tax",
+   "inventory",
+   "lease_liability",
+   "long_term_debt",
+   "lt_payroll_payable",
+   "net_profit",
+   "net_profit_parent",
+   "notes_payable",
+   "operating_profit",
+   "other_current_liabilities",
+   "other_noncurrent_liabilities",
+   "other_payables",
+   "payroll_payable",
+   "profit_before_tax",
+   "provisions",
+   "rd_expense",
+   "revenue",
+   "selling_expense",
+   "short_term_debt",
+   "taxes_payable",
+   "taxes_surcharges",
+   "total_assets",
+   "total_equity",
+   "total_liabilities",
+   "trading_fin_liabilities"
+  ],
+  "all_available": false
+ },
+ "assumptions": {
+  "base_year": 2026,
+  "revenue_growth": {
+   "2027": 0.0119,
+   "2028": 0.0119,
+   "2029": 0.0119
+  },
+  "gross_margin": {
+   "2027": 0.259846,
+   "2028": 0.259846,
+   "2029": 0.259846
+  },
+  "opex_ratio": {
+   "2027": 0.159148,
+   "2028": 0.159148,
+   "2029": 0.159148
+  },
+  "taxes_ratio": {
+   "2027": 0.0047,
+   "2028": 0.0047,
+   "2029": 0.0047
+  },
+  "other_operating_ratio": {
+   "2027": 0.01826,
+   "2028": 0.01826,
+   "2029": 0.01826
+  },
+  "net_finance_ratio": {
+   "2027": 0.012934,
+   "2028": 0.012934,
+   "2029": 0.012934
+  },
+  "nonop_ratio": {
+   "2027": 0.000211,
+   "2028": 0.000211,
+   "2029": 0.000211
+  },
+  "tax_rate": {
+   "2027": 0.188156,
+   "2028": 0.188156,
+   "2029": 0.188156
+  },
+  "tax_rate_defaulted": false,
+  "ar_days": {
+   "2027": 36.303226,
+   "2028": 36.303226,
+   "2029": 36.303226
+  },
+  "inv_days": {
+   "2027": 78.474338,
+   "2028": 78.474338,
+   "2029": 78.474338
+  },
+  "ap_days": {
+   "2027": 105.224498,
+   "2028": 105.224498,
+   "2029": 105.224498
+  },
+  "capex_ratio": {
+   "2027": 0.02441,
+   "2028": 0.02441,
+   "2029": 0.02441
+  },
+  "da_ratio": {
+   "2027": 0.020462,
+   "2028": 0.020462,
+   "2029": 0.020462
+  },
+  "payout_ratio": {
+   "2027": 0.0,
+   "2028": 0.0,
+   "2029": 0.0
+  },
+  "net_debt_issue": {
+   "2027": 0.0,
+   "2028": 0.0,
+   "2029": 0.0
+  },
+  "wacc": 0.085,
+  "terminal_growth": 0.02,
+  "cash_availability_ratio": 0.5,
+  "shares_outstanding": 7597145346,
+  "note": "Example assumptions derived from the company's own historical statements. They are not market data, not broker forecasts and not investment advice; edit them to run your own scenario.",
+  "shares_outstanding_source": {
+   "shares": 7597145346,
+   "filing_id": "16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6",
+   "published_at": "2026-03-31",
+   "page": 143,
+   "source_id": "16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6:143:0",
+   "reason": "parsed from the annual report share-capital note"
+  }
+ },
+ "assumption_note": "Example assumptions derived from the company's own historical statements. They are not market data, not broker forecasts and not investment advice; edit them to run your own scenario.",
+ "parameter_sources": {
+  "shares_outstanding": "parsed from the latest annual report share-capital note visible at the research PIT (filing id and page are returned in assumptions.shares_outstanding_source)",
+  "wacc": "analyst input — illustrative, not a sourced market parameter",
+  "terminal_growth": "analyst input — illustrative, not a sourced market parameter",
+  "historical_ratios": "derived from the consolidated statements of each annual report",
+  "cash_basis_gap": "monetary funds (balance sheet) minus cash and cash equivalents (cash-flow statement) for the base year, held constant"
+ },
+ "scenarios": {
+  "base": {
+   "scenario": "base",
+   "scenario_label": "Base",
+   "assumptions": {
+    "base_year": 2026,
+    "revenue_growth": {
+     "2027": 0.0119,
+     "2028": 0.0119,
+     "2029": 0.0119
+    },
+    "gross_margin": {
+     "2027": 0.259846,
+     "2028": 0.259846,
+     "2029": 0.259846
+    },
+    "opex_ratio": {
+     "2027": 0.159148,
+     "2028": 0.159148,
+     "2029": 0.159148
+    },
+    "taxes_ratio": {
+     "2027": 0.0047,
+     "2028": 0.0047,
+     "2029": 0.0047
+    },
+    "other_operating_ratio": {
+     "2027": 0.01826,
+     "2028": 0.01826,
+     "2029": 0.01826
+    },
+    "net_finance_ratio": {
+     "2027": 0.012934,
+     "2028": 0.012934,
+     "2029": 0.012934
+    },
+    "nonop_ratio": {
+     "2027": 0.000211,
+     "2028": 0.000211,
+     "2029": 0.000211
+    },
+    "tax_rate": {
+     "2027": 0.188156,
+     "2028": 0.188156,
+     "2029": 0.188156
+    },
+    "tax_rate_defaulted": false,
+    "ar_days": {
+     "2027": 36.303226,
+     "2028": 36.303226,
+     "2029": 36.303226
+    },
+    "inv_days": {
+     "2027": 78.474338,
+     "2028": 78.474338,
+     "2029": 78.474338
+    },
+    "ap_days": {
+     "2027": 105.224498,
+     "2028": 105.224498,
+     "2029": 105.224498
+    },
+    "capex_ratio": {
+     "2027": 0.02441,
+     "2028": 0.02441,
+     "2029": 0.02441
+    },
+    "da_ratio": {
+     "2027": 0.020462,
+     "2028": 0.020462,
+     "2029": 0.020462
+    },
+    "payout_ratio": {
+     "2027": 0.0,
+     "2028": 0.0,
+     "2029": 0.0
+    },
+    "net_debt_issue": {
+     "2027": 0.0,
+     "2028": 0.0,
+     "2029": 0.0
+    },
+    "wacc": 0.085,
+    "terminal_growth": 0.02,
+    "cash_availability_ratio": 0.5,
+    "shares_outstanding": 7597145346,
+    "note": "Example assumptions derived from the company's own historical statements. They are not market data, not broker forecasts and not investment advice; edit them to run your own scenario.",
+    "shares_outstanding_source": {
+     "shares": 7597145346,
+     "filing_id": "16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6",
+     "published_at": "2026-03-31",
+     "page": 143,
+     "source_id": "16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6:143:0",
+     "reason": "parsed from the annual report share-capital note"
+    },
+    "scenario": "base",
+    "scenario_label": "Base"
+   },
+   "years": [
+    {
+     "year": 2027,
+     "income_statement": {
+      "revenue": 467364411.689897,
+      "cogs": 345921638.769924,
+      "gross_profit": 121442772.919973,
+      "opex": 74380111.391624,
+      "taxes_surcharges": 2196612.734943,
+      "other_operating": 8534074.157458,
+      "ebit_core": 53400122.950864,
+      "net_finance": 6044891.300797,
+      "nonop": 98613.890867,
+      "pbt": 59543628.142528,
+      "tax_rate": 0.188156,
+      "income_tax": 11203490.896785,
+      "net_profit": 48340137.245742
+     },
+     "balance_sheet": {
+      "monetary_funds": 158769966.52654,
+      "cash_equivalents": 142031486.52654,
+      "cash_basis_gap": 16738480.0,
+      "accounts_receivable": 46484481.813522,
+      "inventory": 74372524.937931,
+      "other_assets": 406467503.025817,
+      "total_assets": 686094476.303809,
+      "accounts_payable": 99724467.909322,
+      "operating_other_liabilities": 98037062.015404,
+      "debt": 68281755.058512,
+      "unclassified_liabilities": 128988652.95252,
+      "total_liabilities": 395031937.935758,
+      "equity": 291062538.368051
+     },
+     "cash_flow": {
+      "net_profit": 48340137.245742,
+      "da": 9563210.591999,
+      "delta_ar": -546660.264315,
+      "delta_inventory": -874581.894738,
+      "delta_ap": 1172707.660945,
+      "delta_operating_other_liabilities": 1152921.274813,
+      "cfo": 58807734.614446,
+      "capex": -11408365.28935,
+      "cfi": -11408365.28935,
+      "debt_change": 0.0,
+      "dividends": -0.0,
+      "cff": 0.0,
+      "net_change": 47399369.325096,
+      "cash_equivalents_begin": 94632117.201444,
+      "cash_equivalents_end": 142031486.52654,
+      "unclassified_liability_change": 0.0
+     },
+     "drivers": {
+      "revenue_growth": 0.0119,
+      "gross_margin": 0.259846,
+      "opex_ratio": 0.159148,
+      "tax_rate": 0.188156,
+      "capex_ratio": 0.02441,
+      "da_ratio": 0.020462,
+      "operating_other_liab_ratio": 0.209766,
+      "operating_other_liab_to_revenue": 0.209766
+     },
+     "checks": {
+      "balance_residual": 0.0,
+      "cash_flow_residual": 0.0,
+      "cfo_recomputed": 58807734.614446,
+      "cfo_detail_residual": 0.0
+     }
+    },
+    {
+     "year": 2028,
+     "income_statement": {
+      "revenue": 472926048.189007,
+      "cogs": 350038106.271286,
+      "gross_profit": 122887941.917721,
+      "opex": 75265234.717184,
+      "taxes_surcharges": 2222752.426488,
+      "other_operating": 8635629.639931,
+      "ebit_core": 54035584.41398,
+      "net_finance": 6116825.507277,
+      "nonop": 99787.396168,
+      "pbt": 60252197.317424,
+      "tax_rate": 0.188156,
+      "income_tax": 11336812.438457,
+      "net_profit": 48915384.878967
+     },
+     "balance_sheet": {
+      "monetary_funds": 206733403.193018,
+      "cash_equivalents": 189994923.193018,
+      "cash_basis_gap": 16738480.0,
+      "accounts_receivable": 47037647.147102,
+      "inventory": 75257557.984693,
+      "other_assets": 408334615.064067,
+      "total_assets": 737363223.38888,
+      "accounts_payable": 100911189.077443,
+      "operating_other_liabilities": 99203703.053387,
+      "debt": 68281755.058512,
+      "unclassified_liabilities": 128988652.95252,
+      "total_liabilities": 397385300.141862,
+      "equity": 339977923.247018
+     },
+     "cash_flow": {
+      "net_profit": 48915384.878967,
+      "da": 9677012.798043,
+      "delta_ar": -553165.333581,
+      "delta_inventory": -885033.046761,
+      "delta_ap": 1186721.168121,
+      "delta_operating_other_liabilities": 1166641.037983,
+      "cfo": 59507561.502772,
+      "capex": -11544124.836294,
+      "cfi": -11544124.836294,
+      "debt_change": 0.0,
+      "dividends": -0.0,
+      "cff": 0.0,
+      "net_change": 47963436.666479,
+      "cash_equivalents_begin": 142031486.52654,
+      "cash_equivalents_end": 189994923.193018,
+      "unclassified_liability_change": 0.0
+     },
+     "drivers": {
+      "revenue_growth": 0.0119,
+      "gross_margin": 0.259846,
+      "opex_ratio": 0.159148,
+      "tax_rate": 0.188156,
+      "capex_ratio": 0.02441,
+      "da_ratio": 0.020462,
+      "operating_other_liab_ratio": 0.209766,
+      "operating_other_liab_to_revenue": 0.209766
+     },
+     "checks": {
+      "balance_residual": 0.0,
+      "cash_flow_residual": 0.0,
+      "cfo_recomputed": 59507561.502772,
+      "cfo_detail_residual": 0.0
+     }
+    },
+    {
+     "year": 2029,
+     "income_statement": {
+      "revenue": 478553868.162456,
+      "cogs": 354203559.735915,
+      "gross_profit": 124350308.426542,
+      "opex": 76160891.010319,
+      "taxes_surcharges": 2249203.180364,
+      "other_operating": 8738393.632646,
+      "ebit_core": 54678607.868506,
+      "net_finance": 6189615.730813,
+      "nonop": 100974.866182,
+      "pbt": 60969198.465501,
+      "tax_rate": 0.188156,
+      "income_tax": 11471720.506475,
+      "net_profit": 49497477.959027
+     },
+     "balance_sheet": {
+      "monetary_funds": 255267604.755828,
+      "cash_equivalents": 238529124.755828,
+      "cash_basis_gap": 16738480.0,
+      "accounts_receivable": 47597395.148153,
+      "inventory": 76153122.924711,
+      "other_assets": 410223945.735572,
+      "total_assets": 789242068.564264,
+      "accounts_payable": 102112032.227465,
+      "operating_other_liabilities": 100384227.119723,
+      "debt": 68281755.058512,
+      "unclassified_liabilities": 128988652.95252,
+      "total_liabilities": 399766667.358219,
+      "equity": 389475401.206044
+     },
+     "cash_flow": {
+      "net_profit": 49497477.959027,
+      "da": 9792169.25034,
+      "delta_ar": -559748.001051,
+      "delta_inventory": -895564.940018,
+      "delta_ap": 1200843.150022,
+      "delta_operating_other_liabilities": 1180524.066335,
+      "cfo": 60215701.484655,
+      "capex": -11681499.921846,
+      "cfi": -11681499.921846,
+      "debt_change": 0.0,
+      "dividends": -0.0,
+      "cff": 0.0,
+      "net_change": 48534201.56281,
+      "cash_equivalents_begin": 189994923.193018,
+      "cash_equivalents_end": 238529124.755828,
+      "unclassified_liability_change": 0.0
+     },
+     "drivers": {
+      "revenue_growth": 0.0119,
+      "gross_margin": 0.259846,
+      "opex_ratio": 0.159148,
+      "tax_rate": 0.188156,
+      "capex_ratio": 0.02441,
+      "da_ratio": 0.020462,
+      "operating_other_liab_ratio": 0.209766,
+      "operating_other_liab_to_revenue": 0.209766
+     },
+     "checks": {
+      "balance_residual": 0.0,
+      "cash_flow_residual": -0.0,
+      "cfo_recomputed": 60215701.484655,
+      "cfo_detail_residual": 0.0
+     }
+    }
+   ],
+   "checks": {
+    "balance_sheet_balances": true,
+    "cash_flow_ties": true,
+    "cfo_reconciles_from_detail": true,
+    "drivers_within_bounds": true,
+    "driver_warnings": [],
+    "max_balance_residual": 0.0,
+    "max_cash_flow_residual": 0.0
+   }
+  },
+  "bull": {
+   "scenario": "bull",
+   "scenario_label": "Bull",
+   "assumptions": {
+    "base_year": 2026,
+    "revenue_growth": {
+     "2027": 0.0319,
+     "2028": 0.0319,
+     "2029": 0.0319
+    },
+    "gross_margin": {
+     "2027": 0.269846,
+     "2028": 0.269846,
+     "2029": 0.269846
+    },
+    "opex_ratio": {
+     "2027": 0.154148,
+     "2028": 0.154148,
+     "2029": 0.154148
+    },
+    "taxes_ratio": {
+     "2027": 0.0047,
+     "2028": 0.0047,
+     "2029": 0.0047
+    },
+    "other_operating_ratio": {
+     "2027": 0.01826,
+     "2028": 0.01826,
+     "2029": 0.01826
+    },
+    "net_finance_ratio": {
+     "2027": 0.012934,
+     "2028": 0.012934,
+     "2029": 0.012934
+    },
+    "nonop_ratio": {
+     "2027": 0.000211,
+     "2028": 0.000211,
+     "2029": 0.000211
+    },
+    "tax_rate": {
+     "2027": 0.188156,
+     "2028": 0.188156,
+     "2029": 0.188156
+    },
+    "tax_rate_defaulted": false,
+    "ar_days": {
+     "2027": 36.303226,
+     "2028": 36.303226,
+     "2029": 36.303226
+    },
+    "inv_days": {
+     "2027": 78.474338,
+     "2028": 78.474338,
+     "2029": 78.474338
+    },
+    "ap_days": {
+     "2027": 105.224498,
+     "2028": 105.224498,
+     "2029": 105.224498
+    },
+    "capex_ratio": {
+     "2027": 0.02641,
+     "2028": 0.02641,
+     "2029": 0.02641
+    },
+    "da_ratio": {
+     "2027": 0.020462,
+     "2028": 0.020462,
+     "2029": 0.020462
+    },
+    "payout_ratio": {
+     "2027": 0.0,
+     "2028": 0.0,
+     "2029": 0.0
+    },
+    "net_debt_issue": {
+     "2027": 0.0,
+     "2028": 0.0,
+     "2029": 0.0
+    },
+    "wacc": 0.085,
+    "terminal_growth": 0.02,
+    "cash_availability_ratio": 0.5,
+    "shares_outstanding": 7597145346,
+    "note": "Example assumptions derived from the company's own historical statements. They are not market data, not broker forecasts and not investment advice; edit them to run your own scenario.",
+    "shares_outstanding_source": {
+     "shares": 7597145346,
+     "filing_id": "16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6",
+     "published_at": "2026-03-31",
+     "page": 143,
+     "source_id": "16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6:143:0",
+     "reason": "parsed from the annual report share-capital note"
+    },
+    "scenario": "bull",
+    "scenario_label": "Bull"
+   },
+   "years": [
+    {
+     "year": 2027,
+     "income_statement": {
+      "revenue": 476601775.296773,
+      "cogs": 347992692.64004,
+      "gross_profit": 128609082.656733,
+      "opex": 73467210.458447,
+      "taxes_surcharges": 2240028.343895,
+      "other_operating": 8702748.416919,
+      "ebit_core": 61604592.27131,
+      "net_finance": 6164367.361688,
+      "nonop": 100562.974588,
+      "pbt": 67869522.607586,
+      "tax_rate": 0.188156,
+      "income_tax": 12770057.895753,
+      "net_profit": 55099464.711833
+     },
+     "balance_sheet": {
+      "monetary_funds": 165710331.333629,
+      "cash_equivalents": 148971851.333629,
+      "cash_basis_gap": 16738480.0,
+      "accounts_receivable": 47403238.248219,
+      "inventory": 74817797.763739,
+      "other_assets": 407457175.68793,
+      "total_assets": 695388543.033517,
+      "accounts_payable": 100321524.358127,
+      "operating_other_liabilities": 99974744.830216,
+      "debt": 68281755.058512,
+      "unclassified_liabilities": 128988652.95252,
+      "total_liabilities": 397566677.199375,
+      "equity": 297821865.834142
+     },
+     "cash_flow": {
+      "net_profit": 55099464.711833,
+      "da": 9752225.526123,
+      "delta_ar": -1465416.699013,
+      "delta_inventory": -1319854.720545,
+      "delta_ap": 1769764.109751,
+      "delta_operating_other_liabilities": 3090604.089625,
+      "cfo": 66926787.017773,
+      "capex": -12587052.885588,
+      "cfi": -12587052.885588,
+      "debt_change": 0.0,
+      "dividends": -0.0,
+      "cff": 0.0,
+      "net_change": 54339734.132186,
+      "cash_equivalents_begin": 94632117.201444,
+      "cash_equivalents_end": 148971851.333629,
+      "unclassified_liability_change": 0.0
+     },
+     "drivers": {
+      "revenue_growth": 0.0319,
+      "gross_margin": 0.269846,
+      "opex_ratio": 0.154148,
+      "tax_rate": 0.188156,
+      "capex_ratio": 0.02641,
+      "da_ratio": 0.020462,
+      "operating_other_liab_ratio": 0.209766,
+      "operating_other_liab_to_revenue": 0.209766
+     },
+     "checks": {
+      "balance_residual": 0.0,
+      "cash_flow_residual": -0.0,
+      "cfo_recomputed": 66926787.017773,
+      "cfo_detail_residual": 0.0
+     }
+    },
+    {
+     "year": 2028,
+     "income_statement": {
+      "revenue": 491805371.92874,
+      "cogs": 359093659.535257,
+      "gross_profit": 132711712.393483,
+      "opex": 75810814.472071,
+      "taxes_surcharges": 2311485.248065,
+      "other_operating": 8980366.091419,
+      "ebit_core": 63569778.764765,
+      "net_finance": 6361010.680526,
+      "nonop": 103770.933477,
+      "pbt": 70034560.378768,
+      "tax_rate": 0.188156,
+      "income_tax": 13177422.742628,
+      "net_profit": 56857137.636141
+     },
+     "balance_sheet": {
+      "monetary_funds": 222132810.555865,
+      "cash_equivalents": 205394330.555865,
+      "cash_basis_gap": 16738480.0,
+      "accounts_receivable": 48915401.548337,
+      "inventory": 77204485.512402,
+      "other_assets": 410382434.040162,
+      "total_assets": 758635131.656766,
+      "accounts_payable": 103521780.985152,
+      "operating_other_liabilities": 103163939.1903,
+      "debt": 68281755.058512,
+      "unclassified_liabilities": 128988652.95252,
+      "total_liabilities": 403956128.186484,
+      "equity": 354679003.470283
+     },
+     "cash_flow": {
+      "net_profit": 56857137.636141,
+      "da": 10063321.520406,
+      "delta_ar": -1512163.300118,
+      "delta_inventory": -2386687.748663,
+      "delta_ap": 3200256.627024,
+      "delta_operating_other_liabilities": 3189194.360084,
+      "cfo": 69411059.094873,
+      "capex": -12988579.872638,
+      "cfi": -12988579.872638,
+      "debt_change": 0.0,
+      "dividends": -0.0,
+      "cff": 0.0,
+      "net_change": 56422479.222235,
+      "cash_equivalents_begin": 148971851.333629,
+      "cash_equivalents_end": 205394330.555865,
+      "unclassified_liability_change": 0.0
+     },
+     "drivers": {
+      "revenue_growth": 0.0319,
+      "gross_margin": 0.269846,
+      "opex_ratio": 0.154148,
+      "tax_rate": 0.188156,
+      "capex_ratio": 0.02641,
+      "da_ratio": 0.020462,
+      "operating_other_liab_ratio": 0.209766,
+      "operating_other_liab_to_revenue": 0.209766
+     },
+     "checks": {
+      "balance_residual": 0.0,
+      "cash_flow_residual": -0.0,
+      "cfo_recomputed": 69411059.094873,
+      "cfo_detail_residual": 0.0
+     }
+    },
+    {
+     "year": 2029,
+     "income_statement": {
+      "revenue": 507493963.293267,
+      "cogs": 370548747.274432,
+      "gross_profit": 136945216.018835,
+      "opex": 78229179.453731,
+      "taxes_surcharges": 2385221.627478,
+      "other_operating": 9266839.769735,
+      "ebit_core": 65597654.707361,
+      "net_finance": 6563926.921235,
+      "nonop": 107081.226255,
+      "pbt": 72268662.854851,
+      "tax_rate": 0.188156,
+      "income_tax": 13597782.528117,
+      "net_profit": 58670880.326734
+     },
+     "balance_sheet": {
+      "monetary_funds": 280355166.865289,
+      "cash_equivalents": 263616686.865289,
+      "cash_basis_gap": 16738480.0,
+      "accounts_receivable": 50475802.857729,
+      "inventory": 79667308.600248,
+      "other_assets": 413401008.133831,
+      "total_assets": 823899286.457097,
+      "accounts_payable": 106824125.798578,
+      "operating_other_liabilities": 106454868.85047,
+      "debt": 68281755.058512,
+      "unclassified_liabilities": 128988652.95252,
+      "total_liabilities": 410549402.66008,
+      "equity": 413349883.797017
+     },
+     "cash_flow": {
+      "net_profit": 58670880.326734,
+      "da": 10384341.476907,
+      "delta_ar": -1560401.309392,
+      "delta_inventory": -2462823.087846,
+      "delta_ap": 3302344.813426,
+      "delta_operating_other_liabilities": 3290929.660171,
+      "cfo": 71625271.88,
+      "capex": -13402915.570575,
+      "cfi": -13402915.570575,
+      "debt_change": 0.0,
+      "dividends": -0.0,
+      "cff": 0.0,
+      "net_change": 58222356.309425,
+      "cash_equivalents_begin": 205394330.555865,
+      "cash_equivalents_end": 263616686.865289,
+      "unclassified_liability_change": 0.0
+     },
+     "drivers": {
+      "revenue_growth": 0.0319,
+      "gross_margin": 0.269846,
+      "opex_ratio": 0.154148,
+      "tax_rate": 0.188156,
+      "capex_ratio": 0.02641,
+      "da_ratio": 0.020462,
+      "operating_other_liab_ratio": 0.209766,
+      "operating_other_liab_to_revenue": 0.209766
+     },
+     "checks": {
+      "balance_residual": 0.0,
+      "cash_flow_residual": -0.0,
+      "cfo_recomputed": 71625271.88,
+      "cfo_detail_residual": 0.0
+     }
+    }
+   ],
+   "checks": {
+    "balance_sheet_balances": true,
+    "cash_flow_ties": true,
+    "cfo_reconciles_from_detail": true,
+    "drivers_within_bounds": true,
+    "driver_warnings": [],
+    "max_balance_residual": 0.0,
+    "max_cash_flow_residual": 0.0
+   }
+  },
+  "bear": {
+   "scenario": "bear",
+   "scenario_label": "Bear",
+   "assumptions": {
+    "base_year": 2026,
+    "revenue_growth": {
+     "2027": -0.0181,
+     "2028": -0.0181,
+     "2029": -0.0181
+    },
+    "gross_margin": {
+     "2027": 0.244846,
+     "2028": 0.244846,
+     "2029": 0.244846
+    },
+    "opex_ratio": {
+     "2027": 0.169148,
+     "2028": 0.169148,
+     "2029": 0.169148
+    },
+    "taxes_ratio": {
+     "2027": 0.0047,
+     "2028": 0.0047,
+     "2029": 0.0047
+    },
+    "other_operating_ratio": {
+     "2027": 0.01826,
+     "2028": 0.01826,
+     "2029": 0.01826
+    },
+    "net_finance_ratio": {
+     "2027": 0.012934,
+     "2028": 0.012934,
+     "2029": 0.012934
+    },
+    "nonop_ratio": {
+     "2027": 0.000211,
+     "2028": 0.000211,
+     "2029": 0.000211
+    },
+    "tax_rate": {
+     "2027": 0.188156,
+     "2028": 0.188156,
+     "2029": 0.188156
+    },
+    "tax_rate_defaulted": false,
+    "ar_days": {
+     "2027": 36.303226,
+     "2028": 36.303226,
+     "2029": 36.303226
+    },
+    "inv_days": {
+     "2027": 78.474338,
+     "2028": 78.474338,
+     "2029": 78.474338
+    },
+    "ap_days": {
+     "2027": 105.224498,
+     "2028": 105.224498,
+     "2029": 105.224498
+    },
+    "capex_ratio": {
+     "2027": 0.02241,
+     "2028": 0.02241,
+     "2029": 0.02241
+    },
+    "da_ratio": {
+     "2027": 0.020462,
+     "2028": 0.020462,
+     "2029": 0.020462
+    },
+    "payout_ratio": {
+     "2027": 0.0,
+     "2028": 0.0,
+     "2029": 0.0
+    },
+    "net_debt_issue": {
+     "2027": 0.0,
+     "2028": 0.0,
+     "2029": 0.0
+    },
+    "wacc": 0.085,
+    "terminal_growth": 0.02,
+    "cash_availability_ratio": 0.5,
+    "shares_outstanding": 7597145346,
+    "note": "Example assumptions derived from the company's own historical statements. They are not market data, not broker forecasts and not investment advice; edit them to run your own scenario.",
+    "shares_outstanding_source": {
+     "shares": 7597145346,
+     "filing_id": "16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6",
+     "published_at": "2026-03-31",
+     "page": 143,
+     "source_id": "16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6:143:0",
+     "reason": "parsed from the annual report share-capital note"
+    },
+    "scenario": "bear",
+    "scenario_label": "Bear"
+   },
+   "years": [
+    {
+     "year": 2027,
+     "income_statement": {
+      "revenue": 453508366.279583,
+      "cogs": 342468656.829492,
+      "gross_profit": 111039709.450091,
+      "opex": 76710033.139459,
+      "taxes_surcharges": 2131489.321514,
+      "other_operating": 8281062.768265,
+      "ebit_core": 40479249.757383,
+      "net_finance": 5865677.20946,
+      "nonop": 95690.265285,
+      "pbt": 46440617.232128,
+      "tax_rate": 0.188156,
+      "income_tax": 8738080.775928,
+      "net_profit": 37702536.4562
+     },
+     "balance_sheet": {
+      "monetary_funds": 147312634.047805,
+      "cash_equivalents": 130574154.047805,
+      "cash_basis_gap": 16738480.0,
+      "accounts_receivable": 45106347.161475,
+      "inventory": 73630140.083407,
+      "other_assets": 405505782.625978,
+      "total_assets": 671554903.918665,
+      "accounts_payable": 98729020.535939,
+      "operating_other_liabilities": 95130537.793186,
+      "debt": 68281755.058512,
+      "unclassified_liabilities": 128988652.95252,
+      "total_liabilities": 391129966.340157,
+      "equity": 280424937.578508
+     },
+     "cash_flow": {
+      "net_profit": 37702536.4562,
+      "da": 9279688.190813,
+      "delta_ar": 831474.387731,
+      "delta_inventory": -132197.040214,
+      "delta_ap": 177260.287562,
+      "delta_operating_other_liabilities": -1753602.947405,
+      "cfo": 46105159.334687,
+      "capex": -10163122.488325,
+      "cfi": -10163122.488325,
+      "debt_change": 0.0,
+      "dividends": -0.0,
+      "cff": 0.0,
+      "net_change": 35942036.846362,
+      "cash_equivalents_begin": 94632117.201444,
+      "cash_equivalents_end": 130574154.047805,
+      "unclassified_liability_change": 0.0
+     },
+     "drivers": {
+      "revenue_growth": -0.0181,
+      "gross_margin": 0.244846,
+      "opex_ratio": 0.169148,
+      "tax_rate": 0.188156,
+      "capex_ratio": 0.02241,
+      "da_ratio": 0.020462,
+      "operating_other_liab_ratio": 0.209766,
+      "operating_other_liab_to_revenue": 0.209766
+     },
+     "checks": {
+      "balance_residual": 0.0,
+      "cash_flow_residual": 0.0,
+      "cfo_recomputed": 46105159.334687,
+      "cfo_detail_residual": 0.0
+     }
+    },
+    {
+     "year": 2028,
+     "income_statement": {
+      "revenue": 445299864.849923,
+      "cogs": 336269974.140878,
+      "gross_profit": 109029890.709044,
+      "opex": 75321581.539635,
+      "taxes_surcharges": 2092909.364795,
+      "other_operating": 8131175.53216,
+      "ebit_core": 39746575.336774,
+      "net_finance": 5759508.451969,
+      "nonop": 93958.271483,
+      "pbt": 45600042.060227,
+      "tax_rate": 0.188156,
+      "income_tax": 8579921.513884,
+      "net_profit": 37020120.546343
+     },
+     "balance_sheet": {
+      "monetary_funds": 182105582.870796,
+      "cash_equivalents": 165367102.870796,
+      "cash_basis_gap": 16738480.0,
+      "accounts_receivable": 44289922.277853,
+      "inventory": 72297434.547897,
+      "other_assets": 406373226.762705,
+      "total_assets": 705066166.459251,
+      "accounts_payable": 96942025.264238,
+      "operating_other_liabilities": 93408675.05913,
+      "debt": 68281755.058512,
+      "unclassified_liabilities": 128988652.95252,
+      "total_liabilities": 387621108.3344,
+      "equity": 317445058.124851
+     },
+     "cash_flow": {
+      "net_profit": 37020120.546343,
+      "da": 9111725.834559,
+      "delta_ar": 816424.883623,
+      "delta_inventory": 1332705.53551,
+      "delta_ap": -1786995.271701,
+      "delta_operating_other_liabilities": -1721862.734057,
+      "cfo": 44772118.794277,
+      "capex": -9979169.971287,
+      "cfi": -9979169.971287,
+      "debt_change": 0.0,
+      "dividends": -0.0,
+      "cff": 0.0,
+      "net_change": 34792948.82299,
+      "cash_equivalents_begin": 130574154.047805,
+      "cash_equivalents_end": 165367102.870796,
+      "unclassified_liability_change": 0.0
+     },
+     "drivers": {
+      "revenue_growth": -0.0181,
+      "gross_margin": 0.244846,
+      "opex_ratio": 0.169148,
+      "tax_rate": 0.188156,
+      "capex_ratio": 0.02241,
+      "da_ratio": 0.020462,
+      "operating_other_liab_ratio": 0.209766,
+      "operating_other_liab_to_revenue": 0.209766
+     },
+     "checks": {
+      "balance_residual": 0.0,
+      "cash_flow_residual": -0.0,
+      "cfo_recomputed": 44772118.794277,
+      "cfo_detail_residual": 0.0
+     }
+    },
+    {
+     "year": 2029,
+     "income_statement": {
+      "revenue": 437239937.296139,
+      "cogs": 330183487.608929,
+      "gross_profit": 107056449.68721,
+      "opex": 73958260.913767,
+      "taxes_surcharges": 2055027.705292,
+      "other_operating": 7984001.255027,
+      "ebit_core": 39027162.323179,
+      "net_finance": 5655261.348988,
+      "nonop": 92257.626769,
+      "pbt": 44774681.298937,
+      "tax_rate": 0.188156,
+      "income_tax": 8424624.934483,
+      "net_profit": 36350056.364454
+     },
+     "balance_sheet": {
+      "monetary_funds": 216268779.32009,
+      "cash_equivalents": 199530299.32009,
+      "cash_basis_gap": 16738480.0,
+      "accounts_receivable": 43488274.684623,
+      "inventory": 70988850.98258,
+      "other_assets": 407224970.160558,
+      "total_assets": 737970875.147852,
+      "accounts_payable": 95187374.606955,
+      "operating_other_liabilities": 91717978.040559,
+      "debt": 68281755.058512,
+      "unclassified_liabilities": 128988652.95252,
+      "total_liabilities": 384175760.658547,
+      "equity": 353795114.489305
+     },
+     "cash_flow": {
+      "net_profit": 36350056.364454,
+      "da": 8946803.596954,
+      "delta_ar": 801647.593229,
+      "delta_inventory": 1308583.565317,
+      "delta_ap": -1754650.657283,
+      "delta_operating_other_liabilities": -1690697.01857,
+      "cfo": 43961743.444101,
+      "capex": -9798546.994806,
+      "cfi": -9798546.994806,
+      "debt_change": 0.0,
+      "dividends": -0.0,
+      "cff": 0.0,
+      "net_change": 34163196.449294,
+      "cash_equivalents_begin": 165367102.870796,
+      "cash_equivalents_end": 199530299.32009,
+      "unclassified_liability_change": 0.0
+     },
+     "drivers": {
+      "revenue_growth": -0.0181,
+      "gross_margin": 0.244846,
+      "opex_ratio": 0.169148,
+      "tax_rate": 0.188156,
+      "capex_ratio": 0.02241,
+      "da_ratio": 0.020462,
+      "operating_other_liab_ratio": 0.209766,
+      "operating_other_liab_to_revenue": 0.209766
+     },
+     "checks": {
+      "balance_residual": 0.0,
+      "cash_flow_residual": 0.0,
+      "cfo_recomputed": 43961743.444101,
+      "cfo_detail_residual": 0.0
+     }
+    }
+   ],
+   "checks": {
+    "balance_sheet_balances": true,
+    "cash_flow_ties": true,
+    "cfo_reconciles_from_detail": true,
+    "drivers_within_bounds": true,
+    "driver_warnings": [],
+    "max_balance_residual": 0.0,
+    "max_cash_flow_residual": 0.0
+   }
+  }
+ },
+ "valuation": {
+  "wacc": 0.085,
+  "terminal_growth": 0.02,
+  "tax_rates": {
+   "2027": 0.188156,
+   "2028": 0.188156,
+   "2029": 0.188156
+  },
+  "forecast": [
+   {
+    "year": 2027,
+    "ebit": 53400122.950864,
+    "tax_rate": 0.188156,
+    "nopat": 43352569.416921,
+    "da": 9563210.591999,
+    "capex": 11408365.28935,
+    "delta_nwc": -904386.776705,
+    "fcff": 42411801.496275,
+    "discount_factor": 0.921659,
+    "pv_fcff": 39089217.968917
+   },
+   {
+    "year": 2028,
+    "ebit": 54035584.41398,
+    "tax_rate": 0.188156,
+    "nopat": 43868464.992983,
+    "da": 9677012.798043,
+    "capex": 11544124.836294,
+    "delta_nwc": -915163.825762,
+    "fcff": 42916516.780494,
+    "discount_factor": 0.849455,
+    "pv_fcff": 36455662.070118
+   },
+   {
+    "year": 2029,
+    "ebit": 54678607.868506,
+    "tax_rate": 0.188156,
+    "nopat": 44390499.726399,
+    "da": 9792169.25034,
+    "capex": 11681499.921846,
+    "delta_nwc": -926054.275288,
+    "fcff": 43427223.330181,
+    "discount_factor": 0.782908,
+    "pv_fcff": 33999524.837559
+   }
+  ],
+  "sum_pv_fcff": 109544404.876594,
+  "terminal_value": 681473350.719763,
+  "pv_terminal_value": 533531005.143227,
+  "terminal_value_share": 0.829655,
+  "enterprise_value": 643075410.019821,
+  "cash_availability_ratio": 0.5,
+  "monetary_funds": 111370597.201444,
+  "available_cash": 103001357.201444,
+  "net_debt": -34719602.142932,
+  "equity_value": 677795012.162753,
+  "shares_outstanding": 7597145346.0,
+  "value_per_share_cny": 89.2171,
+  "unit": "CNY_thousand",
+  "note": "FCFF = EBIT(core) x (1 - that year's tax rate) + D&A - CapEx - change in net working capital (receivables and inventory, less payables and operating other liabilities). Terminal value uses the Gordon growth formula. Net debt credits only the cash-availability share of monetary funds because the gaps to cash equivalents are unclassified. WACC and terminal growth are illustrative analyst inputs, not sourced market data."
+ },
+ "equity_bridge": [
+  {
+   "item": "Enterprise value",
+   "value": 643075410.019821,
+   "source": "DCF",
+   "reporting_date": "2026-12-31",
+   "accounting_basis": "CONSOLIDATED",
+   "treatment": "ADD",
+   "assumption_status": "MODEL_OUTPUT"
+  },
+  {
+   "item": "Interest-bearing debt",
+   "value": 68281755.058512,
+   "source": "Balance sheet",
+   "reporting_date": "2026-12-31",
+   "accounting_basis": "CONSOLIDATED",
+   "treatment": "DEDUCT",
+   "assumption_status": "ACTUAL"
+  },
+  {
+   "item": "Available cash",
+   "value": 103001357.201444,
+   "source": "Cash equivalents + availability share of the monetary-funds gap",
+   "reporting_date": "2026-12-31",
+   "accounting_basis": "CONSOLIDATED",
+   "treatment": "ADD",
+   "assumption_status": "ANALYST_ASSUMPTION"
+  },
+  {
+   "item": "Non-controlling interests",
+   "value": null,
+   "source": "Not separately deducted",
+   "reporting_date": "2026-12-31",
+   "accounting_basis": "CONSOLIDATED",
+   "treatment": "NOT_MODELED",
+   "assumption_status": "ANALYST_PROXY",
+   "note": "Equity value is on a consolidated basis; per-share value is not adjusted for NCI. Treat as an approximation."
+  },
+  {
+   "item": "Non-operating financial assets",
+   "value": null,
+   "source": "Not separately identified",
+   "reporting_date": "2026-12-31",
+   "accounting_basis": "CONSOLIDATED",
+   "treatment": "NOT_MODELED",
+   "assumption_status": "NOT_VERIFIED"
+  },
+  {
+   "item": "Equity value",
+   "value": 677795012.162753,
+   "source": "Bridge",
+   "reporting_date": "2026-12-31",
+   "accounting_basis": "CONSOLIDATED",
+   "treatment": "RESULT",
+   "assumption_status": "MODEL_OUTPUT"
+  },
+  {
+   "item": "Shares",
+   "value": 7597145346.0,
+   "source": "Issued shares (demo)",
+   "reporting_date": "2026-12-31",
+   "accounting_basis": "TOTAL_SHARES",
+   "treatment": "DIVISOR",
+   "assumption_status": "NOT_VERIFIED"
+  },
+  {
+   "item": "Value per share",
+   "value": 89.2171,
+   "source": "Equity value / shares",
+   "reporting_date": "2026-12-31",
+   "accounting_basis": "PER_SHARE",
+   "treatment": "RESULT",
+   "assumption_status": "MODEL_OUTPUT"
+  }
+ ],
+ "scenario_valuations": {
+  "base": {
+   "wacc": 0.085,
+   "terminal_growth": 0.02,
+   "tax_rates": {
+    "2027": 0.188156,
+    "2028": 0.188156,
+    "2029": 0.188156
+   },
+   "forecast": [
+    {
+     "year": 2027,
+     "ebit": 53400122.950864,
+     "tax_rate": 0.188156,
+     "nopat": 43352569.416921,
+     "da": 9563210.591999,
+     "capex": 11408365.28935,
+     "delta_nwc": -904386.776705,
+     "fcff": 42411801.496275,
+     "discount_factor": 0.921659,
+     "pv_fcff": 39089217.968917
+    },
+    {
+     "year": 2028,
+     "ebit": 54035584.41398,
+     "tax_rate": 0.188156,
+     "nopat": 43868464.992983,
+     "da": 9677012.798043,
+     "capex": 11544124.836294,
+     "delta_nwc": -915163.825762,
+     "fcff": 42916516.780494,
+     "discount_factor": 0.849455,
+     "pv_fcff": 36455662.070118
+    },
+    {
+     "year": 2029,
+     "ebit": 54678607.868506,
+     "tax_rate": 0.188156,
+     "nopat": 44390499.726399,
+     "da": 9792169.25034,
+     "capex": 11681499.921846,
+     "delta_nwc": -926054.275288,
+     "fcff": 43427223.330181,
+     "discount_factor": 0.782908,
+     "pv_fcff": 33999524.837559
+    }
+   ],
+   "sum_pv_fcff": 109544404.876594,
+   "terminal_value": 681473350.719763,
+   "pv_terminal_value": 533531005.143227,
+   "terminal_value_share": 0.829655,
+   "enterprise_value": 643075410.019821,
+   "cash_availability_ratio": 0.5,
+   "monetary_funds": 111370597.201444,
+   "available_cash": 103001357.201444,
+   "net_debt": -34719602.142932,
+   "equity_value": 677795012.162753,
+   "shares_outstanding": 7597145346.0,
+   "value_per_share_cny": 89.2171,
+   "unit": "CNY_thousand",
+   "note": "FCFF = EBIT(core) x (1 - that year's tax rate) + D&A - CapEx - change in net working capital (receivables and inventory, less payables and operating other liabilities). Terminal value uses the Gordon growth formula. Net debt credits only the cash-availability share of monetary funds because the gaps to cash equivalents are unclassified. WACC and terminal growth are illustrative analyst inputs, not sourced market data."
+  },
+  "bull": {
+   "wacc": 0.085,
+   "terminal_growth": 0.02,
+   "tax_rates": {
+    "2027": 0.188156,
+    "2028": 0.188156,
+    "2029": 0.188156
+   },
+   "forecast": [
+    {
+     "year": 2027,
+     "ebit": 61604592.27131,
+     "tax_rate": 0.188156,
+     "nopat": 50013318.607909,
+     "da": 9752225.526123,
+     "capex": 12587052.885588,
+     "delta_nwc": -2075096.779818,
+     "fcff": 49253588.028262,
+     "discount_factor": 0.921659,
+     "pv_fcff": 45395012.007615
+    },
+    {
+     "year": 2028,
+     "ebit": 63569778.764765,
+     "tax_rate": 0.188156,
+     "nopat": 51608743.471502,
+     "da": 10063321.520406,
+     "capex": 12988579.872638,
+     "delta_nwc": -2490599.938327,
+     "fcff": 51174085.057597,
+     "discount_factor": 0.849455,
+     "pv_fcff": 43470097.099192
+    },
+    {
+     "year": 2029,
+     "ebit": 65597654.707361,
+     "tax_rate": 0.188156,
+     "nopat": 53255062.388243,
+     "da": 10384341.476907,
+     "capex": 13402915.570575,
+     "delta_nwc": -2570050.076359,
+     "fcff": 52806538.370934,
+     "discount_factor": 0.782908,
+     "pv_fcff": 41342666.540697
+    }
+   ],
+   "sum_pv_fcff": 130207775.647504,
+   "terminal_value": 828656448.282349,
+   "pv_terminal_value": 648761844.177096,
+   "terminal_value_share": 0.832846,
+   "enterprise_value": 778969619.8246,
+   "cash_availability_ratio": 0.5,
+   "monetary_funds": 111370597.201444,
+   "available_cash": 103001357.201444,
+   "net_debt": -34719602.142932,
+   "equity_value": 813689221.967531,
+   "shares_outstanding": 7597145346.0,
+   "value_per_share_cny": 107.1046,
+   "unit": "CNY_thousand",
+   "note": "FCFF = EBIT(core) x (1 - that year's tax rate) + D&A - CapEx - change in net working capital (receivables and inventory, less payables and operating other liabilities). Terminal value uses the Gordon growth formula. Net debt credits only the cash-availability share of monetary funds because the gaps to cash equivalents are unclassified. WACC and terminal growth are illustrative analyst inputs, not sourced market data."
+  },
+  "bear": {
+   "wacc": 0.085,
+   "terminal_growth": 0.02,
+   "tax_rates": {
+    "2027": 0.188156,
+    "2028": 0.188156,
+    "2029": 0.188156
+   },
+   "forecast": [
+    {
+     "year": 2027,
+     "ebit": 40479249.757383,
+     "tax_rate": 0.188156,
+     "nopat": 32862836.040033,
+     "da": 9279688.190813,
+     "capex": 10163122.488325,
+     "delta_nwc": 877065.312326,
+     "fcff": 31102336.430195,
+     "discount_factor": 0.921659,
+     "pv_fcff": 28665747.861931
+    },
+    {
+     "year": 2028,
+     "ebit": 39746575.336774,
+     "tax_rate": 0.188156,
+     "nopat": 32268018.707708,
+     "da": 9111725.834559,
+     "capex": 9979169.971287,
+     "delta_nwc": 1359727.586625,
+     "fcff": 30040846.984355,
+     "discount_factor": 0.849455,
+     "pv_fcff": 25518356.29073
+    },
+    {
+     "year": 2029,
+     "ebit": 39027162.323179,
+     "tax_rate": 0.188156,
+     "nopat": 31683967.569099,
+     "da": 8946803.596954,
+     "capex": 9798546.994806,
+     "delta_nwc": 1335116.517307,
+     "fcff": 29497107.65394,
+     "discount_factor": 0.782908,
+     "pv_fcff": 23093524.462553
+    }
+   ],
+   "sum_pv_fcff": 77277628.615214,
+   "terminal_value": 462877689.338751,
+   "pv_terminal_value": 362390691.566211,
+   "terminal_value_share": 0.824237,
+   "enterprise_value": 439668320.181425,
+   "cash_availability_ratio": 0.5,
+   "monetary_funds": 111370597.201444,
+   "available_cash": 103001357.201444,
+   "net_debt": -34719602.142932,
+   "equity_value": 474387922.324357,
+   "shares_outstanding": 7597145346.0,
+   "value_per_share_cny": 62.4429,
+   "unit": "CNY_thousand",
+   "note": "FCFF = EBIT(core) x (1 - that year's tax rate) + D&A - CapEx - change in net working capital (receivables and inventory, less payables and operating other liabilities). Terminal value uses the Gordon growth formula. Net debt credits only the cash-availability share of monetary funds because the gaps to cash equivalents are unclassified. WACC and terminal growth are illustrative analyst inputs, not sourced market data."
+  }
+ },
+ "sensitivity": {
+  "wacc_axis": [
+   0.07,
+   0.08,
+   0.085,
+   0.09,
+   0.1,
+   0.11
+  ],
+  "growth_axis": [
+   0.01,
+   0.015,
+   0.02,
+   0.025,
+   0.03
+  ],
+  "grid": [
+   [
+    {
+     "wacc": 0.07,
+     "terminal_growth": 0.01,
+     "value_per_share_cny": 97.9349,
+     "enterprise_value": 709305790.797909,
+     "error": null
+    },
+    {
+     "wacc": 0.07,
+     "terminal_growth": 0.015,
+     "value_per_share_cny": 105.4997,
+     "enterprise_value": 766777031.279651,
+     "error": null
+    },
+    {
+     "wacc": 0.07,
+     "terminal_growth": 0.02,
+     "value_per_share_cny": 114.5775,
+     "enterprise_value": 835742519.857742,
+     "error": null
+    },
+    {
+     "wacc": 0.07,
+     "terminal_growth": 0.025,
+     "value_per_share_cny": 125.6726,
+     "enterprise_value": 920033672.564298,
+     "error": null
+    },
+    {
+     "wacc": 0.07,
+     "terminal_growth": 0.03,
+     "value_per_share_cny": 139.5415,
+     "enterprise_value": 1025397613.447492,
+     "error": null
+    }
+   ],
+   [
+    {
+     "wacc": 0.08,
+     "terminal_growth": 0.01,
+     "value_per_share_cny": 84.5933,
+     "enterprise_value": 607947674.136954,
+     "error": null
+    },
+    {
+     "wacc": 0.08,
+     "terminal_growth": 0.015,
+     "value_per_share_cny": 89.9787,
+     "enterprise_value": 648861788.882975,
+     "error": null
+    },
+    {
+     "wacc": 0.08,
+     "terminal_growth": 0.02,
+     "value_per_share_cny": 96.2618,
+     "enterprise_value": 696594922.753334,
+     "error": null
+    },
+    {
+     "wacc": 0.08,
+     "terminal_growth": 0.025,
+     "value_per_share_cny": 103.6872,
+     "enterprise_value": 753006808.236484,
+     "error": null
+    },
+    {
+     "wacc": 0.08,
+     "terminal_growth": 0.03,
+     "value_per_share_cny": 112.5976,
+     "enterprise_value": 820701070.816265,
+     "error": null
+    }
+   ],
+   [
+    {
+     "wacc": 0.085,
+     "terminal_growth": 0.01,
+     "value_per_share_cny": 79.2566,
+     "enterprise_value": 567404672.68905,
+     "error": null
+    },
+    {
+     "wacc": 0.085,
+     "terminal_growth": 0.015,
+     "value_per_share_cny": 83.8811,
+     "enterprise_value": 602537515.021194,
+     "error": null
+    },
+    {
+     "wacc": 0.085,
+     "terminal_growth": 0.02,
+     "value_per_share_cny": 89.2171,
+     "enterprise_value": 643075410.019821,
+     "error": null
+    },
+    {
+     "wacc": 0.085,
+     "terminal_growth": 0.025,
+     "value_per_share_cny": 95.4423,
+     "enterprise_value": 690369620.851554,
+     "error": null
+    },
+    {
+     "wacc": 0.085,
+     "terminal_growth": 0.03,
+     "value_per_share_cny": 102.7995,
+     "enterprise_value": 746262779.107237,
+     "error": null
+    }
+   ],
+   [
+    {
+     "wacc": 0.09,
+     "terminal_growth": 0.01,
+     "value_per_share_cny": 74.5871,
+     "enterprise_value": 531929696.186092,
+     "error": null
+    },
+    {
+     "wacc": 0.09,
+     "terminal_growth": 0.015,
+     "value_per_share_cny": 78.5965,
+     "enterprise_value": 562389550.386203,
+     "error": null
+    },
+    {
+     "wacc": 0.09,
+     "terminal_growth": 0.02,
+     "value_per_share_cny": 83.1787,
+     "enterprise_value": 597200812.329186,
+     "error": null
+    },
+    {
+     "wacc": 0.09,
+     "terminal_growth": 0.025,
+     "value_per_share_cny": 88.4658,
+     "enterprise_value": 637367653.032628,
+     "error": null
+    },
+    {
+     "wacc": 0.09,
+     "terminal_growth": 0.03,
+     "value_per_share_cny": 94.634,
+     "enterprise_value": 684228967.186643,
+     "error": null
+    }
+   ],
+   [
+    {
+     "wacc": 0.1,
+     "terminal_growth": 0.01,
+     "value_per_share_cny": 66.8047,
+     "enterprise_value": 472805125.69841,
+     "error": null
+    },
+    {
+     "wacc": 0.1,
+     "terminal_growth": 0.015,
+     "value_per_share_cny": 69.8924,
+     "enterprise_value": 496262816.688622,
+     "error": null
+    },
+    {
+     "wacc": 0.1,
+     "terminal_growth": 0.02,
+     "value_per_share_cny": 73.366,
+     "enterprise_value": 522652719.052612,
+     "error": null
+    },
+    {
+     "wacc": 0.1,
+     "terminal_growth": 0.025,
+     "value_per_share_cny": 77.3028,
+     "enterprise_value": 552561275.065133,
+     "error": null
+    },
+    {
+     "wacc": 0.1,
+     "terminal_growth": 0.03,
+     "value_per_share_cny": 81.8021,
+     "enterprise_value": 586742481.936586,
+     "error": null
+    }
+   ],
+   [
+    {
+     "wacc": 0.11,
+     "terminal_growth": 0.01,
+     "value_per_share_cny": 60.5787,
+     "enterprise_value": 425505924.635314,
+     "error": null
+    },
+    {
+     "wacc": 0.11,
+     "terminal_growth": 0.015,
+     "value_per_share_cny": 63.0206,
+     "enterprise_value": 444056718.671248,
+     "error": null
+    },
+    {
+     "wacc": 0.11,
+     "terminal_growth": 0.02,
+     "value_per_share_cny": 65.7337,
+     "enterprise_value": 464668712.044508,
+     "error": null
+    },
+    {
+     "wacc": 0.11,
+     "terminal_growth": 0.025,
+     "value_per_share_cny": 68.766,
+     "enterprise_value": 487705645.814622,
+     "error": null
+    },
+    {
+     "wacc": 0.11,
+     "terminal_growth": 0.03,
+     "value_per_share_cny": 72.1773,
+     "enterprise_value": 513622196.306,
+     "error": null
+    }
+   ]
+  ],
+  "unit": "CNY per share"
+ },
+ "checks": {
+  "balance_sheet_balances": true,
+  "cash_flow_ties": true,
+  "cfo_reconciles_from_detail": true,
+  "drivers_within_bounds": true,
+  "driver_warnings": [],
+  "max_balance_residual": 0.0,
+  "max_cash_flow_residual": 0.0
+ },
+ "model_validation": {
+  "balance_sheet_balances": true,
+  "cash_flow_ties": true,
+  "cfo_reconciles_from_detail": true,
+  "drivers_within_bounds": true,
+  "tax_rate_defaulted": false,
+  "terminal_value_share": 0.829655,
+  "terminal_value_share_high": true,
+  "operating_other_liab_ratio_stable": "PASS",
+  "cash_basis_gap_constant": "PASS",
+  "unclassified_liabilities_held_constant": "PASS",
+  "validation_checks": [
+   {
+    "id": "operating_other_liab_ratio_stable",
+    "status": "PASS",
+    "base_value": 0.209766,
+    "tolerance": 0.0104883,
+    "forecast_values": [
+     0.20976578353692235,
+     0.20976578353692163,
+     0.20976578353692316
+    ],
+    "max_deviation": 2.1646307837852596e-07,
+    "reason": "Operating other liabilities grow with revenue at the base-year ratio"
+   },
+   {
+    "id": "cash_basis_gap_constant",
+    "status": "PASS",
+    "base_value": 16738480.0,
+    "tolerance": 167384.80000000002,
+    "forecast_values": [
+     16738480.0,
+     16738480.0,
+     16738480.0
+    ],
+    "max_deviation": 0.0,
+    "reason": "Monetary-funds vs cash-equivalents gap is held constant"
+   },
+   {
+    "id": "unclassified_liabilities_held_constant",
+    "status": "PASS",
+    "base_value": 128988652.95252,
+    "tolerance": 1289886.5295252,
+    "forecast_values": [
+     128988652.95252,
+     128988652.95252,
+     128988652.95252
+    ],
+    "max_deviation": 0.0,
+    "reason": "Unclassified liabilities are held constant in nominal terms"
+   }
+  ],
+  "quarterly_model_complete": false,
+  "quarterly_verification_status": "ATTENTION_PARTIAL_Q4_CASH_FLOWS",
+  "quarterly_missing_inputs": [
+   "q4_cff",
+   "q4_dividends",
+   "q4_fx_effect",
+   "q4_retained_earnings_rollforward"
+  ],
+  "note": "Residual checks alone do not validate a model: driver plausibility, liability classification and cash-basis separation are reported separately and can each fail."
+ },
+ "cash_basis": {
+  "base_year": 2026,
+  "gap": 16738480.0,
+  "forecast_gap": 16738480.0,
+  "note": "Balance-sheet monetary funds (货币资金) exceed cash and cash equivalents (现金及现金等价物) reported in the cash-flow statement. The filings do not disclose the composition of the difference at the level needed to assert that it is restricted cash, so it is carried as an unclassified basis difference held constant over the forecast. Cash flow is rolled on cash equivalents; the balance sheet reports monetary funds.",
+  "rows": [
+   {
+    "year": 2023,
+    "monetary_funds": 81673846.0,
+    "cash_equivalents": 59887260.0,
+    "difference": 21786586.0
+   },
+   {
+    "year": 2024,
+    "monetary_funds": 140410308.0,
+    "cash_equivalents": 55118728.0,
+    "difference": 85291580.0
+   },
+   {
+    "year": 2025,
+    "monetary_funds": 85247150.0,
+    "cash_equivalents": 68508670.0,
+    "difference": 16738480.0
+   },
+   {
+    "year": 2026,
+    "monetary_funds": 111370597.201444,
+    "cash_equivalents": 94632117.201444,
+    "difference": 16738480.0
+   }
+  ]
+ },
+ "liability_classification": {
+  "note": "Operating: trade notes, contract liabilities, payroll, taxes and other payables — balances whose operating role follows from their accounting definition. Debt: short-term borrowings, current portion of non-current debt, long-term borrowings, bonds and lease liabilities. Unclassified: everything else, including other current liabilities, deferred income and long-term employee benefits. The filings do not disclose enough to classify those balances, so they are held constant in nominal terms and excluded from operating cash flow instead of being assumed to be operating. Amounts are reported per model year in liability_classification.",
+  "operating_fields": [
+   "notes_payable",
+   "contract_liabilities",
+   "payroll_payable",
+   "taxes_payable",
+   "other_payables"
+  ],
+  "debt_fields": [
+   "short_term_debt",
+   "current_portion_lt_debt",
+   "long_term_debt",
+   "bonds_payable",
+   "lease_liability"
+  ],
+  "unclassified_fields": [
+   "other_current_liabilities",
+   "trading_fin_liabilities",
+   "derivative_fin_liabilities",
+   "deposits_taken",
+   "provisions",
+   "deferred_tax_liability",
+   "other_noncurrent_liabilities",
+   "deferred_income",
+   "lt_payroll_payable"
+  ],
+  "base_year": 2026,
+  "operating_other": 96884140.740591,
+  "debt": 68281755.058512,
+  "unclassified": 128988652.95252,
+  "unclassified_ratio": 0.279276
+ },
+ "mode": "uploaded",
+ "anchor": {
+  "status": "OK",
+  "mode": "QUARTERLY",
+  "latest_actual_period": "2026-09-30",
+  "filing_published_at": "2026-10-30",
+  "filing_id": "9c52a6175a6f41e4dec481127e278dfe3dc832901defd0e4ed053a47cc597805",
+  "fiscal_year": 2026,
+  "quarter": 3,
+  "research_as_of": "2026-12-03",
+  "valuation_date": "2026-09-30",
+  "forecast_start": 2027,
+  "basis": "LATEST_DISCLOSED_FILING_UNDER_PIT"
+ },
+ "periods": [
+  {
+   "year": 2023,
+   "status": "ACTUAL",
+   "period_end": "2023-12-31"
+  },
+  {
+   "year": 2024,
+   "status": "ACTUAL",
+   "period_end": "2024-12-31"
+  },
+  {
+   "year": 2025,
+   "status": "ACTUAL",
+   "period_end": "2025-12-31"
+  },
+  {
+   "year": 2026,
+   "status": "ACTUAL_YTD_PLUS_ESTIMATE",
+   "period_end": "2026-09-30"
+  },
+  {
+   "year": 2027,
+   "status": "FORECAST",
+   "period_end": "2027-12-31"
+  },
+  {
+   "year": 2028,
+   "status": "FORECAST",
+   "period_end": "2028-12-31"
+  },
+  {
+   "year": 2029,
+   "status": "FORECAST",
+   "period_end": "2029-12-31"
+  }
+ ],
+ "quality_flags": [
+  {
+   "code": "Q4_ESTIMATED",
+   "severity": "INFO",
+   "message": "The current fiscal year is composed of disclosed year-to-date actuals and an estimated Q4."
+  },
+  {
+   "code": "CAPEX_DA_ESTIMATED",
+   "severity": "ATTENTION",
+   "message": "Quarterly reports do not disclose CapEx or D&A; both are estimated from prior-year ratios."
+  },
+  {
+   "code": "BALANCING_RESIDUAL",
+   "severity": "ATTENTION",
+   "message": "Other assets on the composed year-end balance sheet are solved from the accounting identity and are marked BALANCING RESIDUAL / MODEL PLUG."
+  },
+  {
+   "code": "CASH_END_ESTIMATED",
+   "severity": "ATTENTION",
+   "message": "Cash and cash equivalents for the composed year end are rolled from estimated Q4 CFO/CFI/CFF/FX flows."
+  },
+  {
+   "code": "Q4_MODEL_NOT_FULLY_VERIFIED",
+   "severity": "ATTENTION",
+   "message": "The composed year is not a fully verified annual statement: Q4 is estimated, other assets is a balancing residual, and missing inputs are q4_cff, q4_dividends, q4_fx_effect, q4_retained_earnings_rollforward."
+  },
+  {
+   "code": "VALUATION_DATE_IS_PERIOD_END",
+   "severity": "INFO",
+   "message": "The valuation date is the latest actual balance-sheet date, not the research as-of date."
+  },
+  {
+   "code": "TERMINAL_VALUE_SHARE_HIGH",
+   "severity": "ATTENTION",
+   "message": "Terminal value is 83% of enterprise value. This is a sensitivity risk, not a calculation error; test WACC and terminal-growth assumptions before relying on it."
+  }
+ ],
+ "anchor_year": {
+  "fiscal_year": 2026,
+  "status": "ACTUAL_YTD_PLUS_ESTIMATE",
+  "ytd_period_end": "2026-09-30",
+  "ytd_months": 9,
+  "remaining_months": 3,
+  "ytd_values": {
+   "revenue": 367364936.0,
+   "cogs": -273816572.0,
+   "taxes_surcharges": -1686698.0,
+   "selling_expense": -30281294.0,
+   "admin_expense": -11428741.0,
+   "rd_expense": -12512861.0,
+   "finance_income": null,
+   "operating_profit": 50715051.0,
+   "profit_before_tax": 50832669.0,
+   "income_tax": -9334107.0,
+   "net_profit": 41498562.0,
+   "net_profit_parent": 41393371.0,
+   "cash": 110398412.0,
+   "accounts_receivable": 52031439.0,
+   "inventory": 56626338.0,
+   "current_assets": 443671381.0,
+   "total_assets": 629110812.0,
+   "short_term_debt": 45620855.0,
+   "current_portion_lt_debt": 5217491.0,
+   "long_term_debt": 18697966.0,
+   "bonds_payable": 6520208.0,
+   "accounts_payable": 92971502.0,
+   "notes_payable": 48244581.0,
+   "contract_liabilities": 41275684.0,
+   "payroll_payable": 7321870.0,
+   "taxes_payable": 7351889.0,
+   "other_payables": 3967457.0,
+   "deferred_income": 2727249.0,
+   "lt_payroll_payable": 1188160.0,
+   "other_current_liabilities": 98407500.0,
+   "trading_fin_liabilities": 564707.0,
+   "derivative_fin_liabilities": 849345.0,
+   "lease_liability": 2057595.0,
+   "provisions": 932635.0,
+   "deferred_tax_liability": 8196102.0,
+   "other_noncurrent_liabilities": 593513.0,
+   "deposits_taken": 134110.0,
+   "current_liabilities": 351792881.0,
+   "total_liabilities": 392706309.0,
+   "equity_parent": 223519176.0,
+   "total_equity": 236404503.0,
+   "cfo": 40187380.0,
+   "cfi": 10435372.0,
+   "cff": null,
+   "capex": null,
+   "fx_effect": null,
+   "cash_begin": null,
+   "cash_end": null,
+   "da": null
+  },
+  "q4_estimate": {
+   "revenue": 94503244.34380586,
+   "cogs": -68037207.52694164,
+   "net_profit": 6317898.122308431,
+   "cfo": -2619827.2168819713,
+   "cfi": 3592012.4183256235,
+   "cff": null,
+   "fx_effect": null,
+   "capex": -2306803.9556159833,
+   "da": 1933679.7710196918,
+   "taxes_surcharges": -483894.9490476987,
+   "selling_expense": -9273997.358487707,
+   "admin_expense": -5326953.062499521,
+   "rd_expense": -4681661.499542392,
+   "operating_profit": 8030352.163879492,
+   "profit_before_tax": 8010388.890585506,
+   "income_tax": -1737592.262232318
+  },
+  "q4_basis": {
+   "revenue": "PREVIOUS_Q4_SCALED_BY_YTD_GROWTH",
+   "cogs": "PREVIOUS_Q4_SCALED_BY_YTD_GROWTH",
+   "net_profit": "PREVIOUS_Q4_SCALED_BY_YTD_GROWTH",
+   "cfo": "PREVIOUS_Q4_SCALED_BY_YTD_GROWTH",
+   "cfi": "PREVIOUS_Q4_SCALED_BY_YTD_GROWTH",
+   "cff": "NOT_ESTIMABLE",
+   "fx_effect": "NOT_ESTIMABLE",
+   "capex": "PREVIOUS_FY_RATIO_TO_REVENUE+YTD_RATIO",
+   "da": "PREVIOUS_FY_RATIO_TO_REVENUE+YTD_RATIO",
+   "taxes_surcharges": "PREVIOUS_Q4_SCALED_BY_YTD_GROWTH",
+   "selling_expense": "PREVIOUS_Q4_SCALED_BY_YTD_GROWTH",
+   "admin_expense": "PREVIOUS_Q4_SCALED_BY_YTD_GROWTH",
+   "rd_expense": "PREVIOUS_Q4_SCALED_BY_YTD_GROWTH",
+   "operating_profit": "PREVIOUS_Q4_SCALED_BY_YTD_GROWTH",
+   "profit_before_tax": "PREVIOUS_Q4_SCALED_BY_YTD_GROWTH",
+   "income_tax": "PREVIOUS_Q4_SCALED_BY_YTD_GROWTH"
+  },
+  "fy_values": {
+   "revenue": 461868180.34380585,
+   "cogs": -341853779.52694166,
+   "net_profit": 47816460.12230843,
+   "cfo": 37567552.78311803,
+   "cfi": 14027384.418325623,
+   "cff": null,
+   "fx_effect": null,
+   "capex": -11274103.368495423,
+   "da": 9450523.772065926,
+   "taxes_surcharges": -2170592.9490476986,
+   "selling_expense": -39555291.35848771,
+   "admin_expense": -16755694.062499521,
+   "rd_expense": -17194522.499542393,
+   "operating_profit": 58745403.16387949,
+   "profit_before_tax": 58843057.890585504,
+   "income_tax": -11071699.262232319
+  },
+  "balance_estimate": {
+   "accounts_receivable": 45937821.54920643,
+   "inventory": 73497943.04319337,
+   "accounts_payable": 98551760.24837682,
+   "cash": 111370597.20144364,
+   "cash_end": 111370597.20144364,
+   "cash_end_status": "ATTENTION_PARTIAL_ESTIMATE_MISSING_CFF_FX_EFFECT",
+   "cash_end_missing_flow_inputs": [
+    "cff",
+    "fx_effect"
+   ],
+   "other_assets": 404622348.328465,
+   "unexplained_other_assets_residual": -13843336.671535015,
+   "total_assets": 635428710.1223085,
+   "total_liabilities": 392706309.0,
+   "total_equity": 242722401.12230843,
+   "balancing_line": "other_assets",
+   "balancing_basis": "ANALYST_PROXY"
+  },
+  "estimated_fields": [
+   "bonds_payable",
+   "cash_begin",
+   "cash_end",
+   "contract_liabilities",
+   "current_assets",
+   "current_liabilities",
+   "current_portion_lt_debt",
+   "deferred_income",
+   "deferred_tax_liability",
+   "deposits_taken",
+   "derivative_fin_liabilities",
+   "equity_parent",
+   "finance_income",
+   "lease_liability",
+   "long_term_debt",
+   "lt_payroll_payable",
+   "net_profit_parent",
+   "notes_payable",
+   "other_current_liabilities",
+   "other_noncurrent_liabilities",
+   "other_payables",
+   "payroll_payable",
+   "provisions",
+   "short_term_debt",
+   "taxes_payable",
+   "trading_fin_liabilities"
+  ],
+  "value_status": {
+   "revenue": {
+    "ytd": "ACTUAL",
+    "q4": "ESTIMATED",
+    "fy": "DERIVED"
+   },
+   "cogs": {
+    "ytd": "ACTUAL",
+    "q4": "ESTIMATED",
+    "fy": "DERIVED"
+   },
+   "net_profit": {
+    "ytd": "ACTUAL",
+    "q4": "ESTIMATED",
+    "fy": "DERIVED"
+   },
+   "cfo": {
+    "ytd": "ACTUAL",
+    "q4": "ESTIMATED",
+    "fy": "DERIVED"
+   },
+   "cfi": {
+    "ytd": "ACTUAL",
+    "q4": "ESTIMATED",
+    "fy": "DERIVED"
+   },
+   "cff": {
+    "ytd": "NOT_DISCLOSED",
+    "q4": "NOT_ESTIMABLE",
+    "fy": "NOT_COMPARABLE"
+   },
+   "fx_effect": {
+    "ytd": "NOT_DISCLOSED",
+    "q4": "NOT_ESTIMABLE",
+    "fy": "NOT_COMPARABLE"
+   },
+   "capex": {
+    "ytd": "NOT_DISCLOSED",
+    "q4": "ESTIMATED",
+    "fy": "DERIVED"
+   },
+   "da": {
+    "ytd": "NOT_DISCLOSED",
+    "q4": "ESTIMATED",
+    "fy": "DERIVED"
+   },
+   "taxes_surcharges": {
+    "ytd": "ACTUAL",
+    "q4": "ESTIMATED",
+    "fy": "DERIVED"
+   },
+   "selling_expense": {
+    "ytd": "ACTUAL",
+    "q4": "ESTIMATED",
+    "fy": "DERIVED"
+   },
+   "admin_expense": {
+    "ytd": "ACTUAL",
+    "q4": "ESTIMATED",
+    "fy": "DERIVED"
+   },
+   "rd_expense": {
+    "ytd": "ACTUAL",
+    "q4": "ESTIMATED",
+    "fy": "DERIVED"
+   },
+   "operating_profit": {
+    "ytd": "ACTUAL",
+    "q4": "ESTIMATED",
+    "fy": "DERIVED"
+   },
+   "profit_before_tax": {
+    "ytd": "ACTUAL",
+    "q4": "ESTIMATED",
+    "fy": "DERIVED"
+   },
+   "income_tax": {
+    "ytd": "ACTUAL",
+    "q4": "ESTIMATED",
+    "fy": "DERIVED"
+   }
+  },
+  "balance_status": {
+   "cash": "ACTUAL_AT_PERIOD_END_ROLLED_WITH_ESTIMATED_Q4_CFO_CFI_CFF_FX",
+   "accounts_receivable": "ESTIMATED_FROM_PRIOR_Q4_SEASONALITY",
+   "inventory": "ESTIMATED_FROM_PRIOR_Q4_SEASONALITY",
+   "accounts_payable": "ESTIMATED_FROM_PRIOR_Q4_SEASONALITY",
+   "other_assets": "BALANCING_RESIDUAL_MODEL_PLUG",
+   "total_equity": "ACTUAL_PLUS_ESTIMATED_Q4_PROFIT_EXCLUDING_DIVIDENDS"
+  },
+  "balancing_line": "other_assets",
+  "balancing_basis": "ANALYST_PROXY"
+ },
+ "review_overrides": [],
+ "input_basis": "ORIGINAL_EXTRACTION",
+ "limitations": [
+  "Forecast horizon covers three years (2026-2028) only; nothing beyond 2028 is modelled.",
+  "The terminal value is a large share of enterprise value; see valuation.terminal_value_share.",
+  "Dividend payout defaults to 0 because dividend data is not extracted from the filings.",
+  "The equity bridge deducts net debt only: non-controlling interests and the availability of the cash balance are not yet adjusted.",
+  "WACC and terminal growth are illustrative inputs, not estimates from live market data.",
+  "Unclassified other liabilities are held constant in nominal terms; no operating cash-flow character is asserted for them.",
+  "The monetary-funds / cash-equivalents gap is held constant and left unclassified.",
+  "Other assets roll forward with CapEx less D&A; changes in financial assets inside that aggregate are not modelled.",
+  "This is a demonstration valuation, not investment advice or a price target."
+ ],
+ "restatement": {
+  "note": "Each fiscal year is extracted from its own annual report (the original disclosure). The comparative column of the following annual report is read only to detect reclassification or restatement; it never replaces the original figures used by the model.",
+  "rows": [
+   {
+    "year": 2023,
+    "comparative_in": 2024,
+    "differences": [
+     {
+      "field": "cogs",
+      "label": "Cost of sales",
+      "original": -273481373.0,
+      "comparative": -276409404.0,
+      "difference": -2928031.0,
+      "expense_change": 2928031.0,
+      "sign_note": "comparative minus original on the stored sign; a positive expense_change means the expense increased"
+     },
+     {
+      "field": "selling_expense",
+      "label": "Selling expenses",
+      "original": -34880875.0,
+      "comparative": -31952844.0,
+      "difference": 2928031.0,
+      "expense_change": -2928031.0,
+      "sign_note": "comparative minus original on the stored sign; a positive expense_change means the expense increased"
+     }
+    ],
+    "unverified": [],
+    "restated": true
+   },
+   {
+    "year": 2024,
+    "comparative_in": 2025,
+    "differences": [],
+    "unverified": [],
+    "restated": false
+   },
+   {
+    "year": 2025,
+    "comparative_in": 2026,
+    "differences": [],
+    "unverified": [],
+    "restated": false
+   }
+  ],
+  "has_restatement": true
+ },
+ "not_wiki_facts": "Forecast and valuation outputs are model assumptions and are never written to the Verified Wiki.",
+ "review": {
+  "session_id": "fr9af9015be73a4fd1",
+  "workspace_id": "ac000000-0000-4000-8000-000000000002",
+  "data_version": 1,
+  "source_fingerprint": "4f1aa8c35ca4c2d80ae349143bef7ac517b6d44f224f31a692fa4b8ce4e1c19d",
+  "reviewer": "TEST_ANALYST",
+  "decision_at": "2026-12-06T08:55:55.873083+00:00",
+  "reviewed_issue_ids": [
+   "DISC-2023-COGS",
+   "DISC-2023-SELLING_EXPENSE",
+   "GROWTH-2024-INVENTORY_REVENUE",
+   "GROWTH-2025-NP-VS-CFO",
+   "GROWTH-2025-REVENUE_CASHFLOW"
+  ],
+  "corrections": [],
+  "analyst_assumptions": {},
+  "as_of_date": "2026-12-03",
+  "model_version": "review-1",
+  "snapshot_manifest_hash": "2ccfb91e601b3b1a1c6fcb0685027dd8c5407ac1d6e2d2d5cb313025d4c7393f",
+  "snapshot_rows_hash": "07923107073fcbbcd20f44725d6cfba7f13df07136b73368b356c41fbfbd89ba",
+  "filings": [
+   {
+    "filing_id": "22f4915d91ada74a37eab8d074aef4c15420f3b1a8b5f5bd5777c00f97d58b86",
+    "fiscal_year": 2023,
+    "published_at": "2024-03-28"
+   },
+   {
+    "filing_id": "b17a9b9b84bca1d2a4e4a3cadc5dd5ba5c85e3f1fd2d758acd3315b5b040ecd9",
+    "fiscal_year": 2024,
+    "published_at": "2025-03-29"
+   },
+   {
+    "filing_id": "16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6",
+    "fiscal_year": 2025,
+    "published_at": "2026-03-31"
+   }
+  ]
+ }
+}

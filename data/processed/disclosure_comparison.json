@@ -1,0 +1,313 @@
+{
+  "company": "000333",
+  "as_of_date": "2025-03-29",
+  "old_filing_id": "22f4915d91ada74a37eab8d074aef4c15420f3b1a8b5f5bd5777c00f97d58b86",
+  "new_filing_id": "b17a9b9b84bca1d2a4e4a3cadc5dd5ba5c85e3f1fd2d758acd3315b5b040ecd9",
+  "compared_facts": 7,
+  "changed_facts": 1,
+  "changes": [
+    {
+      "before": {
+        "id": 15,
+        "filing_id": "22f4915d91ada74a37eab8d074aef4c15420f3b1a8b5f5bd5777c00f97d58b86",
+        "source_id": "22f4915d91ada74a37eab8d074aef4c15420f3b1a8b5f5bd5777c00f97d58b86:159:0",
+        "metric": "accounts_receivable",
+        "year": 2023,
+        "scope": "consolidated",
+        "raw_value": 32884739.0,
+        "unit": "CNY_thousand",
+        "value": 32884739000.0,
+        "company": "000333",
+        "published_at": "2024-03-28"
+      },
+      "after": {
+        "id": 30,
+        "filing_id": "b17a9b9b84bca1d2a4e4a3cadc5dd5ba5c85e3f1fd2d758acd3315b5b040ecd9",
+        "source_id": "b17a9b9b84bca1d2a4e4a3cadc5dd5ba5c85e3f1fd2d758acd3315b5b040ecd9:156:0",
+        "metric": "accounts_receivable",
+        "year": 2023,
+        "scope": "consolidated",
+        "raw_value": 32884739.0,
+        "unit": "CNY_thousand",
+        "value": 32884739000.0,
+        "company": "000333",
+        "published_at": "2025-03-29"
+      },
+      "difference": 0.0,
+      "status": "MATCH",
+      "change_percent": 0.0
+    },
+    {
+      "before": {
+        "id": 23,
+        "filing_id": "22f4915d91ada74a37eab8d074aef4c15420f3b1a8b5f5bd5777c00f97d58b86",
+        "source_id": "22f4915d91ada74a37eab8d074aef4c15420f3b1a8b5f5bd5777c00f97d58b86:161:0",
+        "metric": "cost_of_sales",
+        "year": 2023,
+        "scope": "consolidated",
+        "raw_value": 273481373.0,
+        "unit": "CNY_thousand",
+        "value": 273481373000.0,
+        "company": "000333",
+        "published_at": "2024-03-28"
+      },
+      "after": {
+        "id": 38,
+        "filing_id": "b17a9b9b84bca1d2a4e4a3cadc5dd5ba5c85e3f1fd2d758acd3315b5b040ecd9",
+        "source_id": "b17a9b9b84bca1d2a4e4a3cadc5dd5ba5c85e3f1fd2d758acd3315b5b040ecd9:158:0",
+        "metric": "cost_of_sales",
+        "year": 2023,
+        "scope": "consolidated",
+        "raw_value": 276409404.0,
+        "unit": "CNY_thousand",
+        "value": 276409404000.0,
+        "company": "000333",
+        "published_at": "2025-03-29"
+      },
+      "difference": 2928031000.0,
+      "status": "REVIEW_REQUIRED",
+      "change_percent": 1.07
+    },
+    {
+      "before": {
+        "id": 17,
+        "filing_id": "22f4915d91ada74a37eab8d074aef4c15420f3b1a8b5f5bd5777c00f97d58b86",
+        "source_id": "22f4915d91ada74a37eab8d074aef4c15420f3b1a8b5f5bd5777c00f97d58b86:159:1",
+        "metric": "inventory",
+        "year": 2023,
+        "scope": "consolidated",
+        "raw_value": 47339255.0,
+        "unit": "CNY_thousand",
+        "value": 47339255000.0,
+        "company": "000333",
+        "published_at": "2024-03-28"
+      },
+      "after": {
+        "id": 32,
+        "filing_id": "b17a9b9b84bca1d2a4e4a3cadc5dd5ba5c85e3f1fd2d758acd3315b5b040ecd9",
+        "source_id": "b17a9b9b84bca1d2a4e4a3cadc5dd5ba5c85e3f1fd2d758acd3315b5b040ecd9:156:1",
+        "metric": "inventory",
+        "year": 2023,
+        "scope": "consolidated",
+        "raw_value": 47339255.0,
+        "unit": "CNY_thousand",
+        "value": 47339255000.0,
+        "company": "000333",
+        "published_at": "2025-03-29"
+      },
+      "difference": 0.0,
+      "status": "MATCH",
+      "change_percent": 0.0
+    },
+    {
+      "before": {
+        "id": 25,
+        "filing_id": "22f4915d91ada74a37eab8d074aef4c15420f3b1a8b5f5bd5777c00f97d58b86",
+        "source_id": "22f4915d91ada74a37eab8d074aef4c15420f3b1a8b5f5bd5777c00f97d58b86:161:2",
+        "metric": "net_profit",
+        "year": 2023,
+        "scope": "consolidated",
+        "raw_value": 33745352.0,
+        "unit": "CNY_thousand",
+        "value": 33745352000.0,
+        "company": "000333",
+        "published_at": "2024-03-28"
+      },
+      "after": {
+        "id": 40,
+        "filing_id": "b17a9b9b84bca1d2a4e4a3cadc5dd5ba5c85e3f1fd2d758acd3315b5b040ecd9",
+        "source_id": "b17a9b9b84bca1d2a4e4a3cadc5dd5ba5c85e3f1fd2d758acd3315b5b040ecd9:158:2",
+        "metric": "net_profit",
+        "year": 2023,
+        "scope": "consolidated",
+        "raw_value": 33745352.0,
+        "unit": "CNY_thousand",
+        "value": 33745352000.0,
+        "company": "000333",
+        "published_at": "2025-03-29"
+      },
+      "difference": 0.0,
+      "status": "MATCH",
+      "change_percent": 0.0
+    },
+    {
+      "before": {
+        "id": 27,
+        "filing_id": "22f4915d91ada74a37eab8d074aef4c15420f3b1a8b5f5bd5777c00f97d58b86",
+        "source_id": "22f4915d91ada74a37eab8d074aef4c15420f3b1a8b5f5bd5777c00f97d58b86:163:2",
+        "metric": "operating_cash_flow",
+        "year": 2023,
+        "scope": "consolidated",
+        "raw_value": 57902611.0,
+        "unit": "CNY_thousand",
+        "value": 57902611000.0,
+        "company": "000333",
+        "published_at": "2024-03-28"
+      },
+      "after": {
+        "id": 42,
+        "filing_id": "b17a9b9b84bca1d2a4e4a3cadc5dd5ba5c85e3f1fd2d758acd3315b5b040ecd9",
+        "source_id": "b17a9b9b84bca1d2a4e4a3cadc5dd5ba5c85e3f1fd2d758acd3315b5b040ecd9:160:1",
+        "metric": "operating_cash_flow",
+        "year": 2023,
+        "scope": "consolidated",
+        "raw_value": 57902611.0,
+        "unit": "CNY_thousand",
+        "value": 57902611000.0,
+        "company": "000333",
+        "published_at": "2025-03-29"
+      },
+      "difference": 0.0,
+      "status": "MATCH",
+      "change_percent": 0.0
+    },
+    {
+      "before": {
+        "id": 21,
+        "filing_id": "22f4915d91ada74a37eab8d074aef4c15420f3b1a8b5f5bd5777c00f97d58b86",
+        "source_id": "22f4915d91ada74a37eab8d074aef4c15420f3b1a8b5f5bd5777c00f97d58b86:161:0",
+        "metric": "revenue",
+        "year": 2023,
+        "scope": "consolidated",
+        "raw_value": 372037280.0,
+        "unit": "CNY_thousand",
+        "value": 372037280000.0,
+        "company": "000333",
+        "published_at": "2024-03-28"
+      },
+      "after": {
+        "id": 36,
+        "filing_id": "b17a9b9b84bca1d2a4e4a3cadc5dd5ba5c85e3f1fd2d758acd3315b5b040ecd9",
+        "source_id": "b17a9b9b84bca1d2a4e4a3cadc5dd5ba5c85e3f1fd2d758acd3315b5b040ecd9:158:0",
+        "metric": "revenue",
+        "year": 2023,
+        "scope": "consolidated",
+        "raw_value": 372037280.0,
+        "unit": "CNY_thousand",
+        "value": 372037280000.0,
+        "company": "000333",
+        "published_at": "2025-03-29"
+      },
+      "difference": 0.0,
+      "status": "MATCH",
+      "change_percent": 0.0
+    },
+    {
+      "before": {
+        "id": 19,
+        "filing_id": "22f4915d91ada74a37eab8d074aef4c15420f3b1a8b5f5bd5777c00f97d58b86",
+        "source_id": "22f4915d91ada74a37eab8d074aef4c15420f3b1a8b5f5bd5777c00f97d58b86:159:2",
+        "metric": "total_assets",
+        "year": 2023,
+        "scope": "consolidated",
+        "raw_value": 486038184.0,
+        "unit": "CNY_thousand",
+        "value": 486038184000.0,
+        "company": "000333",
+        "published_at": "2024-03-28"
+      },
+      "after": {
+        "id": 34,
+        "filing_id": "b17a9b9b84bca1d2a4e4a3cadc5dd5ba5c85e3f1fd2d758acd3315b5b040ecd9",
+        "source_id": "b17a9b9b84bca1d2a4e4a3cadc5dd5ba5c85e3f1fd2d758acd3315b5b040ecd9:156:2",
+        "metric": "total_assets",
+        "year": 2023,
+        "scope": "consolidated",
+        "raw_value": 486038184.0,
+        "unit": "CNY_thousand",
+        "value": 486038184000.0,
+        "company": "000333",
+        "published_at": "2025-03-29"
+      },
+      "difference": 0.0,
+      "status": "MATCH",
+      "change_percent": 0.0
+    }
+  ],
+  "unmatched": [
+    {
+      "metric": "accounts_receivable",
+      "year": 2022,
+      "scope": "consolidated",
+      "status": "UNMATCHED"
+    },
+    {
+      "metric": "accounts_receivable",
+      "year": 2024,
+      "scope": "consolidated",
+      "status": "UNMATCHED"
+    },
+    {
+      "metric": "cost_of_sales",
+      "year": 2022,
+      "scope": "consolidated",
+      "status": "UNMATCHED"
+    },
+    {
+      "metric": "cost_of_sales",
+      "year": 2024,
+      "scope": "consolidated",
+      "status": "UNMATCHED"
+    },
+    {
+      "metric": "inventory",
+      "year": 2022,
+      "scope": "consolidated",
+      "status": "UNMATCHED"
+    },
+    {
+      "metric": "inventory",
+      "year": 2024,
+      "scope": "consolidated",
+      "status": "UNMATCHED"
+    },
+    {
+      "metric": "net_profit",
+      "year": 2022,
+      "scope": "consolidated",
+      "status": "UNMATCHED"
+    },
+    {
+      "metric": "net_profit",
+      "year": 2024,
+      "scope": "consolidated",
+      "status": "UNMATCHED"
+    },
+    {
+      "metric": "operating_cash_flow",
+      "year": 2022,
+      "scope": "consolidated",
+      "status": "UNMATCHED"
+    },
+    {
+      "metric": "operating_cash_flow",
+      "year": 2024,
+      "scope": "consolidated",
+      "status": "UNMATCHED"
+    },
+    {
+      "metric": "revenue",
+      "year": 2022,
+      "scope": "consolidated",
+      "status": "UNMATCHED"
+    },
+    {
+      "metric": "revenue",
+      "year": 2024,
+      "scope": "consolidated",
+      "status": "UNMATCHED"
+    },
+    {
+      "metric": "total_assets",
+      "year": 2022,
+      "scope": "consolidated",
+      "status": "UNMATCHED"
+    },
+    {
+      "metric": "total_assets",
+      "year": 2024,
+      "scope": "consolidated",
+      "status": "UNMATCHED"
+    }
+  ]
+}

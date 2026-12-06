@@ -1,0 +1,67 @@
+# macOS
+.DS_Store
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Test / evaluation scratch directories (see conftest.py for why this host needs them)
+.pytest-temp/
+.pytest-tmp/
+.tmpx-*/
+.eval-temp/
+.ui-temp/
+.probe_*/
+data/processed/alpha-eval-*/
+
+# Environments
+.venv/
+venv/
+.env
+.env.*
+!.env.example
+
+# IDE
+.vscode/
+.idea/
+
+# Backup files
+*.bak
+*.bak.*
+*.tmp
+*.log
+
+# Raw documents and generated caches
+data/raw/
+data/quarantine/
+data/backups/
+data/indexes/
+
+# Local databases
+*.db
+*.db-wal
+*.db-shm
+*.db-journal
+*.sqlite
+*.sqlite3
+
+# Intermediate extraction outputs
+data/processed/all_financial_statements.txt
+data/processed/financial_statements.txt
+data/processed/statement_layouts.json
+
+# Model caches
+.cache/
+models/
+
+dist/
+
+# Acceptance/demo runtime data that must stay local
+data/acceptance/
+data/uploads/
+outputs/
+.clean-clone/

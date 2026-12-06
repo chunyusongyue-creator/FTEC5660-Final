@@ -1,0 +1,593 @@
+{
+ "checks": [
+  {
+   "name": "raw_2023_revenue",
+   "status": "PASS",
+   "actual": 372037280.0,
+   "expected": 372037280.0,
+   "difference": 0.0,
+   "tolerance": 0.5,
+   "detail": "SQLite facts.raw_value vs model historical value (cogs sign convention)"
+  },
+  {
+   "name": "raw_2023_cogs",
+   "status": "PASS",
+   "actual": 273481373.0,
+   "expected": 273481373.0,
+   "difference": 0.0,
+   "tolerance": 0.5,
+   "detail": "SQLite facts.raw_value vs model historical value (cogs sign convention)"
+  },
+  {
+   "name": "raw_2023_cfo",
+   "status": "PASS",
+   "actual": 57902611.0,
+   "expected": 57902611.0,
+   "difference": 0.0,
+   "tolerance": 0.5,
+   "detail": "SQLite facts.raw_value vs model historical value (cogs sign convention)"
+  },
+  {
+   "name": "raw_2023_net_profit",
+   "status": "PASS",
+   "actual": 33745352.0,
+   "expected": 33745352.0,
+   "difference": 0.0,
+   "tolerance": 0.5,
+   "detail": "SQLite facts.raw_value vs model historical value (cogs sign convention)"
+  },
+  {
+   "name": "raw_2023_total_assets",
+   "status": "PASS",
+   "actual": 486038184.0,
+   "expected": 486038184.0,
+   "difference": 0.0,
+   "tolerance": 0.5,
+   "detail": "SQLite facts.raw_value vs model historical value (cogs sign convention)"
+  },
+  {
+   "name": "raw_2024_revenue",
+   "status": "PASS",
+   "actual": 407149600.0,
+   "expected": 407149600.0,
+   "difference": 0.0,
+   "tolerance": 0.5,
+   "detail": "SQLite facts.raw_value vs model historical value (cogs sign convention)"
+  },
+  {
+   "name": "raw_2024_cogs",
+   "status": "PASS",
+   "actual": 299584935.0,
+   "expected": 299584935.0,
+   "difference": 0.0,
+   "tolerance": 0.5,
+   "detail": "SQLite facts.raw_value vs model historical value (cogs sign convention)"
+  },
+  {
+   "name": "raw_2024_cfo",
+   "status": "PASS",
+   "actual": 60511572.0,
+   "expected": 60511572.0,
+   "difference": 0.0,
+   "tolerance": 0.5,
+   "detail": "SQLite facts.raw_value vs model historical value (cogs sign convention)"
+  },
+  {
+   "name": "raw_2024_net_profit",
+   "status": "PASS",
+   "actual": 38757214.0,
+   "expected": 38757214.0,
+   "difference": 0.0,
+   "tolerance": 0.5,
+   "detail": "SQLite facts.raw_value vs model historical value (cogs sign convention)"
+  },
+  {
+   "name": "raw_2024_total_assets",
+   "status": "PASS",
+   "actual": 604351853.0,
+   "expected": 604351853.0,
+   "difference": 0.0,
+   "tolerance": 0.5,
+   "detail": "SQLite facts.raw_value vs model historical value (cogs sign convention)"
+  },
+  {
+   "name": "raw_2025_revenue",
+   "status": "PASS",
+   "actual": 456451731.0,
+   "expected": 456451731.0,
+   "difference": 0.0,
+   "tolerance": 0.5,
+   "detail": "SQLite facts.raw_value vs model historical value (cogs sign convention)"
+  },
+  {
+   "name": "raw_2025_cogs",
+   "status": "PASS",
+   "actual": 335989528.0,
+   "expected": 335989528.0,
+   "difference": 0.0,
+   "tolerance": 0.5,
+   "detail": "SQLite facts.raw_value vs model historical value (cogs sign convention)"
+  },
+  {
+   "name": "raw_2025_cfo",
+   "status": "PASS",
+   "actual": 53345930.0,
+   "expected": 53345930.0,
+   "difference": 0.0,
+   "tolerance": 0.5,
+   "detail": "SQLite facts.raw_value vs model historical value (cogs sign convention)"
+  },
+  {
+   "name": "raw_2025_net_profit",
+   "status": "PASS",
+   "actual": 44520196.0,
+   "expected": 44520196.0,
+   "difference": 0.0,
+   "tolerance": 0.5,
+   "detail": "SQLite facts.raw_value vs model historical value (cogs sign convention)"
+  },
+  {
+   "name": "raw_2025_total_assets",
+   "status": "PASS",
+   "actual": 608791766.0,
+   "expected": 608791766.0,
+   "difference": 0.0,
+   "tolerance": 0.5,
+   "detail": "SQLite facts.raw_value vs model historical value (cogs sign convention)"
+  },
+  {
+   "name": "balance_2023",
+   "status": "PASS",
+   "actual": 486038184.0,
+   "expected": 486038184.0,
+   "difference": 0.0,
+   "tolerance": 0.5,
+   "detail": "assets - (liabilities + equity)"
+  },
+  {
+   "name": "cash_roll_2023",
+   "status": "PASS",
+   "actual": 59887260.0,
+   "expected": 59887260.0,
+   "difference": 0.0,
+   "tolerance": 0.5,
+   "detail": "cash_begin + CFO + CFI + CFF + FX = cash_end"
+  },
+  {
+   "name": "balance_2024",
+   "status": "PASS",
+   "actual": 604351853.0,
+   "expected": 604351853.0,
+   "difference": 0.0,
+   "tolerance": 0.5,
+   "detail": "assets - (liabilities + equity)"
+  },
+  {
+   "name": "cash_roll_2024",
+   "status": "PASS",
+   "actual": 55118728.0,
+   "expected": 55118728.0,
+   "difference": 0.0,
+   "tolerance": 0.5,
+   "detail": "cash_begin + CFO + CFI + CFF + FX = cash_end"
+  },
+  {
+   "name": "balance_2025",
+   "status": "PASS",
+   "actual": 608791766.0,
+   "expected": 608791766.0,
+   "difference": 0.0,
+   "tolerance": 0.5,
+   "detail": "assets - (liabilities + equity)"
+  },
+  {
+   "name": "cash_roll_2025",
+   "status": "PASS",
+   "actual": 68508670.0,
+   "expected": 68508670.0,
+   "difference": 0.0,
+   "tolerance": 0.5,
+   "detail": "cash_begin + CFO + CFI + CFF + FX = cash_end"
+  },
+  {
+   "name": "balance_2026",
+   "status": "PASS",
+   "actual": 635428710.1223085,
+   "expected": 635428710.1223085,
+   "difference": 0.0,
+   "tolerance": 0.5,
+   "detail": "assets - (liabilities + equity)"
+  },
+  {
+   "name": "pdf_literal_273,481,373",
+   "status": "PASS",
+   "actual": "22f4915d91ada74a37eab8d074aef4c15420f3b1a8b5f5bd5777c00f97d58b86:161",
+   "expected": "273,481,373",
+   "tolerance": null,
+   "detail": "real PDF chunk"
+  },
+  {
+   "name": "pdf_literal_276,409,404",
+   "status": "PASS",
+   "actual": "b17a9b9b84bca1d2a4e4a3cadc5dd5ba5c85e3f1fd2d758acd3315b5b040ecd9:158",
+   "expected": "276,409,404",
+   "tolerance": null,
+   "detail": "real PDF chunk"
+  },
+  {
+   "name": "restatement_cogs_original",
+   "status": "PASS",
+   "actual": -273481373.0,
+   "expected": -273481373,
+   "difference": 0.0,
+   "tolerance": 0.5,
+   "detail": ""
+  },
+  {
+   "name": "restatement_cogs_restated",
+   "status": "PASS",
+   "actual": -276409404.0,
+   "expected": -276409404,
+   "difference": 0.0,
+   "tolerance": 0.5,
+   "detail": ""
+  },
+  {
+   "name": "restatement_cogs_difference",
+   "status": "PASS",
+   "actual": 2928031.0,
+   "expected": 2928031,
+   "difference": 0.0,
+   "tolerance": 0.5,
+   "detail": ""
+  },
+  {
+   "name": "restatement_selling_offset",
+   "status": "PASS",
+   "actual": 2928031.0,
+   "expected": 2928031,
+   "difference": 0.0,
+   "tolerance": 0.5,
+   "detail": ""
+  },
+  {
+   "name": "ratio_2024_roa",
+   "status": "PASS",
+   "actual": 0.07108871630308192,
+   "expected": 0.07108871630308192,
+   "difference": 0.0,
+   "tolerance": 1e-08,
+   "detail": "independent formula"
+  },
+  {
+   "name": "ratio_2024_roe",
+   "status": "PASS",
+   "actual": 0.20302584353948075,
+   "expected": 0.20302584353948075,
+   "difference": 0.0,
+   "tolerance": 1e-08,
+   "detail": "independent formula"
+  },
+  {
+   "name": "ratio_2024_operating_margin",
+   "status": "PASS",
+   "actual": 0.11394767918229565,
+   "expected": 0.11394767918229565,
+   "difference": 0.0,
+   "tolerance": 1e-08,
+   "detail": "independent formula"
+  },
+  {
+   "name": "ratio_2024_debt_ratio",
+   "status": "PASS",
+   "actual": 0.6232866832957323,
+   "expected": 0.6232866832957323,
+   "difference": 0.0,
+   "tolerance": 1e-08,
+   "detail": "independent formula"
+  },
+  {
+   "name": "ratio_2024_current_ratio",
+   "status": "PASS",
+   "actual": 1.1058609531494086,
+   "expected": 1.1058609531494086,
+   "difference": 0.0,
+   "tolerance": 1e-08,
+   "detail": "independent formula"
+  },
+  {
+   "name": "ratio_2024_quick_ratio",
+   "status": "PASS",
+   "actual": 0.9258279165784089,
+   "expected": 0.9258279165784089,
+   "difference": 0.0,
+   "tolerance": 1e-08,
+   "detail": "independent formula"
+  },
+  {
+   "name": "ratio_2024_receivable_turnover",
+   "status": "PASS",
+   "actual": 11.855783044227676,
+   "expected": 11.855783044227676,
+   "difference": 0.0,
+   "tolerance": 1e-08,
+   "detail": "independent formula"
+  },
+  {
+   "name": "ratio_2024_inventory_turnover",
+   "status": "PASS",
+   "actual": 5.413609495753387,
+   "expected": 5.413609495753387,
+   "difference": 0.0,
+   "tolerance": 1e-08,
+   "detail": "independent formula"
+  },
+  {
+   "name": "ratio_2024_payable_turnover",
+   "status": "PASS",
+   "actual": 3.6240648458127525,
+   "expected": 3.6240648458127525,
+   "difference": 0.0,
+   "tolerance": 1e-08,
+   "detail": "independent formula"
+  },
+  {
+   "name": "ratio_2024_receivable_days",
+   "status": "PASS",
+   "actual": 30.78666323754217,
+   "expected": 30.78666323754217,
+   "difference": 0.0,
+   "tolerance": 1e-08,
+   "detail": "independent formula"
+  },
+  {
+   "name": "ratio_2024_inventory_days",
+   "status": "PASS",
+   "actual": 67.42266879174015,
+   "expected": 67.42266879174015,
+   "difference": 0.0,
+   "tolerance": 1e-08,
+   "detail": "independent formula"
+  },
+  {
+   "name": "ratio_2024_payable_days",
+   "status": "PASS",
+   "actual": 100.71563714477165,
+   "expected": 100.71563714477165,
+   "difference": 0.0,
+   "tolerance": 1e-08,
+   "detail": "independent formula"
+  },
+  {
+   "name": "ratio_2024_cash_conversion_cycle",
+   "status": "PASS",
+   "actual": -2.506305115489326,
+   "expected": -2.506305115489326,
+   "difference": 0.0,
+   "tolerance": 1e-08,
+   "detail": "independent formula"
+  },
+  {
+   "name": "ratio_2024_free_cash_flow",
+   "status": "PASS",
+   "actual": 52671936.0,
+   "expected": 52671936.0,
+   "difference": 0.0,
+   "tolerance": 1e-08,
+   "detail": "independent formula"
+  },
+  {
+   "name": "ratio_2024_capex_to_revenue",
+   "status": "PASS",
+   "actual": 0.01925492742716682,
+   "expected": 0.01925492742716682,
+   "difference": 0.0,
+   "tolerance": 1e-08,
+   "detail": "independent formula"
+  },
+  {
+   "name": "ratio_2025_roa",
+   "status": "PASS",
+   "actual": 0.07339641457570903,
+   "expected": 0.07339641457570903,
+   "difference": 0.0,
+   "tolerance": 1e-08,
+   "detail": "independent formula"
+  },
+  {
+   "name": "ratio_2025_roe",
+   "status": "PASS",
+   "actual": 0.19976487015079858,
+   "expected": 0.19976487015079858,
+   "difference": 0.0,
+   "tolerance": 1e-08,
+   "detail": "independent formula"
+  },
+  {
+   "name": "ratio_2025_operating_margin",
+   "status": "PASS",
+   "actual": 0.11606653979366768,
+   "expected": 0.11606653979366768,
+   "difference": 0.0,
+   "tolerance": 1e-08,
+   "detail": "independent formula"
+  },
+  {
+   "name": "ratio_2025_debt_ratio",
+   "status": "PASS",
+   "actual": 0.6116500974489198,
+   "expected": 0.6116500974489198,
+   "difference": 0.0,
+   "tolerance": 1e-08,
+   "detail": "independent formula"
+  },
+  {
+   "name": "ratio_2025_current_ratio",
+   "status": "PASS",
+   "actual": 1.2134016291396477,
+   "expected": 1.2134016291396477,
+   "difference": 0.0,
+   "tolerance": 1e-08,
+   "detail": "independent formula"
+  },
+  {
+   "name": "ratio_2025_quick_ratio",
+   "status": "PASS",
+   "actual": 1.0251899172849497,
+   "expected": 1.0251899172849497,
+   "difference": 0.0,
+   "tolerance": 1e-08,
+   "detail": "independent formula"
+  },
+  {
+   "name": "ratio_2025_receivable_turnover",
+   "status": "PASS",
+   "actual": 11.97265028973271,
+   "expected": 11.97265028973271,
+   "difference": 0.0,
+   "tolerance": 1e-08,
+   "detail": "independent formula"
+  },
+  {
+   "name": "ratio_2025_inventory_turnover",
+   "status": "PASS",
+   "actual": 5.251148259523774,
+   "expected": 5.251148259523774,
+   "difference": 0.0,
+   "tolerance": 1e-08,
+   "detail": "independent formula"
+  },
+  {
+   "name": "ratio_2025_payable_turnover",
+   "status": "PASS",
+   "actual": 3.4200728816834665,
+   "expected": 3.4200728816834665,
+   "difference": 0.0,
+   "tolerance": 1e-08,
+   "detail": "independent formula"
+  },
+  {
+   "name": "ratio_2025_receivable_days",
+   "status": "PASS",
+   "actual": 30.486148945067754,
+   "expected": 30.486148945067754,
+   "difference": 0.0,
+   "tolerance": 1e-08,
+   "detail": "independent formula"
+  },
+  {
+   "name": "ratio_2025_inventory_days",
+   "status": "PASS",
+   "actual": 69.50860687241419,
+   "expected": 69.50860687241419,
+   "difference": 0.0,
+   "tolerance": 1e-08,
+   "detail": "independent formula"
+  },
+  {
+   "name": "ratio_2025_payable_days",
+   "status": "PASS",
+   "actual": 106.72287188813813,
+   "expected": 106.72287188813813,
+   "difference": 0.0,
+   "tolerance": 1e-08,
+   "detail": "independent formula"
+  },
+  {
+   "name": "ratio_2025_cash_conversion_cycle",
+   "status": "PASS",
+   "actual": -6.728116070656185,
+   "expected": -6.728116070656185,
+   "difference": 0.0,
+   "tolerance": 1e-08,
+   "detail": "independent formula"
+  },
+  {
+   "name": "ratio_2025_free_cash_flow",
+   "status": "PASS",
+   "actual": 42204041.0,
+   "expected": 42204041.0,
+   "difference": 0.0,
+   "tolerance": 1e-08,
+   "detail": "independent formula"
+  },
+  {
+   "name": "ratio_2025_capex_to_revenue",
+   "status": "PASS",
+   "actual": 0.02440978583998403,
+   "expected": 0.02440978583998403,
+   "difference": 0.0,
+   "tolerance": 1e-08,
+   "detail": "independent formula"
+  },
+  {
+   "name": "dcf_ev",
+   "status": "PASS",
+   "actual": 643075410.0198259,
+   "expected": 643075410.019821,
+   "difference": 4.887580871582031e-06,
+   "tolerance": 1.0,
+   "detail": ""
+  },
+  {
+   "name": "dcf_net_debt",
+   "status": "PASS",
+   "actual": -34719602.14293161,
+   "expected": -34719602.142932,
+   "difference": 3.8743019104003906e-07,
+   "tolerance": 1.0,
+   "detail": ""
+  },
+  {
+   "name": "dcf_equity",
+   "status": "PASS",
+   "actual": 677795012.1627575,
+   "expected": 677795012.162753,
+   "difference": 4.5299530029296875e-06,
+   "tolerance": 1.0,
+   "detail": ""
+  },
+  {
+   "name": "dcf_per_share",
+   "status": "PASS",
+   "actual": 89.21706526512959,
+   "expected": 89.2171,
+   "difference": -3.473487041105727e-05,
+   "tolerance": 0.01,
+   "detail": ""
+  },
+  {
+   "name": "dcf_terminal_share",
+   "status": "PASS",
+   "actual": 0.8296554289438364,
+   "expected": 0.829655,
+   "difference": 4.2894383633917954e-07,
+   "tolerance": 1e-06,
+   "detail": ""
+  },
+  {
+   "name": "dcf_wacc_gt_g",
+   "status": "PASS",
+   "actual": 0.085,
+   "expected": "> 0.02",
+   "tolerance": null,
+   "detail": "WACC must exceed terminal growth"
+  },
+  {
+   "name": "dcf_finite",
+   "status": "PASS",
+   "actual": [
+    643075410.0198259,
+    677795012.1627575,
+    89.21706526512959
+   ],
+   "expected": "finite",
+   "tolerance": null,
+   "detail": "no NaN/Inf"
+  }
+ ],
+ "passed": 65,
+ "failed": 0,
+ "model": "B_uploaded_formal_model.json",
+ "run_id": "ddabf85b777c43a09dd1a69e7e7403ab"
+}

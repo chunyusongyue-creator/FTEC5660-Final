@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AlphaResearch AI — Financial Investigation</title><link href="/static/app.css" rel="stylesheet"></head>
+<body><div class="app-shell">
+<aside class="sidebar">
+  <div class="brand"><div class="brand-icon">α</div><div><strong>AlphaResearch <span>AI</span></strong><small>FINANCIAL INTELLIGENCE</small></div></div>
+  <div class="sidelabel" data-i18n="workspace">WORKSPACE</div>
+  <nav id="nav">
+  <button class="nav-item active" data-tab="home">⌂ <span data-i18n="nav_home">Home</span></button>
+  <div class="nav-group-label" data-i18n="nav_group_business">Business</div>
+  <button class="nav-item" data-tab="investigation" data-label-zh="公司研究">
+    ◈ <span data-i18n="nav_investigation">Company Research</span></button>
+  <button class="nav-item" data-tab="model" data-label-zh="财务建模">
+    ∑ <span data-i18n="nav_model">Financial Modelling</span></button>
+  <div class="nav-group-label" data-i18n="nav_group_tools">Advanced tools</div>
+  <button class="nav-item" data-tab="review" data-label-zh="财务审核">
+    ☑ <span data-i18n="nav_review">Financial Review</span></button>
+  <button class="nav-item" data-tab="evidence">
+    ▤ <span data-i18n="nav_evidence">Evidence Ledger</span></button>
+  <button class="nav-item" data-tab="reports">
+    ▣ <span data-i18n="nav_reports">Reports &amp; History</span></button>
+  <button class="nav-item" data-tab="wiki" data-label-zh="已审核知识 Wiki">
+    ◇ <span data-i18n="nav_wiki">Verified Wiki</span></button>
+  <button class="nav-item" data-tab="knowledge" data-label-zh="知识库">
+    ◈ <span data-i18n="nav_knowledge">Knowledge Base</span></button>
+  <button class="nav-item" data-tab="watch">
+    ◎ <span data-i18n="nav_watch">Filing Watchlist</span></button>
+  <button class="nav-item hidden" data-tab="overview" data-label-zh="公司概览">
+    ▥ <span data-i18n="nav_overview">Financial Overview</span></button>
+  <button class="nav-item hidden" data-tab="experiments" data-label-zh="研究实验">
+    ▥ <span data-i18n="nav_experiments">Experiments</span></button>
+</nav>
+  <div class="sidebar-bottom"><span class="status-dot"></span> LOCAL RESEARCH SYSTEM
+    <p data-i18n="not_audited">Extracted figures require human source checks.</p>
+    <small data-i18n="human_review">Independent verification is not a fraud finding. The analyst makes final decisions.</small>
+  </div>
+</aside>
+<main class="main">
+<header class="topbar"><div class="breadcrumb">RESEARCH / <span id="breadcrumb">Overview</span></div>
+  <div class="topright">
+    <label for="language" data-i18n="language">Language</label>
+    <select id="language" aria-label="Language / 语言" style="width:108px"><option value="en">English</option><option value="zh">中文</option></select>
+    <span class="pill" id="mode-indicator">Checking service…</span><span class="pill muted">A-SHARE · 2023–2025</span>
+  </div>
+</header>
+<div class="content">
+  <div class="heading"><div><p class="eyebrow">EVIDENCE-DRIVEN FINANCIAL INVESTIGATION</p><h1 id="page-title">Financial Research Console</h1>
+    <p class="subhead" id="page-subtitle" data-i18n="subtitle">Analyze company financial performance, investigate potential filing errors, and verify primary evidence.</p></div>
+    <button class="outline" id="refresh-btn" data-i18n="refresh">↻ Refresh Data</button></div>
+  <section class="filters card-lite">
+    <div class="filter-field"><label for="company" data-i18n="company">Company</label><select id="company"><option value="000333">000333 · Midea Group</option><option value="000651">000651 · Gree Electric</option><option value="002594">002594 · BYD</option></select></div>
+    <div class="filter-field"><label for="year" data-i18n="year">Reporting Year</label><select id="year"><option value="2025" selected>2025</option><option value="2024">2024</option><option value="2023">2023</option></select></div>
+    <div class="filter-field"><label for="asof" data-i18n="asof">As-of Date (PIT)</label><input id="asof" type="date" value="2026-12-03"></div>
+    <div class="filter-field"><label for="mode" data-i18n="mode">Execution Mode</label><select id="mode"><option value="offline" data-i18n="mode_offline">Offline rules demo</option><option value="deepseek" data-i18n="mode_deepseek">DeepSeek (live API)</option></select></div>
+  </section>
+  <section class="tab active" id="tab-home">
+  <div class="section-heading"><div>
+    <h2 data-i18n="home_title">AlphaResearch AI</h2>
+    <p data-i18n="home_subtitle">Choose a workflow. Both use the same evidence, review and financial engines.</p>
+  </div></div>
+
+  <div class="home-grid">
+    <article class="home-card">
+      <div class="home-card-head">
+        <span class="home-step">A</span>
+        <h3 data-i18n="home_research_title">Company Research &amp; Financial Investigation</h3>
+      </div>
+      <p data-i18n="home_research_body">Screen the filings, investigate anomalies with the multi-agent
+        workflow, and review every claim against its source page before it is trusted.</p>
+      <ul class="home-list">
+        <li data-i18n="home_research_need">Needs: a company and an ingested filing under your PIT.</li>
+        <li data-i18n="home_research_ai">AI: optional; DeepSeek investigations are paid and need explicit authorisation.</li>
+        <li data-i18n="home_research_out">Outputs: evidence ledger, reviewed report, Verified Wiki entries.</li>
+      </ul>
+      <div class="row-actions">
+        <button class="primary" data-goto="investigation" data-i18n="home_start_research">Start Research</button>
+        <button class="outline" data-goto="reports" data-i18n="home_history">Continue History</button>
+        <button class="outline" data-goto="overview" data-i18n="home_overview">Company Overview</button>
+      </div>
+    </article>
+
+    <article class="home-card">
+      <div class="home-card-head">
+        <span class="home-step">B</span>
+        <h3 data-i18n="home_model_title">Financial Modelling &amp; Forecasting</h3>
+      </div>
+      <p data-i18n="home_model_body">Turn reviewed financial data into a three-statement forecast and a DCF,
+        then optionally test approved AI assumptions against the traditional model.</p>
+      <ul class="home-list">
+        <li data-i18n="home_model_need">Needs: a completed human review that is MODEL_READY.</li>
+        <li data-i18n="home_model_ai">AI: optional; AI proposals never change the model before approval.</li>
+        <li data-i18n="home_model_out">Outputs: three statements, DCF, scenarios, Excel and report exports.</li>
+      </ul>
+      <div class="row-actions">
+        <button class="primary" data-goto="model" data-i18n="home_start_model">Open Modelling</button>
+        <button class="outline" data-goto="review" data-i18n="home_review_data">Review Data</button>
+        <button class="outline" data-goto="model" data-sample="1" data-i18n="home_try_sample">Try Sample</button>
+      </div>
+    </article>
+  </div>
+
+  <article class="panel">
+    <div class="panel-head"><h3 data-i18n="home_advanced">Advanced and developer tools</h3></div>
+    <div class="row-actions">
+      <button class="outline" data-goto="experiments" data-i18n="home_experiments">Research experiments (development)</button>
+      <button class="outline" data-goto="wiki" data-i18n="home_wiki">Verified Wiki</button>
+      <button class="outline" data-goto="knowledge" data-i18n="home_knowledge">Knowledge Base</button>
+      <button class="outline" data-goto="watch" data-i18n="home_watch">Filing Watchlist</button>
+    </div>
+  </article>
+</section>
+
+<section class="tab" id="tab-overview">
+    <div class="section-heading"><div><h2><span data-i18n="overview_heading">Financial Overview</span> <span class="mini-tag">SOURCE LINKED</span></h2><p data-i18n="overview_info">Values are extracted from the original financial data. Year-on-year comparisons use the same filing scope.</p></div></div>
+    <div id="kpis" class="kpi-grid"></div>
+    <div class="two-col"><article class="panel"><div class="panel-head"><h3 data-i18n="revenue_chart">Revenue Trend · CNY bn</h3><span class="mini-tag">2023–2025</span></div><div id="revenue-chart" class="chart"></div></article>
+      <article class="panel"><div class="panel-head"><h3 data-i18n="cash_chart">Operating Cash Flow / Revenue</h3><span class="mini-tag">CASH CONVERSION</span></div><div id="cash-chart" class="chart"></div></article></div>
+    <article class="panel"><div class="panel-head"><h3 data-i18n="peer_heading">Peer Financial Comparison</h3><span class="hint" data-i18n="scope_note">Same year · Consolidated scope</span></div>
+      <div class="table-scroll"><table><thead><tr><th data-i18n="company">Company</th><th data-i18n="revenue_bn">Revenue (CNY bn)</th><th data-i18n="net_margin">Net Margin</th><th data-i18n="receivables_ratio">Receivables / Revenue</th><th data-i18n="inventory_days">Inventory Days</th><th data-i18n="alerts">Alerts</th></tr></thead><tbody id="peer-table"></tbody></table></div></article>
+    <article class="panel"><div class="panel-head"><h3 data-i18n="whatif_heading">What-if · Alert Threshold</h3><span class="mini-tag">NOT SAVED TO FACTS</span></div>
+      <div class="form-inline"><label for="whatif-threshold" data-i18n="threshold">Threshold</label><input type="range" id="whatif-threshold" min="0" max="100" step="5" value="20" style="flex:1;min-width:170px;accent-color:#285ad7"><strong id="whatif-label">20%</strong><button class="outline" id="whatif-btn" data-i18n="simulate">Simulate</button></div>
+      <div id="whatif-result" class="muted-box" data-i18n="simulation_note">Simulation never changes financial facts.</div></article>
+    <div class="notice" data-i18n="disclaimer">Screening alerts are not fraud findings. Financial figures extracted from PDF have not all been manually audited.</div>
+  </section>
+  <section class="tab" id="tab-investigation">
+  <div class="row-actions" id="research-steps"></div>
+    <div class="two-col tight"><article class="panel"><div class="panel-head"><div><h3 data-i18n="launch_heading">Start a Full Company Investigation</h3><p data-i18n="agent_pipeline">Planner → Investigator → Independent Verifier → Reflection</p></div><span class="mini-tag" data-i18n="user_rounds">USER-SELECTED ROUNDS</span></div>
+      <p class="instruction" data-i18n="agent_note">DeepSeek selects allowed tools itself. Offline mode runs deterministic steps, not simulated model reasoning.</p>
+      <div class="form-line"><label for="rounds" data-i18n="rounds">Reflection Rounds (no fixed maximum)</label><input id="rounds" type="number" min="1" step="1" value="5"></div>
+      <div class="row-actions"><button class="primary" id="start-investigate" data-i18n="start">▶ Start Investigation</button><button class="outline" id="cancel-investigate" data-i18n="cancel" disabled>Stop Current Run</button></div>
+      <p class="tiny" data-i18n="round_warning">Higher round counts may incur significant token costs. The run can be stopped between processing steps.</p></article>
+      <article class="panel"><div class="panel-head"><h3 data-i18n="workflow_status">Workflow Status</h3><span class="mini-tag" id="run-version">NOT STARTED</span></div>
+        <div id="flow-status" class="flow-status" data-i18n="not_started">No investigation started yet.</div><div class="progress-track"><div class="progress-line" id="progress-line"></div></div>
+        <div class="steps"><span>PLAN</span><span>INVESTIGATE</span><span>VERIFY</span><span>REFLECT</span><span>REVIEW</span></div></article></div>
+    <article class="panel" id="last-run-panel"><div class="panel-head"><div><h3 data-i18n="last_run_heading">Last Investigation in This Workspace</h3><p data-i18n="last_run_note">Saved runs in this workspace are opened from history. Nothing is re-run and no model is called.</p></div><span class="mini-tag" id="last-run-tag">—</span></div>
+      <div id="last-run-card" class="muted-box" data-i18n="history_empty">No saved runs in this workspace.</div>
+      <div class="row-actions"><button class="primary" id="open-last-run" data-i18n="open_last_run" disabled>Open Last Investigation</button><button class="outline" id="run-midea-ai" data-i18n="demo_ai_button">Run Midea DeepSeek Investigation (paid)</button>
+    <button class="outline" id="run-midea-demo" data-i18n="run_demo">Run Midea Offline Demo</button></div>
+      <p class="tiny" data-i18n="demo_note">The demo button creates a new offline run (Midea Group · 2025 · as-of 2026-12-03 · 2 rounds). It is the only action that starts an investigation here.</p></article>
+    <article class="panel"><div class="panel-head"><div><h3 data-i18n="full_company_heading">Comprehensive Company Analysis & Error Review</h3><p data-i18n="full_company_note">Annual performance, financial ratios, peer comparison, disclosure discrepancies, and sources—whether or not alerts exist.</p></div><button class="outline small" id="download-company-report" data-i18n="download_company_report">Download Full Analysis (.md)</button></div>
+      <div id="investigation-analysis" class="analysis-section muted-box" data-i18n="analysis_before_run">Start an investigation to generate the full company report.</div></article>
+<article class="panel hidden" id="agent-transparency"></article>
+    <article class="panel"><div class="panel-head"><h3 data-i18n="verification_heading">Independent Verification Results</h3><span class="hint" id="claim-count">0</span></div><div id="claim-list" class="claim-list"></div></article>
+    <article class="panel"><div class="panel-head"><h3 data-i18n="reflection_heading">Reflections & Tool Traces</h3><span class="mini-tag" id="reflection-count">0 / 5</span></div><div id="reflection-list" class="round-grid"></div>
+      <div class="row-actions"><button class="outline" id="show-traces" data-i18n="tool_traces">View Tool Traces</button><button class="outline" id="show-reflections" data-i18n="reflection_detail">View Reflection Details</button></div><pre id="trace-view" class="json-preview hidden"></pre></article>
+  </section>
+  <section class="tab" id="tab-evidence">
+    <article class="panel"><div class="panel-head"><div><h3 data-i18n="ledger_heading">Evidence Ledger · Primary Documents</h3><p data-i18n="ledger_note">Every supported claim links to a PDF, page, unit, normalized amount, and publication date.</p></div><span class="mini-tag">AUDITABLE</span></div><div id="ledger"></div></article>
+    <article class="panel"><div class="panel-head"><h3 data-i18n="comparison_heading">Compare Disclosure Versions</h3><span class="hint" data-i18n="comparison_hint">Original filing vs subsequent comparatives</span></div>
+      <div class="form-inline"><label for="compare-metric" data-i18n="metric">Financial Metric</label><select id="compare-metric"><option value="revenue" data-i18n="metric_revenue">Revenue</option><option value="accounts_receivable" data-i18n="metric_receivable">Accounts Receivable</option><option value="inventory" data-i18n="metric_inventory">Inventory</option><option value="operating_cash_flow" data-i18n="metric_ocf">Operating Cash Flow</option><option value="net_profit" data-i18n="metric_netprofit">Net Profit</option></select>
+        <label for="compare-year" data-i18n="comparison_year">Financial Year</label><select id="compare-year"><option value="2024">2024</option><option value="2023">2023</option><option value="2025">2025</option></select><button class="outline" id="compare-btn" data-i18n="compare">Compare Versions</button></div>
+      <div id="comparison-result" class="muted-box" data-i18n="comparison_intro">Load visible disclosures and compare amounts by reporting scope.</div></article>
+  </section>
+  <section class="tab" id="tab-reports">
+    <article class="panel"><div class="panel-head"><div><h3 data-i18n="report_heading">Report & Immutable Versions</h3><p data-i18n="report_note">Review or reject a claim; each re-investigation creates a new report version.</p></div><span class="mini-tag">HUMAN IN LOOP</span></div>
+      <div class="form-inline"><label for="load-run-id" data-i18n="run_id">Run ID</label><input id="load-run-id" data-placeholder="run_placeholder" placeholder="Paste a run ID or choose one in History"><button class="outline" id="load-run" data-i18n="load">Load</button></div>
+      <div class="form-inline"><label for="report-version" data-i18n="version">Version</label><select id="report-version"><option value="1">V1</option></select><button class="outline" id="load-version" data-i18n="view_version">View Version</button><button class="outline" id="diff-version" data-i18n="diff_versions">Compare Versions</button></div>
+      <div id="version-diff" class="muted-box hidden"></div>
+      <div class="row-actions"><button class="outline" id="export-json" data-i18n="json">Export JSON</button><button class="outline" id="export-csv" data-i18n="csv">Export CSV</button><button class="outline" id="export-md" data-i18n="markdown">Export Markdown</button><button class="outline" id="export-full" data-i18n="full_run">Download Full Audit History</button></div>
+      <h3 class="analysis-heading" data-i18n="full_company_heading">Comprehensive Company Analysis & Error Review</h3>
+      <div id="report-analysis" class="analysis-section muted-box" data-i18n="analysis_before_run">Open a saved run to view its company analysis.</div>
+      <h3 class="analysis-heading" data-i18n="agent_findings_heading">Independently Checked Agent Findings</h3>
+      <div id="report-detail" class="report-view"></div>
+      <h3 class="analysis-heading" data-i18n="restore_heading">Recover a Run From Another Workspace</h3>
+      <p class="tiny" data-i18n="restore_note">A run created under a different workspace ID is not visible here by design. Paste its exact Run ID to copy it into this workspace. The original stays untouched; approvals and Wiki entries are never copied.</p>
+      <div class="form-inline"><label for="restore-run-id" data-i18n="run_id">Run ID</label><input id="restore-run-id" placeholder="32-character hexadecimal run ID" maxlength="32"><label class="tiny"><input type="checkbox" id="restore-confirm"> <span data-i18n="restore_confirm">I understand this copies another workspace's run into the current one</span></label><button class="outline" id="restore-run-btn" data-i18n="restore_action">Recover Run</button></div>
+      <div id="restore-status" class="muted-box" data-i18n="restore_idle">No run has been recovered in this session.</div>
+    </article>
+    <article class="panel"><div class="panel-head"><h3 data-i18n="history_heading">Saved Investigation History</h3><div class="row-actions"><button class="outline small" id="reload-runs" data-i18n="refresh_history">Refresh</button><button class="outline small" id="download-history" data-i18n="download_all">Download All History (.zip)</button></div></div><div id="run-history"></div></article>
+  </section>
+  <section class="tab" id="tab-wiki"><article class="panel"><div class="panel-head"><div><h3 data-i18n="wiki_heading">Verified Investigation Wiki</h3><p data-i18n="wiki_description">Only independently supported claims approved by a reviewer enter the Wiki. Exact source fingerprints permit safe numeric reuse; methods can inform related investigations.</p></div><span class="mini-tag">REVIEWED KNOWLEDGE</span></div>
+    <div class="row-actions"><button class="outline" id="refresh-wiki" data-i18n="refresh_wiki">Refresh Wiki</button><span class="hint" id="wiki-count"></span></div>
+    <div id="wiki-list" class="list-stack"></div><div id="wiki-detail" class="report-view"></div>
+    <div class="notice" data-i18n="wiki_pit_note">A finding is reused only when all source document versions and calculation inputs match, its approval predates the investigation cutoff, and it belongs to this workspace. Unverified explanations are never recycled.</div>
+  </article></section>
+  <section class="tab" id="tab-watch">
+    <div class="two-col"><article class="panel"><div class="panel-head"><h3 data-i18n="watch_heading">Followed Companies</h3></div><p class="instruction" data-i18n="watch_note">Only authorized manually uploaded announcements or existing indexed files are monitored. Historical cutoffs remain enforced.</p>
+      <div class="form-inline"><button class="primary" id="watch-add" data-i18n="watch_add">+ Watch This Company</button><button class="outline" id="watch-scan" data-i18n="watch_scan">Scan New Filings</button></div><div id="watch-events" class="list-stack"></div></article>
+      <article class="panel"><div class="panel-head"><h3 data-i18n="upload_heading">Upload a Filing / Correction PDF</h3><span class="mini-tag">CONTROLLED INGEST</span></div>
+        <form id="upload-form"><label class="field-label" data-i18n="pdf_limit">PDF file (max 20 MB)</label><input name="file" type="file" accept="application/pdf,.pdf" required>
+          <label class="field-label" data-i18n="filing_dates">Report Year / Publication Date</label><div class="form-inline"><input name="report_year" type="number" min="2020" max="2030" value="2025" required><input name="published_at" type="date" value="2026-12-03" required></div>
+          <label class="field-label" data-i18n="filing_type">Filing Type</label><select name="kind"><option value="correction" data-i18n="correction">Correction</option><option value="annual" data-i18n="annual">Annual Report</option></select>
+          <button class="primary full" type="submit" data-i18n="upload">Upload & Index PDF</button></form>
+        <p class="tiny" data-i18n="upload_note">Uploading a PDF does not automatically prove or replace financial amounts.</p></article></div>
+    <article class="panel"><div class="panel-head"><div><h3 data-i18n="curation_heading">Manually Attested Correction Data</h3><p data-i18n="curation_note">Enter an exact source page and value; new attestations never overwrite original facts.</p></div><span class="mini-tag">MANUAL ATTESTATION</span></div>
+      <div class="form-inline"><label for="curate-filing-id" data-i18n="filing_id">Uploaded Filing ID</label><input id="curate-filing-id" style="min-width:290px;flex:2" data-placeholder="filing_placeholder" placeholder="Filled after upload"><label for="curate-query" data-i18n="source_search">Search PDF Text</label><input id="curate-query" value="营业收入"><button class="outline" id="find-chunks" data-i18n="find_pages">Find Pages</button></div>
+      <div id="curate-chunks" class="muted-box" data-i18n="find_pages_intro">Upload a correction PDF and search its indexed source pages first.</div>
+      <form id="curate-form"><div class="form-inline"><label for="curate-source-id">source_id</label><input id="curate-source-id" required style="min-width:290px;flex:2" data-placeholder="source_placeholder" placeholder="Choose a source page above"><label for="curate-year" data-i18n="year">Reporting Year</label><input id="curate-year" type="number" value="2025" min="2020" max="2030" required></div>
+        <div class="form-inline"><label for="curate-metric" data-i18n="metric">Financial Metric</label><select id="curate-metric"><option value="revenue" data-i18n="metric_revenue">Revenue</option><option value="operating_cash_flow" data-i18n="metric_ocf">Operating Cash Flow</option><option value="accounts_receivable" data-i18n="metric_receivable">Accounts Receivable</option><option value="inventory" data-i18n="metric_inventory">Inventory</option><option value="cost_of_sales" data-i18n="metric_cogs">Cost of Sales</option><option value="net_profit" data-i18n="metric_netprofit">Net Profit</option></select>
+          <label for="curate-value" data-i18n="raw_amount">Reported Amount</label><input id="curate-value" type="number" step="any" required><label for="curate-unit" data-i18n="unit">Unit</label><select id="curate-unit"><option value="CNY_thousand" data-i18n="unit_thousand">CNY thousand</option><option value="元" data-i18n="unit_yuan">CNY</option><option value="万元" data-i18n="unit_ten_thousand">CNY 10 thousand</option><option value="亿元" data-i18n="unit_hundred_million">CNY 100 million</option></select></div>
+        <div class="form-inline"><label><input type="checkbox" id="curate-confirm" required> <span data-i18n="attestation">I checked the metric, column, accounting scope, and original PDF page.</span></label><button class="primary" type="submit" data-i18n="save_fact">Save Attested Fact</button></div></form>
+      <p class="tiny" data-i18n="curation_disclaimer">This is an analyst attestation for uploaded correction files, not an external audit.</p>
+    </article>
+  </section>
+  <section class="tab" id="tab-knowledge">
+<div class="section-heading"><div><h2><span data-i18n="knowledge_heading">Knowledge Base &amp; Memory</span> <span class="mini-tag">FACTS · METHODS · EXPERIENCE</span></h2><p data-i18n="knowledge_note">Facts, investigation methods and experience are separate layers with different trust rules. Only approved facts may be reused, and only while their sources were public at the investigation cutoff.</p></div><button class="outline small" id="k-refresh" data-i18n="refresh">↻ Refresh Data</button></div>
+<article class="panel">
+<div class="form-inline"><input id="k-search-input" type="search" data-i18n="k_search" data-placeholder="k_search_placeholder" placeholder="e.g. 营业成本 / COGS 2023 restated" style="flex:1;min-width:220px"><button class="outline" id="k-search-btn" data-i18n="k_search">Search knowledge</button></div>
+<div class="row-actions" style="margin-top:10px">
+<button class="outline small active" data-ktab="facts" data-i18n="k_facts">Verified Facts</button>
+<button class="outline small" data-ktab="procedures" data-i18n="k_procedures">Investigation Methods</button>
+<button class="outline small" data-ktab="episodes" data-i18n="k_episodes">Investigation Experience</button>
+<button class="outline small" data-ktab="health" data-i18n="k_health">Knowledge Health</button>
+<button class="outline small" data-ktab="trace" data-i18n="k_trace">Knowledge Reuse Trace</button>
+<button class="outline small" data-ktab="rag" data-i18n="k_rag">Historical RAG (Unverified)</button>
+</div>
+</article>
+<article class="panel" data-kpanel="facts"><div class="panel-head"><h3 data-i18n="k_facts">Verified Facts</h3><span class="mini-tag">APPROVED ONLY REUSABLE</span></div><div id="k-facts" class="muted-box" data-i18n="k_empty">No knowledge entries in this workspace yet.</div></article>
+<article class="panel hidden" data-kpanel="procedures"><div class="panel-head"><h3 data-i18n="k_procedures">Investigation Methods</h3><span class="mini-tag">TRANSFERABLE</span></div><div id="k-procedures" class="muted-box" data-i18n="k_empty">No knowledge entries in this workspace yet.</div></article>
+<article class="panel hidden" data-kpanel="episodes"><div class="panel-head"><h3 data-i18n="k_episodes">Investigation Experience</h3><span class="mini-tag">CANDIDATE UNTIL REVIEWED</span></div><div id="k-episodes" class="muted-box" data-i18n="k_episode_note">Automatically generated experience is a candidate only.</div></article>
+<article class="panel hidden" data-kpanel="health"><div class="panel-head"><h3 data-i18n="k_health">Knowledge Health</h3><span class="mini-tag">LIFECYCLE</span></div><div id="k-health" class="muted-box"></div></article>
+<article class="panel hidden" data-kpanel="trace"><div class="panel-head"><h3 data-i18n="k_trace">Knowledge Reuse Trace</h3><span class="mini-tag">AUDIT</span></div><div id="k-trace" class="muted-box"></div></article>
+<article class="panel hidden" data-kpanel="rag"><div class="panel-head"><div><h3 data-i18n="k_rag">Historical RAG (Unverified)</h3><p data-i18n="k_rag_note">Historical investigation records that no human has approved. They may suggest what to investigate; they can never be cited as evidence or used in a calculation.</p></div><span class="mini-tag">UNVERIFIED · REFERENCE ONLY</span></div><div id="k-rag" class="muted-box" data-i18n="k_empty">No knowledge entries in this workspace yet.</div></article>
+</section>
+<section class="tab" id="tab-review">
+  <div class="section-heading"><div><h2><span data-i18n="review_heading">Human-Governed Financial Review</span></h2>
+    <p data-i18n="review_note">Extract → screen → investigate → human decision → model. Modelling is only unlocked after an explicit human review decision.</p></div></div>
+  <div class="row-actions" id="review-mode-tabs">
+    <button class="outline active" data-mode="midea" data-i18n="mode_demo_title">Midea Fixed Research Demo</button>
+    <button class="outline" data-mode="external" data-i18n="mode_upload_title">Uploaded Financial Analysis</button>
+  </div>
+
+  <div id="mode-midea-panel">
+    <p class="tiny" id="mode-demo-note" data-i18n="mode_demo_subtitle">2023–2024 Actual → 2025 Forecast → 2025 Actual Evaluation</p>
+    <article class="panel"><div class="panel-head"><h3><span data-i18n="mode_midea_runtime">Test runtime</span></h3><span class="mini-tag" id="live-api-tag">—</span></div>
+      <div class="row-actions">
+        <label class="tiny"><input type="radio" name="midea-runtime" value="offline" checked> <span data-i18n="mode_offline">Offline Test</span></label>
+        <label class="tiny"><input type="radio" name="midea-runtime" value="live"> <span data-i18n="mode_live">Live API Test</span></label>
+      </div>
+      <p class="tiny" id="midea-runtime-note" data-i18n="mode_offline_note">OFFLINE DEMO / NO LIVE LLM CALL</p>
+      <div class="two-col tight">
+        <div class="form-inline"><label class="tiny" data-i18n="live_max_rounds">Max rounds</label><input id="live-max-rounds" type="number" value="3" min="1" max="6"></div>
+        <div class="form-inline" id="live-confirm-row"><label class="tiny"><input type="checkbox" id="live-confirm-paid"> <span data-i18n="live_confirm_cost">I understand this run makes paid API calls</span></label></div>
+      </div>
+      <p class="tiny" id="mode-hint"></p>
+      <div class="row-actions"><button class="outline" id="live-start" data-i18n="mode_start_offline">Start Offline Demo</button>
+        <button class="outline" id="live-compare" data-i18n="live_compare">Compare Runs</button></div>
+      <div id="live-status" class="muted-box hidden"></div>
+      <div id="live-metrics" class="table-scroll"></div>
+      <div class="form-inline"><label class="tiny" data-i18n="live_run_a">Run A</label><input id="live-run-a" placeholder="run id">
+        <label class="tiny" data-i18n="live_run_b">Run B</label><input id="live-run-b" placeholder="run id"></div>
+      <div id="live-compare-result" class="table-scroll"></div>
+    </article>
+  <div class="section-heading"><div><h2><span data-i18n="review_heading">Human-Governed Financial Review</span> <span class="mini-tag" id="model-range-tag">000333</span></h2><p data-i18n="review_note">Extract ? screen ? investigate ? human decision ? model. Modelling is only unlocked after an explicit human review decision.</p></div>
+    <div class="row-actions"><button class="outline" id="review-start" data-i18n="review_start">Start Review Session</button><button class="outline" id="review-refresh" data-i18n="review_refresh">Refresh</button></div></div>
+  <article class="panel"><div class="panel-head"><h3 data-i18n="review_status_heading">Session status</h3><span class="mini-tag" id="review-status-tag">?</span></div><div id="review-status" class="muted-box" data-i18n="review_idle">No review session in this workspace yet. Start one to extract and screen the filings.</div></article>
+
+  <article class="panel"><div class="panel-head"><h3><span data-i18n="review_step1">Step 1 ? Review Financial Data</span></h3><span class="mini-tag" id="review-data-tag">?</span></div>
+    <div id="review-data-summary" class="muted-box"></div>
+    <div class="table-scroll"><table id="review-data-table"><tbody></tbody></table></div></article>
+
+  <article class="panel"><div class="panel-head"><h3><span data-i18n="review_step2">Step 2 ? Detect &amp; Investigate Issues</span></h3><span class="mini-tag" id="review-issue-tag">?</span></div>
+    <div id="review-issues" class="table-scroll"></div>
+    <div class="row-actions"><button class="outline" id="review-investigate" data-i18n="review_investigate">Investigate Anomalies</button>
+      <label class="tiny"><input type="checkbox" id="review-paid"> <span data-i18n="review_paid">Allow a paid DeepSeek investigation</span></label></div>
+    <div id="review-investigate-status" class="muted-box hidden"></div></article>
+
+  <article class="panel"><div class="panel-head"><h3><span data-i18n="review_step3">Step 3 ? Review Findings / Correct Data</span></h3><span class="mini-tag" id="review-decision-tag">?</span></div>
+    <div class="form-inline"><label class="tiny" data-i18n="review_reviewer">Reviewer</label><input id="review-reviewer" placeholder="analyst name"></div>
+    <div class="form-inline"><label class="tiny"><input type="checkbox" id="review-confirm-evidence"> <span data-i18n="review_confirm_evidence">I reviewed the issues and their evidence</span></label></div>
+    <div class="form-inline"><label class="tiny"><input type="checkbox" id="review-confirm-unresolved"> <span data-i18n="review_confirm_unresolved">I accept the unresolved items listed below</span></label></div>
+    <div id="review-open-items" class="muted-box"></div>
+    <div class="row-actions"><button class="outline" id="review-accept" data-i18n="review_accept">Accept Data &amp; Generate Analysis</button>
+      <button class="outline" id="review-further" data-i18n="review_further">Investigate Further</button></div>
+    <details class="panel"><summary data-i18n="review_correct_heading">Review / Correct Data</summary>
+      <div class="two-col tight">
+        <div class="form-inline"><label class="tiny" data-i18n="review_metric">Metric</label><select id="review-ov-metric"></select></div>
+        <div class="form-inline"><label class="tiny" data-i18n="review_year">Fiscal year</label><select id="review-ov-year"></select></div>
+        <div class="form-inline"><label class="tiny" data-i18n="review_new_value">New value (CNY thousand)</label><input id="review-ov-value" type="number" step="1"></div>
+        <div class="form-inline"><label class="tiny" data-i18n="review_kind">Correction type</label><select id="review-ov-kind"><option value="SOURCE_BACKED">SOURCE_BACKED</option><option value="ANALYST_ASSUMPTION">ANALYST_ASSUMPTION</option></select></div>
+        <div class="form-inline"><label class="tiny" data-i18n="review_reason">Reason</label><input id="review-ov-reason" placeholder="why is this correction needed"></div>
+        <div class="form-inline"><label class="tiny" data-i18n="review_page">Source page</label><input id="review-ov-page" type="number" step="1"></div>
+      </div>
+      <div class="row-actions"><button class="outline" id="review-ov-submit" data-i18n="review_ov_submit">Submit Correction</button><button class="outline" id="review-ov-verify" data-i18n="review_ov_verify">Re-verify Pending</button></div>
+      <div id="review-ov-status" class="muted-box hidden"></div>
+      <div id="review-ov-list" class="table-scroll"></div></details></article>
+
+  <article class="panel" id="review-supplement-panel"><div class="panel-head"><h3><span data-i18n="review_supp_heading">Missing Data / Document Supplement</span></h3><span class="mini-tag" id="review-supp-tag">?</span></div>
+    <div id="review-supp-status" class="muted-box"></div>
+    <div id="review-missing-list" class="table-scroll"></div>
+    <div class="form-inline"><label class="tiny" data-i18n="review_supp_doc">Supplementary filing</label><select id="review-supp-filing"></select>
+      <button class="outline" id="review-supp-upload" data-i18n="review_supp_upload">Upload Supplement &amp; Resume</button></div>
+    <details class="panel"><summary data-i18n="review_manual_heading">Enter / Correct Data</summary>
+      <div class="two-col tight">
+        <div class="form-inline"><label class="tiny" data-i18n="review_metric">Metric</label><input id="review-man-metric" placeholder="capex"></div>
+        <div class="form-inline"><label class="tiny" data-i18n="review_year">Fiscal year</label><input id="review-man-year" type="number" value="2025"></div>
+        <div class="form-inline"><label class="tiny" data-i18n="review_new_value">New value (CNY thousand)</label><input id="review-man-value" type="number"></div>
+        <div class="form-inline"><label class="tiny" data-i18n="review_page">Source page</label><input id="review-man-page" type="number"></div>
+        <div class="form-inline"><label class="tiny" data-i18n="review_reason">Reason</label><input id="review-man-reason"></div>
+        <div class="form-inline"><label class="tiny" data-i18n="review_supp_source_note">Source note</label><input id="review-man-note" placeholder="leave empty for an unsupported manual value"></div>
+      </div>
+      <div class="row-actions"><button class="outline" id="review-man-submit" data-i18n="review_manual_submit">Submit Manual Entry</button></div>
+      <div id="review-man-status" class="muted-box hidden"></div></details>
+    <div class="row-actions"><button class="outline" id="review-decline" data-i18n="review_decline">Decline Supplement &amp; Stop</button>
+      <label class="tiny"><input type="checkbox" id="review-decline-confirm"> <span data-i18n="review_decline_confirm">I understand formal modelling will stop</span></label></div>
+  </article>
+
+  </div>
+
+  <div id="mode-external-panel" class="hidden">
+    <article class="panel"><div class="panel-head"><h3><span data-i18n="mode_upload_title">Uploaded Financial Analysis</span></h3><span class="mini-tag" id="external-provider-tag">—</span></div>
+      <p class="tiny" id="external-provider-note"></p>
+      <div class="two-col tight">
+        <div class="form-inline"><label class="tiny" data-i18n="external_company">Company code</label><input id="external-company" value="000333"></div>
+        <div class="form-inline"><label class="tiny" data-i18n="review_year">Fiscal year</label><input id="external-year" type="number" value="2025"></div>
+        <div class="form-inline"><label class="tiny" data-i18n="external_kind">Document kind</label><select id="external-kind"><option value="annual">annual</option><option value="correction">correction</option></select></div>
+        <div class="form-inline"><label class="tiny" data-i18n="external_published">Published at</label><input id="external-published" placeholder="2026-03-31"></div>
+      </div>
+      <div class="row-actions"><button class="outline" id="external-search" data-i18n="external_search">Search Provider</button>
+        <button class="outline" id="external-fetch" data-i18n="external_fetch">Download &amp; Ingest</button></div>
+      <div id="external-status" class="muted-box hidden"></div>
+      <div id="external-results" class="table-scroll"></div>
+    </article>
+    <article class="panel"><div class="panel-head"><h3><span data-i18n="external_upload_heading">Upload Financial PDF</span></h3><span class="mini-tag">PDF</span></div>
+      <form id="review-upload-form" class="two-col tight">
+        <div class="form-inline"><label class="tiny" data-i18n="external_company">Company code</label><input name="company" value="000333"></div>
+        <div class="form-inline"><label class="tiny" data-i18n="review_year">Fiscal year</label><input name="report_year" type="number" value="2025"></div>
+        <div class="form-inline"><label class="tiny" data-i18n="external_kind">Document kind</label><select name="kind"><option value="annual">annual</option><option value="correction">correction</option></select></div>
+        <div class="form-inline"><label class="tiny" data-i18n="external_published">Published at</label><input name="published_at" placeholder="2026-03-31"></div>
+        <div class="form-inline"><label class="tiny" data-i18n="external_file">PDF file</label><input name="file" type="file" accept="application/pdf"></div>
+        <button class="outline" type="submit" data-i18n="external_upload">Upload &amp; Index</button>
+      </form>
+      <div id="review-upload-status" class="muted-box hidden"></div>
+    </article>
+  </div>
+
+  <article class="panel"><div class="panel-head"><h3><span data-i18n="review_quality_heading">Financial Model Quality</span></h3><span class="mini-tag" id="review-quality-tag">?</span></div><div id="review-quality" class="table-scroll"></div></article>
+
+  <article class="panel"><div class="panel-head"><h3><span data-i18n="review_impact_heading">Investigation-to-Valuation Impact</span></h3><span class="mini-tag">WHAT-IF</span></div>
+    <div class="form-inline"><label class="tiny" data-i18n="review_impact_issue">Issue</label><select id="review-impact-issue"></select>
+      <label class="tiny" data-i18n="review_impact_growth">2026 revenue growth (%)</label><input id="review-impact-growth" type="number" step="0.5" placeholder="e.g. 12">
+      <button class="outline" id="review-impact-run" data-i18n="review_impact_run">Simulate Valuation Impact</button></div>
+    <div id="review-impact-result" class="muted-box hidden"></div></article>
+
+  <article class="panel"><div class="panel-head"><h3><span data-i18n="review_step4">Step 4 ? Generate Analysis &amp; Valuation</span></h3><span class="mini-tag" id="review-model-tag">?</span></div>
+    <div id="review-model-status" class="muted-box"></div>
+    <div class="row-actions"><button class="outline hidden" id="review-open-model" data-i18n="model_open_from_review">Open Reviewed Model</button>
+    <button class="outline" id="review-generate" data-i18n="review_generate">Generate Reviewed Model</button><button class="outline" id="review-report" data-i18n="review_report">Download Review Report</button></div>
+    <div id="review-model-summary" class="table-scroll"></div></article>
+</section>
+<section class="tab" id="tab-model">
+  <div class="section-heading"><div><h2><span data-i18n="model_heading">Midea Three-Statement Model &amp; DCF</span> <span class="mini-tag">000333 · 2023–2025 → 2026–2028</span> <span class="status-tag" id="model-mode-badge">—</span> <span class="status-tag warn" id="model-demo-badge" data-i18n="model_demo_badge">Demo / Ungated Preview</span></h2>
+    <p class="tiny hidden" id="model-session-hint"></p><p data-i18n="model_note">Historical statements are extracted from the original annual reports with page-level provenance. Forecast and valuation are deterministic Python calculations on editable assumptions — no model writes them to the Verified Wiki.</p></div>
+    <div class="row-actions"><button class="outline small" id="model-download-md" data-i18n="model_download_md">Download model (.md)</button><button class="outline small" id="model-download-json">JSON</button></div></div>
+  <article class="panel" id="dataset-bar"></article>
+    <article class="panel" id="ai-panel">
+      <div class="panel-head"><div><h3 data-i18n="ai_heading">AI Forecast Assumptions</h3><p data-i18n="ai_note">The AI only proposes drivers; the Python model stays the only calculation engine.</p></div><span class="status-tag" id="ai-mode-tag">TRADITIONAL</span></div>
+      <div class="row-actions">
+        <label class="tiny"><input type="checkbox" id="ai-confirm-paid"> <span data-i18n="ai_confirm_cost">I understand this investigation makes paid API calls</span></label>
+        <button class="outline" id="ai-investigate" data-i18n="ai_investigate">Investigate with AI</button>
+        <button class="outline" id="ai-toggle-model" data-i18n="ai_assisted_model">Show AI-assisted model</button>
+      </div>
+      <div id="ai-status" class="muted-box hidden"></div>
+      <div id="ai-table" class="table-scroll"></div>
+      <div id="ai-evidence" class="muted-box hidden"></div>
+    </article>
+    <article class="panel" id="model-anchor-panel"><div class="panel-head"><h3 data-i18n="model_anchor_heading">Forecast anchor</h3><span class="mini-tag" id="model-anchor-tag"></span></div><div class="anchor-bar" id="model-anchor-bar"></div><div class="table-scroll" id="model-anchor-year"></div><div id="model-flags" class="muted-box hidden"></div></article>
+  <article class="panel"><div class="panel-head"><h3 data-i18n="model_checks_heading">Model checks</h3><span class="mini-tag" id="model-check-badge">—</span></div><div id="model-checks" class="muted-box" data-i18n="model_loading">Loading model…</div></article>
+  <article class="panel"><div class="panel-head"><div><h3 data-i18n="model_assumptions_heading">Assumptions</h3><p data-i18n="model_assumption_note">Example assumptions derived from the company's own statements. They are not market data. Edit and recalculate.</p></div><span class="mini-tag">EDITABLE</span></div>
+    <div id="model-assumptions" class="two-col tight"></div>
+    <div class="row-actions"><button class="outline" id="model-recalculate" data-i18n="model_recalculate">Recalculate</button><button class="outline" id="model-reset" data-i18n="model_reset">Reset to historical</button><span id="model-scenarios" class="row-actions"></span></div>
+    <div id="model-status" class="muted-box hidden"></div></article>
+  <article class="panel"><div class="panel-head"><h3 data-i18n="model_historical_heading">Historical statements (source-linked)</h3><span class="mini-tag">CNY bn</span></div><div class="table-scroll"><table id="model-history"><tbody></tbody></table></div></article>
+  <article class="panel"><div class="panel-head"><h3 id="model-forecast-heading" data-i18n="model_forecast_heading">Forecast statements</h3><span class="mini-tag" id="model-forecast-tag">BASE</span></div><div class="table-scroll"><table id="model-forecast"><tbody></tbody></table></div></article>
+  <article class="panel"><div class="panel-head"><h3 data-i18n="model_dcf_heading">DCF valuation</h3><span class="mini-tag">ILLUSTRATIVE ASSUMPTIONS</span></div><div id="model-dcf" class="muted-box"></div><div class="table-scroll"><table id="model-sensitivity"><tbody></tbody></table></div></article>
+  <article class="panel"><div class="panel-head"><h3 data-i18n="model_cash_basis_heading">Cash basis reconciliation</h3><span class="mini-tag">货币资金 ≠ 现金及现金等价物</span></div><div id="model-cash-basis" class="muted-box"></div></article>
+  <article class="panel"><div class="panel-head"><h3 data-i18n="model_liability_heading">Liability classification</h3><span class="mini-tag">OPERATING / DEBT / UNCLASSIFIED</span></div><div id="model-liabilities" class="muted-box"></div></article>
+  <article class="panel"><div class="panel-head"><h3 data-i18n="model_scenario_heading">Scenario comparison</h3></div><div id="model-scenario-table" class="table-scroll"></div></article>
+  <article class="panel"><details><summary data-i18n="model_provenance_heading">Data provenance and missing fields</summary><div id="model-provenance" class="table-scroll"></div><div id="model-restatement" class="table-scroll"></div><div id="model-limitations"></div></details></article>
+</section>
+<section class="tab" id="tab-experiments">
+<article class="panel"><div class="panel-head"><h3 data-i18n="experiments_heading">Comparative Research & Ablation Plan</h3><span class="mini-tag">A–F / ABLATION</span></div>
+    <div class="experiment-grid">
+      <div><b data-i18n="exp_a">A · Deterministic Rules</b><span data-i18n="exp_a_note">Baseline screening</span></div>
+      <div><b data-i18n="exp_b">B · Single-turn RAG</b><span data-i18n="exp_b_note">LLM + human labels required</span></div>
+      <div><b data-i18n="exp_c">C · Single Agent</b><span data-i18n="exp_c_note">Tool invocation cost</span></div>
+      <div><b data-i18n="exp_d">D · Three Agents</b><span data-i18n="exp_d_note">Independent verification & counter-evidence</span></div>
+      <div><b data-i18n="exp_e">E · Reviewed Wiki</b><span data-i18n="exp_e_note">Method memory and reflection</span></div>
+      <div><b data-i18n="exp_f">F · Human Review</b><span data-i18n="exp_f_note">Immutable versions and challenge</span></div>
+    </div><div class="notice" data-i18n="experiment_integrity">Research integrity: real expert labels and a full A–F evaluation are still needed before claiming measurable accuracy or time savings.</div></article></section>
+  <footer><span data-i18n="footer_note">AlphaResearch AI · For evidence-linked research only. Not investment advice or a fraud determination.</span> <span id="footer-asof"></span></footer>
+</div></main></div><div id="toast" role="alert" class="toast hidden"></div>
+<script src="/static/i18n.js" defer></script><script src="/static/i18n-memory.js" defer></script><script src="/static/app.js" defer></script><script src="/static/memory.js" defer></script><script src="/static/model.js" defer></script><script src="/static/review.js" defer></script><script src="/static/modes.js" defer></script><script src="/static/ai-assist.js" defer></script><script src="/static/home.js" defer></script><script src="/static/workflow.js" defer></script><script src="/static/bridge.js" defer></script></body></html>

@@ -1,0 +1,2000 @@
+{
+  "as_of_date": "2026-11-29",
+  "reference_type": "extracted_fact_source",
+  "latency_type": "warm_cache",
+  "summary": {
+    "C_Scoped_Hybrid": {
+      "queries": 27,
+      "hit_at_1": 0.48148148148148145,
+      "hit_at_5": 1,
+      "mrr_at_5": 0.7067901234567902,
+      "page_hit_at_5": 1,
+      "mean_latency_seconds": 0.01668901851856693
+    },
+    "D_Scoped_Hybrid_Reranker": {
+      "queries": 27,
+      "hit_at_1": 0.2222222222222222,
+      "hit_at_5": 0.7407407407407407,
+      "mrr_at_5": 0.40555555555555556,
+      "page_hit_at_5": 1,
+      "mean_latency_seconds": 0.981983010739862
+    }
+  },
+  "cases": [
+    {
+      "company": "000333",
+      "company_name": "Midea",
+      "year": 2023,
+      "metric": "revenue",
+      "query": "revenue",
+      "source_ids": [
+        "22f4915d91ada74a37eab8d074aef4c15420f3b1a8b5f5bd5777c00f97d58b86:161:0"
+      ],
+      "pages": [
+        161
+      ]
+    },
+    {
+      "company": "000333",
+      "company_name": "Midea",
+      "year": 2023,
+      "metric": "operating_cash_flow",
+      "query": "operating cash flow",
+      "source_ids": [
+        "22f4915d91ada74a37eab8d074aef4c15420f3b1a8b5f5bd5777c00f97d58b86:163:2"
+      ],
+      "pages": [
+        163
+      ]
+    },
+    {
+      "company": "000333",
+      "company_name": "Midea",
+      "year": 2023,
+      "metric": "inventory",
+      "query": "inventory",
+      "source_ids": [
+        "22f4915d91ada74a37eab8d074aef4c15420f3b1a8b5f5bd5777c00f97d58b86:159:1"
+      ],
+      "pages": [
+        159
+      ]
+    },
+    {
+      "company": "000333",
+      "company_name": "Midea",
+      "year": 2024,
+      "metric": "revenue",
+      "query": "revenue",
+      "source_ids": [
+        "b17a9b9b84bca1d2a4e4a3cadc5dd5ba5c85e3f1fd2d758acd3315b5b040ecd9:158:0"
+      ],
+      "pages": [
+        158
+      ]
+    },
+    {
+      "company": "000333",
+      "company_name": "Midea",
+      "year": 2024,
+      "metric": "operating_cash_flow",
+      "query": "operating cash flow",
+      "source_ids": [
+        "b17a9b9b84bca1d2a4e4a3cadc5dd5ba5c85e3f1fd2d758acd3315b5b040ecd9:160:1"
+      ],
+      "pages": [
+        160
+      ]
+    },
+    {
+      "company": "000333",
+      "company_name": "Midea",
+      "year": 2024,
+      "metric": "inventory",
+      "query": "inventory",
+      "source_ids": [
+        "b17a9b9b84bca1d2a4e4a3cadc5dd5ba5c85e3f1fd2d758acd3315b5b040ecd9:156:1"
+      ],
+      "pages": [
+        156
+      ]
+    },
+    {
+      "company": "000333",
+      "company_name": "Midea",
+      "year": 2025,
+      "metric": "revenue",
+      "query": "revenue",
+      "source_ids": [
+        "16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6:135:0"
+      ],
+      "pages": [
+        135
+      ]
+    },
+    {
+      "company": "000333",
+      "company_name": "Midea",
+      "year": 2025,
+      "metric": "operating_cash_flow",
+      "query": "operating cash flow",
+      "source_ids": [
+        "16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6:137:1"
+      ],
+      "pages": [
+        137
+      ]
+    },
+    {
+      "company": "000333",
+      "company_name": "Midea",
+      "year": 2025,
+      "metric": "inventory",
+      "query": "inventory",
+      "source_ids": [
+        "16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6:132:1"
+      ],
+      "pages": [
+        132
+      ]
+    },
+    {
+      "company": "000651",
+      "company_name": "Gree",
+      "year": 2023,
+      "metric": "revenue",
+      "query": "revenue",
+      "source_ids": [
+        "32ebc475a2291ce4f1b5c1a9f9da55227e03192f07e75041e976c29d213ec8aa:116:0"
+      ],
+      "pages": [
+        116
+      ]
+    },
+    {
+      "company": "000651",
+      "company_name": "Gree",
+      "year": 2023,
+      "metric": "operating_cash_flow",
+      "query": "operating cash flow",
+      "source_ids": [
+        "32ebc475a2291ce4f1b5c1a9f9da55227e03192f07e75041e976c29d213ec8aa:117:2"
+      ],
+      "pages": [
+        117
+      ]
+    },
+    {
+      "company": "000651",
+      "company_name": "Gree",
+      "year": 2023,
+      "metric": "inventory",
+      "query": "inventory",
+      "source_ids": [
+        "32ebc475a2291ce4f1b5c1a9f9da55227e03192f07e75041e976c29d213ec8aa:114:1"
+      ],
+      "pages": [
+        114
+      ]
+    },
+    {
+      "company": "000651",
+      "company_name": "Gree",
+      "year": 2024,
+      "metric": "revenue",
+      "query": "revenue",
+      "source_ids": [
+        "c7184706caf5f57c04a795990967cfc4f4253024e02f8bdaffe2b260df2c6006:113:0"
+      ],
+      "pages": [
+        113
+      ]
+    },
+    {
+      "company": "000651",
+      "company_name": "Gree",
+      "year": 2024,
+      "metric": "operating_cash_flow",
+      "query": "operating cash flow",
+      "source_ids": [
+        "c7184706caf5f57c04a795990967cfc4f4253024e02f8bdaffe2b260df2c6006:114:1"
+      ],
+      "pages": [
+        114
+      ]
+    },
+    {
+      "company": "000651",
+      "company_name": "Gree",
+      "year": 2024,
+      "metric": "inventory",
+      "query": "inventory",
+      "source_ids": [
+        "c7184706caf5f57c04a795990967cfc4f4253024e02f8bdaffe2b260df2c6006:111:1"
+      ],
+      "pages": [
+        111
+      ]
+    },
+    {
+      "company": "000651",
+      "company_name": "Gree",
+      "year": 2025,
+      "metric": "revenue",
+      "query": "revenue",
+      "source_ids": [
+        "7cc972f2d199e2ec3797cc5da479e8268afa59b77875770de3bcd3648242fb8c:88:0"
+      ],
+      "pages": [
+        88
+      ]
+    },
+    {
+      "company": "000651",
+      "company_name": "Gree",
+      "year": 2025,
+      "metric": "operating_cash_flow",
+      "query": "operating cash flow",
+      "source_ids": [
+        "7cc972f2d199e2ec3797cc5da479e8268afa59b77875770de3bcd3648242fb8c:89:1"
+      ],
+      "pages": [
+        89
+      ]
+    },
+    {
+      "company": "000651",
+      "company_name": "Gree",
+      "year": 2025,
+      "metric": "inventory",
+      "query": "inventory",
+      "source_ids": [
+        "7cc972f2d199e2ec3797cc5da479e8268afa59b77875770de3bcd3648242fb8c:86:1"
+      ],
+      "pages": [
+        86
+      ]
+    },
+    {
+      "company": "002594",
+      "company_name": "BYD",
+      "year": 2023,
+      "metric": "revenue",
+      "query": "revenue",
+      "source_ids": [
+        "959b00a12055470a63962303d90557dca90e84d104d92025aeb70805aa7cc036:140:0"
+      ],
+      "pages": [
+        140
+      ]
+    },
+    {
+      "company": "002594",
+      "company_name": "BYD",
+      "year": 2023,
+      "metric": "operating_cash_flow",
+      "query": "operating cash flow",
+      "source_ids": [
+        "959b00a12055470a63962303d90557dca90e84d104d92025aeb70805aa7cc036:144:0"
+      ],
+      "pages": [
+        144
+      ]
+    },
+    {
+      "company": "002594",
+      "company_name": "BYD",
+      "year": 2023,
+      "metric": "inventory",
+      "query": "inventory",
+      "source_ids": [
+        "959b00a12055470a63962303d90557dca90e84d104d92025aeb70805aa7cc036:138:0"
+      ],
+      "pages": [
+        138
+      ]
+    },
+    {
+      "company": "002594",
+      "company_name": "BYD",
+      "year": 2024,
+      "metric": "revenue",
+      "query": "revenue",
+      "source_ids": [
+        "e9c2d7fdd088e151ccb6c8ad3d95587b2b014b10f2c9731508d23ce07fde4de3:145:0"
+      ],
+      "pages": [
+        145
+      ]
+    },
+    {
+      "company": "002594",
+      "company_name": "BYD",
+      "year": 2024,
+      "metric": "operating_cash_flow",
+      "query": "operating cash flow",
+      "source_ids": [
+        "e9c2d7fdd088e151ccb6c8ad3d95587b2b014b10f2c9731508d23ce07fde4de3:149:0"
+      ],
+      "pages": [
+        149
+      ]
+    },
+    {
+      "company": "002594",
+      "company_name": "BYD",
+      "year": 2024,
+      "metric": "inventory",
+      "query": "inventory",
+      "source_ids": [
+        "e9c2d7fdd088e151ccb6c8ad3d95587b2b014b10f2c9731508d23ce07fde4de3:142:0"
+      ],
+      "pages": [
+        142
+      ]
+    },
+    {
+      "company": "002594",
+      "company_name": "BYD",
+      "year": 2025,
+      "metric": "revenue",
+      "query": "revenue",
+      "source_ids": [
+        "710d8b2e08e37ba521f1c4071d2c3e2369d3cadabc21a45073215d9f72138b0b:126:0"
+      ],
+      "pages": [
+        126
+      ]
+    },
+    {
+      "company": "002594",
+      "company_name": "BYD",
+      "year": 2025,
+      "metric": "operating_cash_flow",
+      "query": "operating cash flow",
+      "source_ids": [
+        "710d8b2e08e37ba521f1c4071d2c3e2369d3cadabc21a45073215d9f72138b0b:130:0"
+      ],
+      "pages": [
+        130
+      ]
+    },
+    {
+      "company": "002594",
+      "company_name": "BYD",
+      "year": 2025,
+      "metric": "inventory",
+      "query": "inventory",
+      "source_ids": [
+        "710d8b2e08e37ba521f1c4071d2c3e2369d3cadabc21a45073215d9f72138b0b:123:0"
+      ],
+      "pages": [
+        123
+      ]
+    }
+  ],
+  "results": [
+    {
+      "company": "000333",
+      "company_name": "Midea",
+      "year": 2023,
+      "metric": "revenue",
+      "query": "revenue",
+      "source_ids": [
+        "22f4915d91ada74a37eab8d074aef4c15420f3b1a8b5f5bd5777c00f97d58b86:161:0"
+      ],
+      "pages": [
+        161
+      ],
+      "method": "C_Scoped_Hybrid",
+      "source_rank": 3,
+      "page_rank": 1,
+      "hit_at_1": 0,
+      "hit_at_5": 1,
+      "reciprocal_rank": 0.3333333333333333,
+      "page_hit_at_5": 1,
+      "latency_seconds": 0.02444275000016205,
+      "retrieved_source_ids": [
+        "22f4915d91ada74a37eab8d074aef4c15420f3b1a8b5f5bd5777c00f97d58b86:161:2",
+        "22f4915d91ada74a37eab8d074aef4c15420f3b1a8b5f5bd5777c00f97d58b86:161:1",
+        "22f4915d91ada74a37eab8d074aef4c15420f3b1a8b5f5bd5777c00f97d58b86:161:0",
+        "22f4915d91ada74a37eab8d074aef4c15420f3b1a8b5f5bd5777c00f97d58b86:163:2",
+        "22f4915d91ada74a37eab8d074aef4c15420f3b1a8b5f5bd5777c00f97d58b86:163:3"
+      ]
+    },
+    {
+      "company": "000333",
+      "company_name": "Midea",
+      "year": 2023,
+      "metric": "operating_cash_flow",
+      "query": "operating cash flow",
+      "source_ids": [
+        "22f4915d91ada74a37eab8d074aef4c15420f3b1a8b5f5bd5777c00f97d58b86:163:2"
+      ],
+      "pages": [
+        163
+      ],
+      "method": "C_Scoped_Hybrid",
+      "source_rank": 1,
+      "page_rank": 1,
+      "hit_at_1": 1,
+      "hit_at_5": 1,
+      "reciprocal_rank": 1.0,
+      "page_hit_at_5": 1,
+      "latency_seconds": 0.02114916599384742,
+      "retrieved_source_ids": [
+        "22f4915d91ada74a37eab8d074aef4c15420f3b1a8b5f5bd5777c00f97d58b86:163:2",
+        "22f4915d91ada74a37eab8d074aef4c15420f3b1a8b5f5bd5777c00f97d58b86:163:3",
+        "22f4915d91ada74a37eab8d074aef4c15420f3b1a8b5f5bd5777c00f97d58b86:163:0",
+        "22f4915d91ada74a37eab8d074aef4c15420f3b1a8b5f5bd5777c00f97d58b86:163:1",
+        "22f4915d91ada74a37eab8d074aef4c15420f3b1a8b5f5bd5777c00f97d58b86:163:4"
+      ]
+    },
+    {
+      "company": "000333",
+      "company_name": "Midea",
+      "year": 2023,
+      "metric": "inventory",
+      "query": "inventory",
+      "source_ids": [
+        "22f4915d91ada74a37eab8d074aef4c15420f3b1a8b5f5bd5777c00f97d58b86:159:1"
+      ],
+      "pages": [
+        159
+      ],
+      "method": "C_Scoped_Hybrid",
+      "source_rank": 2,
+      "page_rank": 1,
+      "hit_at_1": 0,
+      "hit_at_5": 1,
+      "reciprocal_rank": 0.5,
+      "page_hit_at_5": 1,
+      "latency_seconds": 0.020129582997469697,
+      "retrieved_source_ids": [
+        "22f4915d91ada74a37eab8d074aef4c15420f3b1a8b5f5bd5777c00f97d58b86:159:0",
+        "22f4915d91ada74a37eab8d074aef4c15420f3b1a8b5f5bd5777c00f97d58b86:159:1",
+        "22f4915d91ada74a37eab8d074aef4c15420f3b1a8b5f5bd5777c00f97d58b86:163:1",
+        "22f4915d91ada74a37eab8d074aef4c15420f3b1a8b5f5bd5777c00f97d58b86:159:2",
+        "22f4915d91ada74a37eab8d074aef4c15420f3b1a8b5f5bd5777c00f97d58b86:163:0"
+      ]
+    },
+    {
+      "company": "000333",
+      "company_name": "Midea",
+      "year": 2024,
+      "metric": "revenue",
+      "query": "revenue",
+      "source_ids": [
+        "b17a9b9b84bca1d2a4e4a3cadc5dd5ba5c85e3f1fd2d758acd3315b5b040ecd9:158:0"
+      ],
+      "pages": [
+        158
+      ],
+      "method": "C_Scoped_Hybrid",
+      "source_rank": 1,
+      "page_rank": 1,
+      "hit_at_1": 1,
+      "hit_at_5": 1,
+      "reciprocal_rank": 1.0,
+      "page_hit_at_5": 1,
+      "latency_seconds": 0.017809875003877096,
+      "retrieved_source_ids": [
+        "b17a9b9b84bca1d2a4e4a3cadc5dd5ba5c85e3f1fd2d758acd3315b5b040ecd9:158:0",
+        "b17a9b9b84bca1d2a4e4a3cadc5dd5ba5c85e3f1fd2d758acd3315b5b040ecd9:158:2",
+        "b17a9b9b84bca1d2a4e4a3cadc5dd5ba5c85e3f1fd2d758acd3315b5b040ecd9:158:1",
+        "b17a9b9b84bca1d2a4e4a3cadc5dd5ba5c85e3f1fd2d758acd3315b5b040ecd9:160:2",
+        "b17a9b9b84bca1d2a4e4a3cadc5dd5ba5c85e3f1fd2d758acd3315b5b040ecd9:156:2"
+      ]
+    },
+    {
+      "company": "000333",
+      "company_name": "Midea",
+      "year": 2024,
+      "metric": "operating_cash_flow",
+      "query": "operating cash flow",
+      "source_ids": [
+        "b17a9b9b84bca1d2a4e4a3cadc5dd5ba5c85e3f1fd2d758acd3315b5b040ecd9:160:1"
+      ],
+      "pages": [
+        160
+      ],
+      "method": "C_Scoped_Hybrid",
+      "source_rank": 1,
+      "page_rank": 1,
+      "hit_at_1": 1,
+      "hit_at_5": 1,
+      "reciprocal_rank": 1.0,
+      "page_hit_at_5": 1,
+      "latency_seconds": 0.018543375001172535,
+      "retrieved_source_ids": [
+        "b17a9b9b84bca1d2a4e4a3cadc5dd5ba5c85e3f1fd2d758acd3315b5b040ecd9:160:1",
+        "b17a9b9b84bca1d2a4e4a3cadc5dd5ba5c85e3f1fd2d758acd3315b5b040ecd9:160:3",
+        "b17a9b9b84bca1d2a4e4a3cadc5dd5ba5c85e3f1fd2d758acd3315b5b040ecd9:160:2",
+        "b17a9b9b84bca1d2a4e4a3cadc5dd5ba5c85e3f1fd2d758acd3315b5b040ecd9:160:0",
+        "b17a9b9b84bca1d2a4e4a3cadc5dd5ba5c85e3f1fd2d758acd3315b5b040ecd9:160:4"
+      ]
+    },
+    {
+      "company": "000333",
+      "company_name": "Midea",
+      "year": 2024,
+      "metric": "inventory",
+      "query": "inventory",
+      "source_ids": [
+        "b17a9b9b84bca1d2a4e4a3cadc5dd5ba5c85e3f1fd2d758acd3315b5b040ecd9:156:1"
+      ],
+      "pages": [
+        156
+      ],
+      "method": "C_Scoped_Hybrid",
+      "source_rank": 1,
+      "page_rank": 1,
+      "hit_at_1": 1,
+      "hit_at_5": 1,
+      "reciprocal_rank": 1.0,
+      "page_hit_at_5": 1,
+      "latency_seconds": 0.017660833000263665,
+      "retrieved_source_ids": [
+        "b17a9b9b84bca1d2a4e4a3cadc5dd5ba5c85e3f1fd2d758acd3315b5b040ecd9:156:1",
+        "b17a9b9b84bca1d2a4e4a3cadc5dd5ba5c85e3f1fd2d758acd3315b5b040ecd9:156:0",
+        "b17a9b9b84bca1d2a4e4a3cadc5dd5ba5c85e3f1fd2d758acd3315b5b040ecd9:160:1",
+        "b17a9b9b84bca1d2a4e4a3cadc5dd5ba5c85e3f1fd2d758acd3315b5b040ecd9:156:2",
+        "b17a9b9b84bca1d2a4e4a3cadc5dd5ba5c85e3f1fd2d758acd3315b5b040ecd9:160:0"
+      ]
+    },
+    {
+      "company": "000333",
+      "company_name": "Midea",
+      "year": 2025,
+      "metric": "revenue",
+      "query": "revenue",
+      "source_ids": [
+        "16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6:135:0"
+      ],
+      "pages": [
+        135
+      ],
+      "method": "C_Scoped_Hybrid",
+      "source_rank": 3,
+      "page_rank": 1,
+      "hit_at_1": 0,
+      "hit_at_5": 1,
+      "reciprocal_rank": 0.3333333333333333,
+      "page_hit_at_5": 1,
+      "latency_seconds": 0.016220958001213148,
+      "retrieved_source_ids": [
+        "16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6:135:2",
+        "16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6:135:1",
+        "16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6:135:0",
+        "16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6:137:3",
+        "16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6:137:2"
+      ]
+    },
+    {
+      "company": "000333",
+      "company_name": "Midea",
+      "year": 2025,
+      "metric": "operating_cash_flow",
+      "query": "operating cash flow",
+      "source_ids": [
+        "16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6:137:1"
+      ],
+      "pages": [
+        137
+      ],
+      "method": "C_Scoped_Hybrid",
+      "source_rank": 1,
+      "page_rank": 1,
+      "hit_at_1": 1,
+      "hit_at_5": 1,
+      "reciprocal_rank": 1.0,
+      "page_hit_at_5": 1,
+      "latency_seconds": 0.01688795800146181,
+      "retrieved_source_ids": [
+        "16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6:137:1",
+        "16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6:137:2",
+        "16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6:137:0",
+        "16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6:137:3",
+        "16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6:137:4"
+      ]
+    },
+    {
+      "company": "000333",
+      "company_name": "Midea",
+      "year": 2025,
+      "metric": "inventory",
+      "query": "inventory",
+      "source_ids": [
+        "16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6:132:1"
+      ],
+      "pages": [
+        132
+      ],
+      "method": "C_Scoped_Hybrid",
+      "source_rank": 2,
+      "page_rank": 1,
+      "hit_at_1": 0,
+      "hit_at_5": 1,
+      "reciprocal_rank": 0.5,
+      "page_hit_at_5": 1,
+      "latency_seconds": 0.016288709004584234,
+      "retrieved_source_ids": [
+        "16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6:132:0",
+        "16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6:132:1",
+        "16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6:137:1",
+        "16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6:132:2",
+        "16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6:137:0"
+      ]
+    },
+    {
+      "company": "000651",
+      "company_name": "Gree",
+      "year": 2023,
+      "metric": "revenue",
+      "query": "revenue",
+      "source_ids": [
+        "32ebc475a2291ce4f1b5c1a9f9da55227e03192f07e75041e976c29d213ec8aa:116:0"
+      ],
+      "pages": [
+        116
+      ],
+      "method": "C_Scoped_Hybrid",
+      "source_rank": 2,
+      "page_rank": 1,
+      "hit_at_1": 0,
+      "hit_at_5": 1,
+      "reciprocal_rank": 0.5,
+      "page_hit_at_5": 1,
+      "latency_seconds": 0.017086375002691057,
+      "retrieved_source_ids": [
+        "32ebc475a2291ce4f1b5c1a9f9da55227e03192f07e75041e976c29d213ec8aa:116:2",
+        "32ebc475a2291ce4f1b5c1a9f9da55227e03192f07e75041e976c29d213ec8aa:116:0",
+        "32ebc475a2291ce4f1b5c1a9f9da55227e03192f07e75041e976c29d213ec8aa:117:2",
+        "32ebc475a2291ce4f1b5c1a9f9da55227e03192f07e75041e976c29d213ec8aa:116:1",
+        "32ebc475a2291ce4f1b5c1a9f9da55227e03192f07e75041e976c29d213ec8aa:117:3"
+      ]
+    },
+    {
+      "company": "000651",
+      "company_name": "Gree",
+      "year": 2023,
+      "metric": "operating_cash_flow",
+      "query": "operating cash flow",
+      "source_ids": [
+        "32ebc475a2291ce4f1b5c1a9f9da55227e03192f07e75041e976c29d213ec8aa:117:2"
+      ],
+      "pages": [
+        117
+      ],
+      "method": "C_Scoped_Hybrid",
+      "source_rank": 1,
+      "page_rank": 1,
+      "hit_at_1": 1,
+      "hit_at_5": 1,
+      "reciprocal_rank": 1.0,
+      "page_hit_at_5": 1,
+      "latency_seconds": 0.01835683299577795,
+      "retrieved_source_ids": [
+        "32ebc475a2291ce4f1b5c1a9f9da55227e03192f07e75041e976c29d213ec8aa:117:2",
+        "32ebc475a2291ce4f1b5c1a9f9da55227e03192f07e75041e976c29d213ec8aa:117:1",
+        "32ebc475a2291ce4f1b5c1a9f9da55227e03192f07e75041e976c29d213ec8aa:117:0",
+        "32ebc475a2291ce4f1b5c1a9f9da55227e03192f07e75041e976c29d213ec8aa:117:3",
+        "32ebc475a2291ce4f1b5c1a9f9da55227e03192f07e75041e976c29d213ec8aa:117:4"
+      ]
+    },
+    {
+      "company": "000651",
+      "company_name": "Gree",
+      "year": 2023,
+      "metric": "inventory",
+      "query": "inventory",
+      "source_ids": [
+        "32ebc475a2291ce4f1b5c1a9f9da55227e03192f07e75041e976c29d213ec8aa:114:1"
+      ],
+      "pages": [
+        114
+      ],
+      "method": "C_Scoped_Hybrid",
+      "source_rank": 1,
+      "page_rank": 1,
+      "hit_at_1": 1,
+      "hit_at_5": 1,
+      "reciprocal_rank": 1.0,
+      "page_hit_at_5": 1,
+      "latency_seconds": 0.017611124996619765,
+      "retrieved_source_ids": [
+        "32ebc475a2291ce4f1b5c1a9f9da55227e03192f07e75041e976c29d213ec8aa:114:1",
+        "32ebc475a2291ce4f1b5c1a9f9da55227e03192f07e75041e976c29d213ec8aa:114:3",
+        "32ebc475a2291ce4f1b5c1a9f9da55227e03192f07e75041e976c29d213ec8aa:114:0",
+        "32ebc475a2291ce4f1b5c1a9f9da55227e03192f07e75041e976c29d213ec8aa:114:2",
+        "32ebc475a2291ce4f1b5c1a9f9da55227e03192f07e75041e976c29d213ec8aa:117:1"
+      ]
+    },
+    {
+      "company": "000651",
+      "company_name": "Gree",
+      "year": 2024,
+      "metric": "revenue",
+      "query": "revenue",
+      "source_ids": [
+        "c7184706caf5f57c04a795990967cfc4f4253024e02f8bdaffe2b260df2c6006:113:0"
+      ],
+      "pages": [
+        113
+      ],
+      "method": "C_Scoped_Hybrid",
+      "source_rank": 1,
+      "page_rank": 1,
+      "hit_at_1": 1,
+      "hit_at_5": 1,
+      "reciprocal_rank": 1.0,
+      "page_hit_at_5": 1,
+      "latency_seconds": 0.016662166999594774,
+      "retrieved_source_ids": [
+        "c7184706caf5f57c04a795990967cfc4f4253024e02f8bdaffe2b260df2c6006:113:0",
+        "c7184706caf5f57c04a795990967cfc4f4253024e02f8bdaffe2b260df2c6006:114:1",
+        "c7184706caf5f57c04a795990967cfc4f4253024e02f8bdaffe2b260df2c6006:113:2",
+        "c7184706caf5f57c04a795990967cfc4f4253024e02f8bdaffe2b260df2c6006:114:2",
+        "c7184706caf5f57c04a795990967cfc4f4253024e02f8bdaffe2b260df2c6006:111:3"
+      ]
+    },
+    {
+      "company": "000651",
+      "company_name": "Gree",
+      "year": 2024,
+      "metric": "operating_cash_flow",
+      "query": "operating cash flow",
+      "source_ids": [
+        "c7184706caf5f57c04a795990967cfc4f4253024e02f8bdaffe2b260df2c6006:114:1"
+      ],
+      "pages": [
+        114
+      ],
+      "method": "C_Scoped_Hybrid",
+      "source_rank": 1,
+      "page_rank": 1,
+      "hit_at_1": 1,
+      "hit_at_5": 1,
+      "reciprocal_rank": 1.0,
+      "page_hit_at_5": 1,
+      "latency_seconds": 0.017216708001797087,
+      "retrieved_source_ids": [
+        "c7184706caf5f57c04a795990967cfc4f4253024e02f8bdaffe2b260df2c6006:114:1",
+        "c7184706caf5f57c04a795990967cfc4f4253024e02f8bdaffe2b260df2c6006:114:2",
+        "c7184706caf5f57c04a795990967cfc4f4253024e02f8bdaffe2b260df2c6006:114:3",
+        "c7184706caf5f57c04a795990967cfc4f4253024e02f8bdaffe2b260df2c6006:114:0",
+        "c7184706caf5f57c04a795990967cfc4f4253024e02f8bdaffe2b260df2c6006:113:4"
+      ]
+    },
+    {
+      "company": "000651",
+      "company_name": "Gree",
+      "year": 2024,
+      "metric": "inventory",
+      "query": "inventory",
+      "source_ids": [
+        "c7184706caf5f57c04a795990967cfc4f4253024e02f8bdaffe2b260df2c6006:111:1"
+      ],
+      "pages": [
+        111
+      ],
+      "method": "C_Scoped_Hybrid",
+      "source_rank": 1,
+      "page_rank": 1,
+      "hit_at_1": 1,
+      "hit_at_5": 1,
+      "reciprocal_rank": 1.0,
+      "page_hit_at_5": 1,
+      "latency_seconds": 0.017374415998347104,
+      "retrieved_source_ids": [
+        "c7184706caf5f57c04a795990967cfc4f4253024e02f8bdaffe2b260df2c6006:111:1",
+        "c7184706caf5f57c04a795990967cfc4f4253024e02f8bdaffe2b260df2c6006:111:0",
+        "c7184706caf5f57c04a795990967cfc4f4253024e02f8bdaffe2b260df2c6006:111:2",
+        "c7184706caf5f57c04a795990967cfc4f4253024e02f8bdaffe2b260df2c6006:111:3",
+        "c7184706caf5f57c04a795990967cfc4f4253024e02f8bdaffe2b260df2c6006:114:0"
+      ]
+    },
+    {
+      "company": "000651",
+      "company_name": "Gree",
+      "year": 2025,
+      "metric": "revenue",
+      "query": "revenue",
+      "source_ids": [
+        "7cc972f2d199e2ec3797cc5da479e8268afa59b77875770de3bcd3648242fb8c:88:0"
+      ],
+      "pages": [
+        88
+      ],
+      "method": "C_Scoped_Hybrid",
+      "source_rank": 2,
+      "page_rank": 2,
+      "hit_at_1": 0,
+      "hit_at_5": 1,
+      "reciprocal_rank": 0.5,
+      "page_hit_at_5": 1,
+      "latency_seconds": 0.016854124995006714,
+      "retrieved_source_ids": [
+        "7cc972f2d199e2ec3797cc5da479e8268afa59b77875770de3bcd3648242fb8c:89:1",
+        "7cc972f2d199e2ec3797cc5da479e8268afa59b77875770de3bcd3648242fb8c:88:0",
+        "7cc972f2d199e2ec3797cc5da479e8268afa59b77875770de3bcd3648242fb8c:88:2",
+        "7cc972f2d199e2ec3797cc5da479e8268afa59b77875770de3bcd3648242fb8c:89:2",
+        "7cc972f2d199e2ec3797cc5da479e8268afa59b77875770de3bcd3648242fb8c:86:3"
+      ]
+    },
+    {
+      "company": "000651",
+      "company_name": "Gree",
+      "year": 2025,
+      "metric": "operating_cash_flow",
+      "query": "operating cash flow",
+      "source_ids": [
+        "7cc972f2d199e2ec3797cc5da479e8268afa59b77875770de3bcd3648242fb8c:89:1"
+      ],
+      "pages": [
+        89
+      ],
+      "method": "C_Scoped_Hybrid",
+      "source_rank": 2,
+      "page_rank": 1,
+      "hit_at_1": 0,
+      "hit_at_5": 1,
+      "reciprocal_rank": 0.5,
+      "page_hit_at_5": 1,
+      "latency_seconds": 0.01780624999810243,
+      "retrieved_source_ids": [
+        "7cc972f2d199e2ec3797cc5da479e8268afa59b77875770de3bcd3648242fb8c:89:2",
+        "7cc972f2d199e2ec3797cc5da479e8268afa59b77875770de3bcd3648242fb8c:89:1",
+        "7cc972f2d199e2ec3797cc5da479e8268afa59b77875770de3bcd3648242fb8c:89:0",
+        "7cc972f2d199e2ec3797cc5da479e8268afa59b77875770de3bcd3648242fb8c:89:4",
+        "7cc972f2d199e2ec3797cc5da479e8268afa59b77875770de3bcd3648242fb8c:89:3"
+      ]
+    },
+    {
+      "company": "000651",
+      "company_name": "Gree",
+      "year": 2025,
+      "metric": "inventory",
+      "query": "inventory",
+      "source_ids": [
+        "7cc972f2d199e2ec3797cc5da479e8268afa59b77875770de3bcd3648242fb8c:86:1"
+      ],
+      "pages": [
+        86
+      ],
+      "method": "C_Scoped_Hybrid",
+      "source_rank": 1,
+      "page_rank": 1,
+      "hit_at_1": 1,
+      "hit_at_5": 1,
+      "reciprocal_rank": 1.0,
+      "page_hit_at_5": 1,
+      "latency_seconds": 0.018244333994516637,
+      "retrieved_source_ids": [
+        "7cc972f2d199e2ec3797cc5da479e8268afa59b77875770de3bcd3648242fb8c:86:1",
+        "7cc972f2d199e2ec3797cc5da479e8268afa59b77875770de3bcd3648242fb8c:86:0",
+        "7cc972f2d199e2ec3797cc5da479e8268afa59b77875770de3bcd3648242fb8c:86:2",
+        "7cc972f2d199e2ec3797cc5da479e8268afa59b77875770de3bcd3648242fb8c:86:3",
+        "7cc972f2d199e2ec3797cc5da479e8268afa59b77875770de3bcd3648242fb8c:89:1"
+      ]
+    },
+    {
+      "company": "002594",
+      "company_name": "BYD",
+      "year": 2023,
+      "metric": "revenue",
+      "query": "revenue",
+      "source_ids": [
+        "959b00a12055470a63962303d90557dca90e84d104d92025aeb70805aa7cc036:140:0"
+      ],
+      "pages": [
+        140
+      ],
+      "method": "C_Scoped_Hybrid",
+      "source_rank": 3,
+      "page_rank": 1,
+      "hit_at_1": 0,
+      "hit_at_5": 1,
+      "reciprocal_rank": 0.3333333333333333,
+      "page_hit_at_5": 1,
+      "latency_seconds": 0.013620249999803491,
+      "retrieved_source_ids": [
+        "959b00a12055470a63962303d90557dca90e84d104d92025aeb70805aa7cc036:140:1",
+        "959b00a12055470a63962303d90557dca90e84d104d92025aeb70805aa7cc036:144:1",
+        "959b00a12055470a63962303d90557dca90e84d104d92025aeb70805aa7cc036:140:0",
+        "959b00a12055470a63962303d90557dca90e84d104d92025aeb70805aa7cc036:138:2",
+        "959b00a12055470a63962303d90557dca90e84d104d92025aeb70805aa7cc036:138:1"
+      ]
+    },
+    {
+      "company": "002594",
+      "company_name": "BYD",
+      "year": 2023,
+      "metric": "operating_cash_flow",
+      "query": "operating cash flow",
+      "source_ids": [
+        "959b00a12055470a63962303d90557dca90e84d104d92025aeb70805aa7cc036:144:0"
+      ],
+      "pages": [
+        144
+      ],
+      "method": "C_Scoped_Hybrid",
+      "source_rank": 2,
+      "page_rank": 1,
+      "hit_at_1": 0,
+      "hit_at_5": 1,
+      "reciprocal_rank": 0.5,
+      "page_hit_at_5": 1,
+      "latency_seconds": 0.014079708002100233,
+      "retrieved_source_ids": [
+        "959b00a12055470a63962303d90557dca90e84d104d92025aeb70805aa7cc036:144:1",
+        "959b00a12055470a63962303d90557dca90e84d104d92025aeb70805aa7cc036:144:0",
+        "959b00a12055470a63962303d90557dca90e84d104d92025aeb70805aa7cc036:144:2",
+        "959b00a12055470a63962303d90557dca90e84d104d92025aeb70805aa7cc036:140:1",
+        "959b00a12055470a63962303d90557dca90e84d104d92025aeb70805aa7cc036:138:2"
+      ]
+    },
+    {
+      "company": "002594",
+      "company_name": "BYD",
+      "year": 2023,
+      "metric": "inventory",
+      "query": "inventory",
+      "source_ids": [
+        "959b00a12055470a63962303d90557dca90e84d104d92025aeb70805aa7cc036:138:0"
+      ],
+      "pages": [
+        138
+      ],
+      "method": "C_Scoped_Hybrid",
+      "source_rank": 1,
+      "page_rank": 1,
+      "hit_at_1": 1,
+      "hit_at_5": 1,
+      "reciprocal_rank": 1.0,
+      "page_hit_at_5": 1,
+      "latency_seconds": 0.014282083997386508,
+      "retrieved_source_ids": [
+        "959b00a12055470a63962303d90557dca90e84d104d92025aeb70805aa7cc036:138:0",
+        "959b00a12055470a63962303d90557dca90e84d104d92025aeb70805aa7cc036:138:1",
+        "959b00a12055470a63962303d90557dca90e84d104d92025aeb70805aa7cc036:138:2",
+        "959b00a12055470a63962303d90557dca90e84d104d92025aeb70805aa7cc036:144:1",
+        "959b00a12055470a63962303d90557dca90e84d104d92025aeb70805aa7cc036:144:0"
+      ]
+    },
+    {
+      "company": "002594",
+      "company_name": "BYD",
+      "year": 2024,
+      "metric": "revenue",
+      "query": "revenue",
+      "source_ids": [
+        "e9c2d7fdd088e151ccb6c8ad3d95587b2b014b10f2c9731508d23ce07fde4de3:145:0"
+      ],
+      "pages": [
+        145
+      ],
+      "method": "C_Scoped_Hybrid",
+      "source_rank": 4,
+      "page_rank": 1,
+      "hit_at_1": 0,
+      "hit_at_5": 1,
+      "reciprocal_rank": 0.25,
+      "page_hit_at_5": 1,
+      "latency_seconds": 0.013414459004707169,
+      "retrieved_source_ids": [
+        "e9c2d7fdd088e151ccb6c8ad3d95587b2b014b10f2c9731508d23ce07fde4de3:145:1",
+        "e9c2d7fdd088e151ccb6c8ad3d95587b2b014b10f2c9731508d23ce07fde4de3:145:2",
+        "e9c2d7fdd088e151ccb6c8ad3d95587b2b014b10f2c9731508d23ce07fde4de3:149:1",
+        "e9c2d7fdd088e151ccb6c8ad3d95587b2b014b10f2c9731508d23ce07fde4de3:145:0",
+        "e9c2d7fdd088e151ccb6c8ad3d95587b2b014b10f2c9731508d23ce07fde4de3:142:2"
+      ]
+    },
+    {
+      "company": "002594",
+      "company_name": "BYD",
+      "year": 2024,
+      "metric": "operating_cash_flow",
+      "query": "operating cash flow",
+      "source_ids": [
+        "e9c2d7fdd088e151ccb6c8ad3d95587b2b014b10f2c9731508d23ce07fde4de3:149:0"
+      ],
+      "pages": [
+        149
+      ],
+      "method": "C_Scoped_Hybrid",
+      "source_rank": 2,
+      "page_rank": 1,
+      "hit_at_1": 0,
+      "hit_at_5": 1,
+      "reciprocal_rank": 0.5,
+      "page_hit_at_5": 1,
+      "latency_seconds": 0.014010958002472762,
+      "retrieved_source_ids": [
+        "e9c2d7fdd088e151ccb6c8ad3d95587b2b014b10f2c9731508d23ce07fde4de3:149:1",
+        "e9c2d7fdd088e151ccb6c8ad3d95587b2b014b10f2c9731508d23ce07fde4de3:149:0",
+        "e9c2d7fdd088e151ccb6c8ad3d95587b2b014b10f2c9731508d23ce07fde4de3:149:2",
+        "e9c2d7fdd088e151ccb6c8ad3d95587b2b014b10f2c9731508d23ce07fde4de3:145:2",
+        "e9c2d7fdd088e151ccb6c8ad3d95587b2b014b10f2c9731508d23ce07fde4de3:145:1"
+      ]
+    },
+    {
+      "company": "002594",
+      "company_name": "BYD",
+      "year": 2024,
+      "metric": "inventory",
+      "query": "inventory",
+      "source_ids": [
+        "e9c2d7fdd088e151ccb6c8ad3d95587b2b014b10f2c9731508d23ce07fde4de3:142:0"
+      ],
+      "pages": [
+        142
+      ],
+      "method": "C_Scoped_Hybrid",
+      "source_rank": 2,
+      "page_rank": 1,
+      "hit_at_1": 0,
+      "hit_at_5": 1,
+      "reciprocal_rank": 0.5,
+      "page_hit_at_5": 1,
+      "latency_seconds": 0.013830625000991859,
+      "retrieved_source_ids": [
+        "e9c2d7fdd088e151ccb6c8ad3d95587b2b014b10f2c9731508d23ce07fde4de3:142:1",
+        "e9c2d7fdd088e151ccb6c8ad3d95587b2b014b10f2c9731508d23ce07fde4de3:142:0",
+        "e9c2d7fdd088e151ccb6c8ad3d95587b2b014b10f2c9731508d23ce07fde4de3:142:2",
+        "e9c2d7fdd088e151ccb6c8ad3d95587b2b014b10f2c9731508d23ce07fde4de3:149:1",
+        "e9c2d7fdd088e151ccb6c8ad3d95587b2b014b10f2c9731508d23ce07fde4de3:149:0"
+      ]
+    },
+    {
+      "company": "002594",
+      "company_name": "BYD",
+      "year": 2025,
+      "metric": "revenue",
+      "query": "revenue",
+      "source_ids": [
+        "710d8b2e08e37ba521f1c4071d2c3e2369d3cadabc21a45073215d9f72138b0b:126:0"
+      ],
+      "pages": [
+        126
+      ],
+      "method": "C_Scoped_Hybrid",
+      "source_rank": 3,
+      "page_rank": 1,
+      "hit_at_1": 0,
+      "hit_at_5": 1,
+      "reciprocal_rank": 0.3333333333333333,
+      "page_hit_at_5": 1,
+      "latency_seconds": 0.013184917006583419,
+      "retrieved_source_ids": [
+        "710d8b2e08e37ba521f1c4071d2c3e2369d3cadabc21a45073215d9f72138b0b:126:1",
+        "710d8b2e08e37ba521f1c4071d2c3e2369d3cadabc21a45073215d9f72138b0b:130:1",
+        "710d8b2e08e37ba521f1c4071d2c3e2369d3cadabc21a45073215d9f72138b0b:126:0",
+        "710d8b2e08e37ba521f1c4071d2c3e2369d3cadabc21a45073215d9f72138b0b:123:2",
+        "710d8b2e08e37ba521f1c4071d2c3e2369d3cadabc21a45073215d9f72138b0b:123:1"
+      ]
+    },
+    {
+      "company": "002594",
+      "company_name": "BYD",
+      "year": 2025,
+      "metric": "operating_cash_flow",
+      "query": "operating cash flow",
+      "source_ids": [
+        "710d8b2e08e37ba521f1c4071d2c3e2369d3cadabc21a45073215d9f72138b0b:130:0"
+      ],
+      "pages": [
+        130
+      ],
+      "method": "C_Scoped_Hybrid",
+      "source_rank": 2,
+      "page_rank": 1,
+      "hit_at_1": 0,
+      "hit_at_5": 1,
+      "reciprocal_rank": 0.5,
+      "page_hit_at_5": 1,
+      "latency_seconds": 0.014073417005420197,
+      "retrieved_source_ids": [
+        "710d8b2e08e37ba521f1c4071d2c3e2369d3cadabc21a45073215d9f72138b0b:130:1",
+        "710d8b2e08e37ba521f1c4071d2c3e2369d3cadabc21a45073215d9f72138b0b:130:0",
+        "710d8b2e08e37ba521f1c4071d2c3e2369d3cadabc21a45073215d9f72138b0b:130:2",
+        "710d8b2e08e37ba521f1c4071d2c3e2369d3cadabc21a45073215d9f72138b0b:126:2",
+        "710d8b2e08e37ba521f1c4071d2c3e2369d3cadabc21a45073215d9f72138b0b:123:1"
+      ]
+    },
+    {
+      "company": "002594",
+      "company_name": "BYD",
+      "year": 2025,
+      "metric": "inventory",
+      "query": "inventory",
+      "source_ids": [
+        "710d8b2e08e37ba521f1c4071d2c3e2369d3cadabc21a45073215d9f72138b0b:123:0"
+      ],
+      "pages": [
+        123
+      ],
+      "method": "C_Scoped_Hybrid",
+      "source_rank": 1,
+      "page_rank": 1,
+      "hit_at_1": 1,
+      "hit_at_5": 1,
+      "reciprocal_rank": 1.0,
+      "page_hit_at_5": 1,
+      "latency_seconds": 0.013761541995336302,
+      "retrieved_source_ids": [
+        "710d8b2e08e37ba521f1c4071d2c3e2369d3cadabc21a45073215d9f72138b0b:123:0",
+        "710d8b2e08e37ba521f1c4071d2c3e2369d3cadabc21a45073215d9f72138b0b:123:1",
+        "710d8b2e08e37ba521f1c4071d2c3e2369d3cadabc21a45073215d9f72138b0b:123:2",
+        "710d8b2e08e37ba521f1c4071d2c3e2369d3cadabc21a45073215d9f72138b0b:130:1",
+        "710d8b2e08e37ba521f1c4071d2c3e2369d3cadabc21a45073215d9f72138b0b:130:0"
+      ]
+    },
+    {
+      "company": "000333",
+      "company_name": "Midea",
+      "year": 2023,
+      "metric": "revenue",
+      "query": "revenue",
+      "source_ids": [
+        "22f4915d91ada74a37eab8d074aef4c15420f3b1a8b5f5bd5777c00f97d58b86:161:0"
+      ],
+      "pages": [
+        161
+      ],
+      "method": "D_Scoped_Hybrid_Reranker",
+      "source_rank": 3,
+      "page_rank": 1,
+      "hit_at_1": 0,
+      "hit_at_5": 1,
+      "reciprocal_rank": 0.3333333333333333,
+      "page_hit_at_5": 1,
+      "latency_seconds": 0.8988608750005369,
+      "retrieved_source_ids": [
+        "22f4915d91ada74a37eab8d074aef4c15420f3b1a8b5f5bd5777c00f97d58b86:161:2",
+        "22f4915d91ada74a37eab8d074aef4c15420f3b1a8b5f5bd5777c00f97d58b86:161:1",
+        "22f4915d91ada74a37eab8d074aef4c15420f3b1a8b5f5bd5777c00f97d58b86:161:0",
+        "22f4915d91ada74a37eab8d074aef4c15420f3b1a8b5f5bd5777c00f97d58b86:163:2",
+        "22f4915d91ada74a37eab8d074aef4c15420f3b1a8b5f5bd5777c00f97d58b86:163:1"
+      ]
+    },
+    {
+      "company": "000333",
+      "company_name": "Midea",
+      "year": 2023,
+      "metric": "operating_cash_flow",
+      "query": "operating cash flow",
+      "source_ids": [
+        "22f4915d91ada74a37eab8d074aef4c15420f3b1a8b5f5bd5777c00f97d58b86:163:2"
+      ],
+      "pages": [
+        163
+      ],
+      "method": "D_Scoped_Hybrid_Reranker",
+      "source_rank": 2,
+      "page_rank": 1,
+      "hit_at_1": 0,
+      "hit_at_5": 1,
+      "reciprocal_rank": 0.5,
+      "page_hit_at_5": 1,
+      "latency_seconds": 0.9745136669953354,
+      "retrieved_source_ids": [
+        "22f4915d91ada74a37eab8d074aef4c15420f3b1a8b5f5bd5777c00f97d58b86:163:1",
+        "22f4915d91ada74a37eab8d074aef4c15420f3b1a8b5f5bd5777c00f97d58b86:163:2",
+        "22f4915d91ada74a37eab8d074aef4c15420f3b1a8b5f5bd5777c00f97d58b86:163:0",
+        "22f4915d91ada74a37eab8d074aef4c15420f3b1a8b5f5bd5777c00f97d58b86:163:3",
+        "22f4915d91ada74a37eab8d074aef4c15420f3b1a8b5f5bd5777c00f97d58b86:161:2"
+      ]
+    },
+    {
+      "company": "000333",
+      "company_name": "Midea",
+      "year": 2023,
+      "metric": "inventory",
+      "query": "inventory",
+      "source_ids": [
+        "22f4915d91ada74a37eab8d074aef4c15420f3b1a8b5f5bd5777c00f97d58b86:159:1"
+      ],
+      "pages": [
+        159
+      ],
+      "method": "D_Scoped_Hybrid_Reranker",
+      "source_rank": 1,
+      "page_rank": 1,
+      "hit_at_1": 1,
+      "hit_at_5": 1,
+      "reciprocal_rank": 1.0,
+      "page_hit_at_5": 1,
+      "latency_seconds": 1.0486569169952418,
+      "retrieved_source_ids": [
+        "22f4915d91ada74a37eab8d074aef4c15420f3b1a8b5f5bd5777c00f97d58b86:159:1",
+        "22f4915d91ada74a37eab8d074aef4c15420f3b1a8b5f5bd5777c00f97d58b86:159:2",
+        "22f4915d91ada74a37eab8d074aef4c15420f3b1a8b5f5bd5777c00f97d58b86:163:2",
+        "22f4915d91ada74a37eab8d074aef4c15420f3b1a8b5f5bd5777c00f97d58b86:161:1",
+        "22f4915d91ada74a37eab8d074aef4c15420f3b1a8b5f5bd5777c00f97d58b86:163:5"
+      ]
+    },
+    {
+      "company": "000333",
+      "company_name": "Midea",
+      "year": 2024,
+      "metric": "revenue",
+      "query": "revenue",
+      "source_ids": [
+        "b17a9b9b84bca1d2a4e4a3cadc5dd5ba5c85e3f1fd2d758acd3315b5b040ecd9:158:0"
+      ],
+      "pages": [
+        158
+      ],
+      "method": "D_Scoped_Hybrid_Reranker",
+      "source_rank": 3,
+      "page_rank": 1,
+      "hit_at_1": 0,
+      "hit_at_5": 1,
+      "reciprocal_rank": 0.3333333333333333,
+      "page_hit_at_5": 1,
+      "latency_seconds": 0.8490200000014738,
+      "retrieved_source_ids": [
+        "b17a9b9b84bca1d2a4e4a3cadc5dd5ba5c85e3f1fd2d758acd3315b5b040ecd9:158:2",
+        "b17a9b9b84bca1d2a4e4a3cadc5dd5ba5c85e3f1fd2d758acd3315b5b040ecd9:158:1",
+        "b17a9b9b84bca1d2a4e4a3cadc5dd5ba5c85e3f1fd2d758acd3315b5b040ecd9:158:0",
+        "b17a9b9b84bca1d2a4e4a3cadc5dd5ba5c85e3f1fd2d758acd3315b5b040ecd9:160:2",
+        "b17a9b9b84bca1d2a4e4a3cadc5dd5ba5c85e3f1fd2d758acd3315b5b040ecd9:160:3"
+      ]
+    },
+    {
+      "company": "000333",
+      "company_name": "Midea",
+      "year": 2024,
+      "metric": "operating_cash_flow",
+      "query": "operating cash flow",
+      "source_ids": [
+        "b17a9b9b84bca1d2a4e4a3cadc5dd5ba5c85e3f1fd2d758acd3315b5b040ecd9:160:1"
+      ],
+      "pages": [
+        160
+      ],
+      "method": "D_Scoped_Hybrid_Reranker",
+      "source_rank": 1,
+      "page_rank": 1,
+      "hit_at_1": 1,
+      "hit_at_5": 1,
+      "reciprocal_rank": 1.0,
+      "page_hit_at_5": 1,
+      "latency_seconds": 1.049743750001653,
+      "retrieved_source_ids": [
+        "b17a9b9b84bca1d2a4e4a3cadc5dd5ba5c85e3f1fd2d758acd3315b5b040ecd9:160:1",
+        "b17a9b9b84bca1d2a4e4a3cadc5dd5ba5c85e3f1fd2d758acd3315b5b040ecd9:160:2",
+        "b17a9b9b84bca1d2a4e4a3cadc5dd5ba5c85e3f1fd2d758acd3315b5b040ecd9:160:3",
+        "b17a9b9b84bca1d2a4e4a3cadc5dd5ba5c85e3f1fd2d758acd3315b5b040ecd9:160:4",
+        "b17a9b9b84bca1d2a4e4a3cadc5dd5ba5c85e3f1fd2d758acd3315b5b040ecd9:160:0"
+      ]
+    },
+    {
+      "company": "000333",
+      "company_name": "Midea",
+      "year": 2024,
+      "metric": "inventory",
+      "query": "inventory",
+      "source_ids": [
+        "b17a9b9b84bca1d2a4e4a3cadc5dd5ba5c85e3f1fd2d758acd3315b5b040ecd9:156:1"
+      ],
+      "pages": [
+        156
+      ],
+      "method": "D_Scoped_Hybrid_Reranker",
+      "source_rank": 1,
+      "page_rank": 1,
+      "hit_at_1": 1,
+      "hit_at_5": 1,
+      "reciprocal_rank": 1.0,
+      "page_hit_at_5": 1,
+      "latency_seconds": 0.847186333994614,
+      "retrieved_source_ids": [
+        "b17a9b9b84bca1d2a4e4a3cadc5dd5ba5c85e3f1fd2d758acd3315b5b040ecd9:156:1",
+        "b17a9b9b84bca1d2a4e4a3cadc5dd5ba5c85e3f1fd2d758acd3315b5b040ecd9:156:2",
+        "b17a9b9b84bca1d2a4e4a3cadc5dd5ba5c85e3f1fd2d758acd3315b5b040ecd9:160:1",
+        "b17a9b9b84bca1d2a4e4a3cadc5dd5ba5c85e3f1fd2d758acd3315b5b040ecd9:160:2",
+        "b17a9b9b84bca1d2a4e4a3cadc5dd5ba5c85e3f1fd2d758acd3315b5b040ecd9:158:3"
+      ]
+    },
+    {
+      "company": "000333",
+      "company_name": "Midea",
+      "year": 2025,
+      "metric": "revenue",
+      "query": "revenue",
+      "source_ids": [
+        "16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6:135:0"
+      ],
+      "pages": [
+        135
+      ],
+      "method": "D_Scoped_Hybrid_Reranker",
+      "source_rank": 3,
+      "page_rank": 1,
+      "hit_at_1": 0,
+      "hit_at_5": 1,
+      "reciprocal_rank": 0.3333333333333333,
+      "page_hit_at_5": 1,
+      "latency_seconds": 1.1631414999937988,
+      "retrieved_source_ids": [
+        "16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6:135:2",
+        "16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6:135:1",
+        "16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6:135:0",
+        "16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6:137:5",
+        "16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6:137:4"
+      ]
+    },
+    {
+      "company": "000333",
+      "company_name": "Midea",
+      "year": 2025,
+      "metric": "operating_cash_flow",
+      "query": "operating cash flow",
+      "source_ids": [
+        "16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6:137:1"
+      ],
+      "pages": [
+        137
+      ],
+      "method": "D_Scoped_Hybrid_Reranker",
+      "source_rank": 1,
+      "page_rank": 1,
+      "hit_at_1": 1,
+      "hit_at_5": 1,
+      "reciprocal_rank": 1.0,
+      "page_hit_at_5": 1,
+      "latency_seconds": 0.9724577080050949,
+      "retrieved_source_ids": [
+        "16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6:137:1",
+        "16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6:137:2",
+        "16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6:137:0",
+        "16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6:137:3",
+        "16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6:135:2"
+      ]
+    },
+    {
+      "company": "000333",
+      "company_name": "Midea",
+      "year": 2025,
+      "metric": "inventory",
+      "query": "inventory",
+      "source_ids": [
+        "16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6:132:1"
+      ],
+      "pages": [
+        132
+      ],
+      "method": "D_Scoped_Hybrid_Reranker",
+      "source_rank": 2,
+      "page_rank": 2,
+      "hit_at_1": 0,
+      "hit_at_5": 1,
+      "reciprocal_rank": 0.5,
+      "page_hit_at_5": 1,
+      "latency_seconds": 1.0103563329976168,
+      "retrieved_source_ids": [
+        "16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6:137:5",
+        "16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6:132:1",
+        "16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6:132:2",
+        "16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6:137:2",
+        "16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6:135:1"
+      ]
+    },
+    {
+      "company": "000651",
+      "company_name": "Gree",
+      "year": 2023,
+      "metric": "revenue",
+      "query": "revenue",
+      "source_ids": [
+        "32ebc475a2291ce4f1b5c1a9f9da55227e03192f07e75041e976c29d213ec8aa:116:0"
+      ],
+      "pages": [
+        116
+      ],
+      "method": "D_Scoped_Hybrid_Reranker",
+      "source_rank": null,
+      "page_rank": 1,
+      "hit_at_1": 0,
+      "hit_at_5": 0,
+      "reciprocal_rank": 0,
+      "page_hit_at_5": 1,
+      "latency_seconds": 1.2677368750009919,
+      "retrieved_source_ids": [
+        "32ebc475a2291ce4f1b5c1a9f9da55227e03192f07e75041e976c29d213ec8aa:116:5",
+        "32ebc475a2291ce4f1b5c1a9f9da55227e03192f07e75041e976c29d213ec8aa:116:1",
+        "32ebc475a2291ce4f1b5c1a9f9da55227e03192f07e75041e976c29d213ec8aa:116:2",
+        "32ebc475a2291ce4f1b5c1a9f9da55227e03192f07e75041e976c29d213ec8aa:117:1",
+        "32ebc475a2291ce4f1b5c1a9f9da55227e03192f07e75041e976c29d213ec8aa:114:1"
+      ]
+    },
+    {
+      "company": "000651",
+      "company_name": "Gree",
+      "year": 2023,
+      "metric": "operating_cash_flow",
+      "query": "operating cash flow",
+      "source_ids": [
+        "32ebc475a2291ce4f1b5c1a9f9da55227e03192f07e75041e976c29d213ec8aa:117:2"
+      ],
+      "pages": [
+        117
+      ],
+      "method": "D_Scoped_Hybrid_Reranker",
+      "source_rank": 1,
+      "page_rank": 1,
+      "hit_at_1": 1,
+      "hit_at_5": 1,
+      "reciprocal_rank": 1.0,
+      "page_hit_at_5": 1,
+      "latency_seconds": 1.3248014999990119,
+      "retrieved_source_ids": [
+        "32ebc475a2291ce4f1b5c1a9f9da55227e03192f07e75041e976c29d213ec8aa:117:2",
+        "32ebc475a2291ce4f1b5c1a9f9da55227e03192f07e75041e976c29d213ec8aa:117:1",
+        "32ebc475a2291ce4f1b5c1a9f9da55227e03192f07e75041e976c29d213ec8aa:117:3",
+        "32ebc475a2291ce4f1b5c1a9f9da55227e03192f07e75041e976c29d213ec8aa:117:0",
+        "32ebc475a2291ce4f1b5c1a9f9da55227e03192f07e75041e976c29d213ec8aa:117:4"
+      ]
+    },
+    {
+      "company": "000651",
+      "company_name": "Gree",
+      "year": 2023,
+      "metric": "inventory",
+      "query": "inventory",
+      "source_ids": [
+        "32ebc475a2291ce4f1b5c1a9f9da55227e03192f07e75041e976c29d213ec8aa:114:1"
+      ],
+      "pages": [
+        114
+      ],
+      "method": "D_Scoped_Hybrid_Reranker",
+      "source_rank": 2,
+      "page_rank": 1,
+      "hit_at_1": 0,
+      "hit_at_5": 1,
+      "reciprocal_rank": 0.5,
+      "page_hit_at_5": 1,
+      "latency_seconds": 1.3890802079986315,
+      "retrieved_source_ids": [
+        "32ebc475a2291ce4f1b5c1a9f9da55227e03192f07e75041e976c29d213ec8aa:114:2",
+        "32ebc475a2291ce4f1b5c1a9f9da55227e03192f07e75041e976c29d213ec8aa:114:1",
+        "32ebc475a2291ce4f1b5c1a9f9da55227e03192f07e75041e976c29d213ec8aa:114:3",
+        "32ebc475a2291ce4f1b5c1a9f9da55227e03192f07e75041e976c29d213ec8aa:117:2",
+        "32ebc475a2291ce4f1b5c1a9f9da55227e03192f07e75041e976c29d213ec8aa:117:1"
+      ]
+    },
+    {
+      "company": "000651",
+      "company_name": "Gree",
+      "year": 2024,
+      "metric": "revenue",
+      "query": "revenue",
+      "source_ids": [
+        "c7184706caf5f57c04a795990967cfc4f4253024e02f8bdaffe2b260df2c6006:113:0"
+      ],
+      "pages": [
+        113
+      ],
+      "method": "D_Scoped_Hybrid_Reranker",
+      "source_rank": 4,
+      "page_rank": 1,
+      "hit_at_1": 0,
+      "hit_at_5": 1,
+      "reciprocal_rank": 0.25,
+      "page_hit_at_5": 1,
+      "latency_seconds": 1.4755293750058627,
+      "retrieved_source_ids": [
+        "c7184706caf5f57c04a795990967cfc4f4253024e02f8bdaffe2b260df2c6006:113:5",
+        "c7184706caf5f57c04a795990967cfc4f4253024e02f8bdaffe2b260df2c6006:113:1",
+        "c7184706caf5f57c04a795990967cfc4f4253024e02f8bdaffe2b260df2c6006:113:2",
+        "c7184706caf5f57c04a795990967cfc4f4253024e02f8bdaffe2b260df2c6006:113:0",
+        "c7184706caf5f57c04a795990967cfc4f4253024e02f8bdaffe2b260df2c6006:111:1"
+      ]
+    },
+    {
+      "company": "000651",
+      "company_name": "Gree",
+      "year": 2024,
+      "metric": "operating_cash_flow",
+      "query": "operating cash flow",
+      "source_ids": [
+        "c7184706caf5f57c04a795990967cfc4f4253024e02f8bdaffe2b260df2c6006:114:1"
+      ],
+      "pages": [
+        114
+      ],
+      "method": "D_Scoped_Hybrid_Reranker",
+      "source_rank": 4,
+      "page_rank": 1,
+      "hit_at_1": 0,
+      "hit_at_5": 1,
+      "reciprocal_rank": 0.25,
+      "page_hit_at_5": 1,
+      "latency_seconds": 1.6852842909938772,
+      "retrieved_source_ids": [
+        "c7184706caf5f57c04a795990967cfc4f4253024e02f8bdaffe2b260df2c6006:114:0",
+        "c7184706caf5f57c04a795990967cfc4f4253024e02f8bdaffe2b260df2c6006:114:3",
+        "c7184706caf5f57c04a795990967cfc4f4253024e02f8bdaffe2b260df2c6006:114:2",
+        "c7184706caf5f57c04a795990967cfc4f4253024e02f8bdaffe2b260df2c6006:114:1",
+        "c7184706caf5f57c04a795990967cfc4f4253024e02f8bdaffe2b260df2c6006:113:4"
+      ]
+    },
+    {
+      "company": "000651",
+      "company_name": "Gree",
+      "year": 2024,
+      "metric": "inventory",
+      "query": "inventory",
+      "source_ids": [
+        "c7184706caf5f57c04a795990967cfc4f4253024e02f8bdaffe2b260df2c6006:111:1"
+      ],
+      "pages": [
+        111
+      ],
+      "method": "D_Scoped_Hybrid_Reranker",
+      "source_rank": 2,
+      "page_rank": 1,
+      "hit_at_1": 0,
+      "hit_at_5": 1,
+      "reciprocal_rank": 0.5,
+      "page_hit_at_5": 1,
+      "latency_seconds": 1.2846564169958583,
+      "retrieved_source_ids": [
+        "c7184706caf5f57c04a795990967cfc4f4253024e02f8bdaffe2b260df2c6006:111:2",
+        "c7184706caf5f57c04a795990967cfc4f4253024e02f8bdaffe2b260df2c6006:111:1",
+        "c7184706caf5f57c04a795990967cfc4f4253024e02f8bdaffe2b260df2c6006:114:1",
+        "c7184706caf5f57c04a795990967cfc4f4253024e02f8bdaffe2b260df2c6006:111:3",
+        "c7184706caf5f57c04a795990967cfc4f4253024e02f8bdaffe2b260df2c6006:114:2"
+      ]
+    },
+    {
+      "company": "000651",
+      "company_name": "Gree",
+      "year": 2025,
+      "metric": "revenue",
+      "query": "revenue",
+      "source_ids": [
+        "7cc972f2d199e2ec3797cc5da479e8268afa59b77875770de3bcd3648242fb8c:88:0"
+      ],
+      "pages": [
+        88
+      ],
+      "method": "D_Scoped_Hybrid_Reranker",
+      "source_rank": null,
+      "page_rank": 2,
+      "hit_at_1": 0,
+      "hit_at_5": 0,
+      "reciprocal_rank": 0,
+      "page_hit_at_5": 1,
+      "latency_seconds": 1.3776502079999773,
+      "retrieved_source_ids": [
+        "7cc972f2d199e2ec3797cc5da479e8268afa59b77875770de3bcd3648242fb8c:89:2",
+        "7cc972f2d199e2ec3797cc5da479e8268afa59b77875770de3bcd3648242fb8c:88:1",
+        "7cc972f2d199e2ec3797cc5da479e8268afa59b77875770de3bcd3648242fb8c:88:2",
+        "7cc972f2d199e2ec3797cc5da479e8268afa59b77875770de3bcd3648242fb8c:88:5",
+        "7cc972f2d199e2ec3797cc5da479e8268afa59b77875770de3bcd3648242fb8c:89:3"
+      ]
+    },
+    {
+      "company": "000651",
+      "company_name": "Gree",
+      "year": 2025,
+      "metric": "operating_cash_flow",
+      "query": "operating cash flow",
+      "source_ids": [
+        "7cc972f2d199e2ec3797cc5da479e8268afa59b77875770de3bcd3648242fb8c:89:1"
+      ],
+      "pages": [
+        89
+      ],
+      "method": "D_Scoped_Hybrid_Reranker",
+      "source_rank": 5,
+      "page_rank": 1,
+      "hit_at_1": 0,
+      "hit_at_5": 1,
+      "reciprocal_rank": 0.2,
+      "page_hit_at_5": 1,
+      "latency_seconds": 1.6755250829955912,
+      "retrieved_source_ids": [
+        "7cc972f2d199e2ec3797cc5da479e8268afa59b77875770de3bcd3648242fb8c:89:4",
+        "7cc972f2d199e2ec3797cc5da479e8268afa59b77875770de3bcd3648242fb8c:89:0",
+        "7cc972f2d199e2ec3797cc5da479e8268afa59b77875770de3bcd3648242fb8c:89:2",
+        "7cc972f2d199e2ec3797cc5da479e8268afa59b77875770de3bcd3648242fb8c:89:3",
+        "7cc972f2d199e2ec3797cc5da479e8268afa59b77875770de3bcd3648242fb8c:89:1"
+      ]
+    },
+    {
+      "company": "000651",
+      "company_name": "Gree",
+      "year": 2025,
+      "metric": "inventory",
+      "query": "inventory",
+      "source_ids": [
+        "7cc972f2d199e2ec3797cc5da479e8268afa59b77875770de3bcd3648242fb8c:86:1"
+      ],
+      "pages": [
+        86
+      ],
+      "method": "D_Scoped_Hybrid_Reranker",
+      "source_rank": 1,
+      "page_rank": 1,
+      "hit_at_1": 1,
+      "hit_at_5": 1,
+      "reciprocal_rank": 1.0,
+      "page_hit_at_5": 1,
+      "latency_seconds": 1.6731302920015878,
+      "retrieved_source_ids": [
+        "7cc972f2d199e2ec3797cc5da479e8268afa59b77875770de3bcd3648242fb8c:86:1",
+        "7cc972f2d199e2ec3797cc5da479e8268afa59b77875770de3bcd3648242fb8c:86:2",
+        "7cc972f2d199e2ec3797cc5da479e8268afa59b77875770de3bcd3648242fb8c:89:1",
+        "7cc972f2d199e2ec3797cc5da479e8268afa59b77875770de3bcd3648242fb8c:86:3",
+        "7cc972f2d199e2ec3797cc5da479e8268afa59b77875770de3bcd3648242fb8c:89:3"
+      ]
+    },
+    {
+      "company": "002594",
+      "company_name": "BYD",
+      "year": 2023,
+      "metric": "revenue",
+      "query": "revenue",
+      "source_ids": [
+        "959b00a12055470a63962303d90557dca90e84d104d92025aeb70805aa7cc036:140:0"
+      ],
+      "pages": [
+        140
+      ],
+      "method": "D_Scoped_Hybrid_Reranker",
+      "source_rank": null,
+      "page_rank": 1,
+      "hit_at_1": 0,
+      "hit_at_5": 0,
+      "reciprocal_rank": 0,
+      "page_hit_at_5": 1,
+      "latency_seconds": 0.4863988330034772,
+      "retrieved_source_ids": [
+        "959b00a12055470a63962303d90557dca90e84d104d92025aeb70805aa7cc036:140:2",
+        "959b00a12055470a63962303d90557dca90e84d104d92025aeb70805aa7cc036:140:1",
+        "959b00a12055470a63962303d90557dca90e84d104d92025aeb70805aa7cc036:144:2",
+        "959b00a12055470a63962303d90557dca90e84d104d92025aeb70805aa7cc036:144:1",
+        "959b00a12055470a63962303d90557dca90e84d104d92025aeb70805aa7cc036:138:2"
+      ]
+    },
+    {
+      "company": "002594",
+      "company_name": "BYD",
+      "year": 2023,
+      "metric": "operating_cash_flow",
+      "query": "operating cash flow",
+      "source_ids": [
+        "959b00a12055470a63962303d90557dca90e84d104d92025aeb70805aa7cc036:144:0"
+      ],
+      "pages": [
+        144
+      ],
+      "method": "D_Scoped_Hybrid_Reranker",
+      "source_rank": 3,
+      "page_rank": 1,
+      "hit_at_1": 0,
+      "hit_at_5": 1,
+      "reciprocal_rank": 0.3333333333333333,
+      "page_hit_at_5": 1,
+      "latency_seconds": 0.4917716669951915,
+      "retrieved_source_ids": [
+        "959b00a12055470a63962303d90557dca90e84d104d92025aeb70805aa7cc036:144:2",
+        "959b00a12055470a63962303d90557dca90e84d104d92025aeb70805aa7cc036:144:1",
+        "959b00a12055470a63962303d90557dca90e84d104d92025aeb70805aa7cc036:144:0",
+        "959b00a12055470a63962303d90557dca90e84d104d92025aeb70805aa7cc036:138:1",
+        "959b00a12055470a63962303d90557dca90e84d104d92025aeb70805aa7cc036:140:1"
+      ]
+    },
+    {
+      "company": "002594",
+      "company_name": "BYD",
+      "year": 2023,
+      "metric": "inventory",
+      "query": "inventory",
+      "source_ids": [
+        "959b00a12055470a63962303d90557dca90e84d104d92025aeb70805aa7cc036:138:0"
+      ],
+      "pages": [
+        138
+      ],
+      "method": "D_Scoped_Hybrid_Reranker",
+      "source_rank": null,
+      "page_rank": 1,
+      "hit_at_1": 0,
+      "hit_at_5": 0,
+      "reciprocal_rank": 0,
+      "page_hit_at_5": 1,
+      "latency_seconds": 0.4866855829968699,
+      "retrieved_source_ids": [
+        "959b00a12055470a63962303d90557dca90e84d104d92025aeb70805aa7cc036:138:1",
+        "959b00a12055470a63962303d90557dca90e84d104d92025aeb70805aa7cc036:138:2",
+        "959b00a12055470a63962303d90557dca90e84d104d92025aeb70805aa7cc036:140:2",
+        "959b00a12055470a63962303d90557dca90e84d104d92025aeb70805aa7cc036:144:1",
+        "959b00a12055470a63962303d90557dca90e84d104d92025aeb70805aa7cc036:144:2"
+      ]
+    },
+    {
+      "company": "002594",
+      "company_name": "BYD",
+      "year": 2024,
+      "metric": "revenue",
+      "query": "revenue",
+      "source_ids": [
+        "e9c2d7fdd088e151ccb6c8ad3d95587b2b014b10f2c9731508d23ce07fde4de3:145:0"
+      ],
+      "pages": [
+        145
+      ],
+      "method": "D_Scoped_Hybrid_Reranker",
+      "source_rank": null,
+      "page_rank": 1,
+      "hit_at_1": 0,
+      "hit_at_5": 0,
+      "reciprocal_rank": 0,
+      "page_hit_at_5": 1,
+      "latency_seconds": 0.5137126250047004,
+      "retrieved_source_ids": [
+        "e9c2d7fdd088e151ccb6c8ad3d95587b2b014b10f2c9731508d23ce07fde4de3:145:2",
+        "e9c2d7fdd088e151ccb6c8ad3d95587b2b014b10f2c9731508d23ce07fde4de3:145:1",
+        "e9c2d7fdd088e151ccb6c8ad3d95587b2b014b10f2c9731508d23ce07fde4de3:149:1",
+        "e9c2d7fdd088e151ccb6c8ad3d95587b2b014b10f2c9731508d23ce07fde4de3:145:3",
+        "e9c2d7fdd088e151ccb6c8ad3d95587b2b014b10f2c9731508d23ce07fde4de3:142:1"
+      ]
+    },
+    {
+      "company": "002594",
+      "company_name": "BYD",
+      "year": 2024,
+      "metric": "operating_cash_flow",
+      "query": "operating cash flow",
+      "source_ids": [
+        "e9c2d7fdd088e151ccb6c8ad3d95587b2b014b10f2c9731508d23ce07fde4de3:149:0"
+      ],
+      "pages": [
+        149
+      ],
+      "method": "D_Scoped_Hybrid_Reranker",
+      "source_rank": 3,
+      "page_rank": 1,
+      "hit_at_1": 0,
+      "hit_at_5": 1,
+      "reciprocal_rank": 0.3333333333333333,
+      "page_hit_at_5": 1,
+      "latency_seconds": 0.5262882079987321,
+      "retrieved_source_ids": [
+        "e9c2d7fdd088e151ccb6c8ad3d95587b2b014b10f2c9731508d23ce07fde4de3:149:2",
+        "e9c2d7fdd088e151ccb6c8ad3d95587b2b014b10f2c9731508d23ce07fde4de3:149:1",
+        "e9c2d7fdd088e151ccb6c8ad3d95587b2b014b10f2c9731508d23ce07fde4de3:149:0",
+        "e9c2d7fdd088e151ccb6c8ad3d95587b2b014b10f2c9731508d23ce07fde4de3:145:2",
+        "e9c2d7fdd088e151ccb6c8ad3d95587b2b014b10f2c9731508d23ce07fde4de3:145:1"
+      ]
+    },
+    {
+      "company": "002594",
+      "company_name": "BYD",
+      "year": 2024,
+      "metric": "inventory",
+      "query": "inventory",
+      "source_ids": [
+        "e9c2d7fdd088e151ccb6c8ad3d95587b2b014b10f2c9731508d23ce07fde4de3:142:0"
+      ],
+      "pages": [
+        142
+      ],
+      "method": "D_Scoped_Hybrid_Reranker",
+      "source_rank": null,
+      "page_rank": 2,
+      "hit_at_1": 0,
+      "hit_at_5": 0,
+      "reciprocal_rank": 0,
+      "page_hit_at_5": 1,
+      "latency_seconds": 0.5204913330017007,
+      "retrieved_source_ids": [
+        "e9c2d7fdd088e151ccb6c8ad3d95587b2b014b10f2c9731508d23ce07fde4de3:145:3",
+        "e9c2d7fdd088e151ccb6c8ad3d95587b2b014b10f2c9731508d23ce07fde4de3:142:1",
+        "e9c2d7fdd088e151ccb6c8ad3d95587b2b014b10f2c9731508d23ce07fde4de3:142:2",
+        "e9c2d7fdd088e151ccb6c8ad3d95587b2b014b10f2c9731508d23ce07fde4de3:142:3",
+        "e9c2d7fdd088e151ccb6c8ad3d95587b2b014b10f2c9731508d23ce07fde4de3:149:1"
+      ]
+    },
+    {
+      "company": "002594",
+      "company_name": "BYD",
+      "year": 2025,
+      "metric": "revenue",
+      "query": "revenue",
+      "source_ids": [
+        "710d8b2e08e37ba521f1c4071d2c3e2369d3cadabc21a45073215d9f72138b0b:126:0"
+      ],
+      "pages": [
+        126
+      ],
+      "method": "D_Scoped_Hybrid_Reranker",
+      "source_rank": 4,
+      "page_rank": 1,
+      "hit_at_1": 0,
+      "hit_at_5": 1,
+      "reciprocal_rank": 0.25,
+      "page_hit_at_5": 1,
+      "latency_seconds": 0.5105512500012992,
+      "retrieved_source_ids": [
+        "710d8b2e08e37ba521f1c4071d2c3e2369d3cadabc21a45073215d9f72138b0b:126:1",
+        "710d8b2e08e37ba521f1c4071d2c3e2369d3cadabc21a45073215d9f72138b0b:126:2",
+        "710d8b2e08e37ba521f1c4071d2c3e2369d3cadabc21a45073215d9f72138b0b:130:1",
+        "710d8b2e08e37ba521f1c4071d2c3e2369d3cadabc21a45073215d9f72138b0b:126:0",
+        "710d8b2e08e37ba521f1c4071d2c3e2369d3cadabc21a45073215d9f72138b0b:130:2"
+      ]
+    },
+    {
+      "company": "002594",
+      "company_name": "BYD",
+      "year": 2025,
+      "metric": "operating_cash_flow",
+      "query": "operating cash flow",
+      "source_ids": [
+        "710d8b2e08e37ba521f1c4071d2c3e2369d3cadabc21a45073215d9f72138b0b:130:0"
+      ],
+      "pages": [
+        130
+      ],
+      "method": "D_Scoped_Hybrid_Reranker",
+      "source_rank": 3,
+      "page_rank": 1,
+      "hit_at_1": 0,
+      "hit_at_5": 1,
+      "reciprocal_rank": 0.3333333333333333,
+      "page_hit_at_5": 1,
+      "latency_seconds": 0.5069832079971093,
+      "retrieved_source_ids": [
+        "710d8b2e08e37ba521f1c4071d2c3e2369d3cadabc21a45073215d9f72138b0b:130:2",
+        "710d8b2e08e37ba521f1c4071d2c3e2369d3cadabc21a45073215d9f72138b0b:130:1",
+        "710d8b2e08e37ba521f1c4071d2c3e2369d3cadabc21a45073215d9f72138b0b:130:0",
+        "710d8b2e08e37ba521f1c4071d2c3e2369d3cadabc21a45073215d9f72138b0b:126:1",
+        "710d8b2e08e37ba521f1c4071d2c3e2369d3cadabc21a45073215d9f72138b0b:126:2"
+      ]
+    },
+    {
+      "company": "002594",
+      "company_name": "BYD",
+      "year": 2025,
+      "metric": "inventory",
+      "query": "inventory",
+      "source_ids": [
+        "710d8b2e08e37ba521f1c4071d2c3e2369d3cadabc21a45073215d9f72138b0b:123:0"
+      ],
+      "pages": [
+        123
+      ],
+      "method": "D_Scoped_Hybrid_Reranker",
+      "source_rank": null,
+      "page_rank": 1,
+      "hit_at_1": 0,
+      "hit_at_5": 0,
+      "reciprocal_rank": 0,
+      "page_hit_at_5": 1,
+      "latency_seconds": 0.5033272500004387,
+      "retrieved_source_ids": [
+        "710d8b2e08e37ba521f1c4071d2c3e2369d3cadabc21a45073215d9f72138b0b:123:2",
+        "710d8b2e08e37ba521f1c4071d2c3e2369d3cadabc21a45073215d9f72138b0b:123:1",
+        "710d8b2e08e37ba521f1c4071d2c3e2369d3cadabc21a45073215d9f72138b0b:123:3",
+        "710d8b2e08e37ba521f1c4071d2c3e2369d3cadabc21a45073215d9f72138b0b:130:1",
+        "710d8b2e08e37ba521f1c4071d2c3e2369d3cadabc21a45073215d9f72138b0b:126:2"
+      ]
+    }
+  ],
+  "warmup_results": [
+    {
+      "method": "C_Scoped_Hybrid",
+      "company": "000333",
+      "year": 2023,
+      "seconds": 2.120287958001427
+    },
+    {
+      "method": "C_Scoped_Hybrid",
+      "company": "000333",
+      "year": 2024,
+      "seconds": 0.01967687500291504
+    },
+    {
+      "method": "C_Scoped_Hybrid",
+      "company": "000333",
+      "year": 2025,
+      "seconds": 0.01868020799884107
+    },
+    {
+      "method": "C_Scoped_Hybrid",
+      "company": "000651",
+      "year": 2023,
+      "seconds": 0.019316165999043733
+    },
+    {
+      "method": "C_Scoped_Hybrid",
+      "company": "000651",
+      "year": 2024,
+      "seconds": 0.018514499999582767
+    },
+    {
+      "method": "C_Scoped_Hybrid",
+      "company": "000651",
+      "year": 2025,
+      "seconds": 0.01873275000252761
+    },
+    {
+      "method": "C_Scoped_Hybrid",
+      "company": "002594",
+      "year": 2023,
+      "seconds": 0.014070625002204906
+    },
+    {
+      "method": "C_Scoped_Hybrid",
+      "company": "002594",
+      "year": 2024,
+      "seconds": 0.015289000002667308
+    },
+    {
+      "method": "C_Scoped_Hybrid",
+      "company": "002594",
+      "year": 2025,
+      "seconds": 0.01475462500093272
+    },
+    {
+      "method": "D_Scoped_Hybrid_Reranker",
+      "company": "000333",
+      "year": 2023,
+      "seconds": 1.1765392080051242
+    },
+    {
+      "method": "D_Scoped_Hybrid_Reranker",
+      "company": "000333",
+      "year": 2024,
+      "seconds": 0.9264908749973984
+    },
+    {
+      "method": "D_Scoped_Hybrid_Reranker",
+      "company": "000333",
+      "year": 2025,
+      "seconds": 1.1491502080025384
+    },
+    {
+      "method": "D_Scoped_Hybrid_Reranker",
+      "company": "000651",
+      "year": 2023,
+      "seconds": 1.2557358339981874
+    },
+    {
+      "method": "D_Scoped_Hybrid_Reranker",
+      "company": "000651",
+      "year": 2024,
+      "seconds": 1.301506124997104
+    },
+    {
+      "method": "D_Scoped_Hybrid_Reranker",
+      "company": "000651",
+      "year": 2025,
+      "seconds": 1.5616885839990573
+    },
+    {
+      "method": "D_Scoped_Hybrid_Reranker",
+      "company": "002594",
+      "year": 2023,
+      "seconds": 0.48709170799702406
+    },
+    {
+      "method": "D_Scoped_Hybrid_Reranker",
+      "company": "002594",
+      "year": 2024,
+      "seconds": 0.5144497500004945
+    },
+    {
+      "method": "D_Scoped_Hybrid_Reranker",
+      "company": "002594",
+      "year": 2025,
+      "seconds": 0.5172666250000475
+    }
+  ]
+}

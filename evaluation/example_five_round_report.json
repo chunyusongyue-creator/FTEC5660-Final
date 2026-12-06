@@ -1,0 +1,788 @@
+{
+  "version": 1,
+  "company": "000333",
+  "company_name": "美的集团 Midea",
+  "year": 2025,
+  "as_of_date": "2026-12-03",
+  "mode": "offline",
+  "status": "PENDING_HUMAN_REVIEW",
+  "challenge": "",
+  "screening": {
+    "company": "000333",
+    "company_name": "美的集团 Midea",
+    "year": 2025,
+    "as_of_date": "2026-12-03",
+    "filing": {
+      "id": "16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6",
+      "company": "000333",
+      "year": 2025,
+      "kind": "annual",
+      "published_at": "2026-03-31",
+      "sha256": "16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6",
+      "path": "data/raw/000333_2025_annual.pdf"
+    },
+    "rules": [
+      {
+        "rule": "revenue_cashflow",
+        "label": "营业收入与经营现金流增长背离",
+        "status": "REVIEW_REQUIRED",
+        "gap": 0.23950866,
+        "threshold": 0.2,
+        "formula": "growth(revenue) - growth(operating_cash_flow)",
+        "growth": {
+          "revenue": 0.12109095,
+          "operating_cash_flow": -0.11841771
+        },
+        "inputs": [
+          {
+            "id": 50,
+            "filing_id": "16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6",
+            "source_id": "16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6:135:0",
+            "metric": "revenue",
+            "year": 2024,
+            "scope": "consolidated",
+            "raw_value": 407149600.0,
+            "unit": "CNY_thousand",
+            "value": 407149600000.0,
+            "page": 135,
+            "published_at": "2026-03-31",
+            "report_year": 2025
+          },
+          {
+            "id": 49,
+            "filing_id": "16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6",
+            "source_id": "16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6:135:0",
+            "metric": "revenue",
+            "year": 2025,
+            "scope": "consolidated",
+            "raw_value": 456451731.0,
+            "unit": "CNY_thousand",
+            "value": 456451731000.0,
+            "page": 135,
+            "published_at": "2026-03-31",
+            "report_year": 2025
+          },
+          {
+            "id": 56,
+            "filing_id": "16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6",
+            "source_id": "16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6:137:1",
+            "metric": "operating_cash_flow",
+            "year": 2024,
+            "scope": "consolidated",
+            "raw_value": 60511572.0,
+            "unit": "CNY_thousand",
+            "value": 60511572000.0,
+            "page": 137,
+            "published_at": "2026-03-31",
+            "report_year": 2025
+          },
+          {
+            "id": 55,
+            "filing_id": "16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6",
+            "source_id": "16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6:137:1",
+            "metric": "operating_cash_flow",
+            "year": 2025,
+            "scope": "consolidated",
+            "raw_value": 53345930.0,
+            "unit": "CNY_thousand",
+            "value": 53345930000.0,
+            "page": 137,
+            "published_at": "2026-03-31",
+            "report_year": 2025
+          }
+        ],
+        "scope": "consolidated",
+        "financial_value_status": "EXTRACTED_NOT_MANUALLY_VERIFIED"
+      },
+      {
+        "rule": "receivables_revenue",
+        "label": "应收账款增长超过营收",
+        "status": "PASS",
+        "gap": 0.00883241,
+        "threshold": 0.2,
+        "formula": "growth(accounts_receivable) - growth(revenue)",
+        "growth": {
+          "accounts_receivable": 0.12992336,
+          "revenue": 0.12109095
+        },
+        "inputs": [
+          {
+            "id": 44,
+            "filing_id": "16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6",
+            "source_id": "16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6:132:0",
+            "metric": "accounts_receivable",
+            "year": 2024,
+            "scope": "consolidated",
+            "raw_value": 35798974.0,
+            "unit": "CNY_thousand",
+            "value": 35798974000.0,
+            "page": 132,
+            "published_at": "2026-03-31",
+            "report_year": 2025
+          },
+          {
+            "id": 43,
+            "filing_id": "16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6",
+            "source_id": "16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6:132:0",
+            "metric": "accounts_receivable",
+            "year": 2025,
+            "scope": "consolidated",
+            "raw_value": 40450097.0,
+            "unit": "CNY_thousand",
+            "value": 40450097000.0,
+            "page": 132,
+            "published_at": "2026-03-31",
+            "report_year": 2025
+          },
+          {
+            "id": 50,
+            "filing_id": "16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6",
+            "source_id": "16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6:135:0",
+            "metric": "revenue",
+            "year": 2024,
+            "scope": "consolidated",
+            "raw_value": 407149600.0,
+            "unit": "CNY_thousand",
+            "value": 407149600000.0,
+            "page": 135,
+            "published_at": "2026-03-31",
+            "report_year": 2025
+          },
+          {
+            "id": 49,
+            "filing_id": "16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6",
+            "source_id": "16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6:135:0",
+            "metric": "revenue",
+            "year": 2025,
+            "scope": "consolidated",
+            "raw_value": 456451731.0,
+            "unit": "CNY_thousand",
+            "value": 456451731000.0,
+            "page": 135,
+            "published_at": "2026-03-31",
+            "report_year": 2025
+          }
+        ],
+        "scope": "consolidated",
+        "financial_value_status": "EXTRACTED_NOT_MANUALLY_VERIFIED"
+      },
+      {
+        "rule": "inventory_revenue",
+        "label": "存货增长超过营收",
+        "status": "PASS",
+        "gap": -0.10073,
+        "threshold": 0.2,
+        "formula": "growth(inventory) - growth(revenue)",
+        "growth": {
+          "inventory": 0.02036095,
+          "revenue": 0.12109095
+        },
+        "inputs": [
+          {
+            "id": 46,
+            "filing_id": "16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6",
+            "source_id": "16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6:132:1",
+            "metric": "inventory",
+            "year": 2024,
+            "scope": "consolidated",
+            "raw_value": 63339188.0,
+            "unit": "CNY_thousand",
+            "value": 63339188000.0,
+            "page": 132,
+            "published_at": "2026-03-31",
+            "report_year": 2025
+          },
+          {
+            "id": 45,
+            "filing_id": "16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6",
+            "source_id": "16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6:132:1",
+            "metric": "inventory",
+            "year": 2025,
+            "scope": "consolidated",
+            "raw_value": 64628834.0,
+            "unit": "CNY_thousand",
+            "value": 64628834000.0,
+            "page": 132,
+            "published_at": "2026-03-31",
+            "report_year": 2025
+          },
+          {
+            "id": 50,
+            "filing_id": "16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6",
+            "source_id": "16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6:135:0",
+            "metric": "revenue",
+            "year": 2024,
+            "scope": "consolidated",
+            "raw_value": 407149600.0,
+            "unit": "CNY_thousand",
+            "value": 407149600000.0,
+            "page": 135,
+            "published_at": "2026-03-31",
+            "report_year": 2025
+          },
+          {
+            "id": 49,
+            "filing_id": "16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6",
+            "source_id": "16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6:135:0",
+            "metric": "revenue",
+            "year": 2025,
+            "scope": "consolidated",
+            "raw_value": 456451731.0,
+            "unit": "CNY_thousand",
+            "value": 456451731000.0,
+            "page": 135,
+            "published_at": "2026-03-31",
+            "report_year": 2025
+          }
+        ],
+        "scope": "consolidated",
+        "financial_value_status": "EXTRACTED_NOT_MANUALLY_VERIFIED"
+      }
+    ],
+    "growth": {
+      "revenue": 0.12109095,
+      "operating_cash_flow": -0.11841771,
+      "accounts_receivable": 0.12992336,
+      "inventory": 0.02036095,
+      "cost_of_sales": 0.12151677,
+      "net_profit": 0.14869443,
+      "total_assets": 0.00734657
+    },
+    "ratios": {
+      "cash_to_revenue": 0.11687091,
+      "receivables_to_revenue": 0.08861856,
+      "inventory_turnover": 5.25114826,
+      "inventory_days": 69.50860687,
+      "net_margin": 0.09753539
+    },
+    "values": {
+      "revenue": 456451731000.0,
+      "operating_cash_flow": 53345930000.0,
+      "accounts_receivable": 40450097000.0,
+      "inventory": 64628834000.0,
+      "cost_of_sales": 335989528000.0,
+      "net_profit": 44520196000.0,
+      "total_assets": 608791766000.0
+    },
+    "facts": [
+      {
+        "id": 43,
+        "filing_id": "16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6",
+        "source_id": "16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6:132:0",
+        "metric": "accounts_receivable",
+        "year": 2025,
+        "scope": "consolidated",
+        "raw_value": 40450097.0,
+        "unit": "CNY_thousand",
+        "value": 40450097000.0,
+        "page": 132,
+        "published_at": "2026-03-31",
+        "report_year": 2025
+      },
+      {
+        "id": 51,
+        "filing_id": "16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6",
+        "source_id": "16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6:135:0",
+        "metric": "cost_of_sales",
+        "year": 2025,
+        "scope": "consolidated",
+        "raw_value": 335989528.0,
+        "unit": "CNY_thousand",
+        "value": 335989528000.0,
+        "page": 135,
+        "published_at": "2026-03-31",
+        "report_year": 2025
+      },
+      {
+        "id": 45,
+        "filing_id": "16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6",
+        "source_id": "16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6:132:1",
+        "metric": "inventory",
+        "year": 2025,
+        "scope": "consolidated",
+        "raw_value": 64628834.0,
+        "unit": "CNY_thousand",
+        "value": 64628834000.0,
+        "page": 132,
+        "published_at": "2026-03-31",
+        "report_year": 2025
+      },
+      {
+        "id": 53,
+        "filing_id": "16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6",
+        "source_id": "16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6:135:2",
+        "metric": "net_profit",
+        "year": 2025,
+        "scope": "consolidated",
+        "raw_value": 44520196.0,
+        "unit": "CNY_thousand",
+        "value": 44520196000.0,
+        "page": 135,
+        "published_at": "2026-03-31",
+        "report_year": 2025
+      },
+      {
+        "id": 55,
+        "filing_id": "16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6",
+        "source_id": "16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6:137:1",
+        "metric": "operating_cash_flow",
+        "year": 2025,
+        "scope": "consolidated",
+        "raw_value": 53345930.0,
+        "unit": "CNY_thousand",
+        "value": 53345930000.0,
+        "page": 137,
+        "published_at": "2026-03-31",
+        "report_year": 2025
+      },
+      {
+        "id": 49,
+        "filing_id": "16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6",
+        "source_id": "16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6:135:0",
+        "metric": "revenue",
+        "year": 2025,
+        "scope": "consolidated",
+        "raw_value": 456451731.0,
+        "unit": "CNY_thousand",
+        "value": 456451731000.0,
+        "page": 135,
+        "published_at": "2026-03-31",
+        "report_year": 2025
+      },
+      {
+        "id": 47,
+        "filing_id": "16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6",
+        "source_id": "16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6:132:2",
+        "metric": "total_assets",
+        "year": 2025,
+        "scope": "consolidated",
+        "raw_value": 608791766.0,
+        "unit": "CNY_thousand",
+        "value": 608791766000.0,
+        "page": 132,
+        "published_at": "2026-03-31",
+        "report_year": 2025
+      },
+      {
+        "id": 44,
+        "filing_id": "16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6",
+        "source_id": "16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6:132:0",
+        "metric": "accounts_receivable",
+        "year": 2024,
+        "scope": "consolidated",
+        "raw_value": 35798974.0,
+        "unit": "CNY_thousand",
+        "value": 35798974000.0,
+        "page": 132,
+        "published_at": "2026-03-31",
+        "report_year": 2025
+      },
+      {
+        "id": 52,
+        "filing_id": "16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6",
+        "source_id": "16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6:135:0",
+        "metric": "cost_of_sales",
+        "year": 2024,
+        "scope": "consolidated",
+        "raw_value": 299584935.0,
+        "unit": "CNY_thousand",
+        "value": 299584935000.0,
+        "page": 135,
+        "published_at": "2026-03-31",
+        "report_year": 2025
+      },
+      {
+        "id": 46,
+        "filing_id": "16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6",
+        "source_id": "16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6:132:1",
+        "metric": "inventory",
+        "year": 2024,
+        "scope": "consolidated",
+        "raw_value": 63339188.0,
+        "unit": "CNY_thousand",
+        "value": 63339188000.0,
+        "page": 132,
+        "published_at": "2026-03-31",
+        "report_year": 2025
+      },
+      {
+        "id": 54,
+        "filing_id": "16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6",
+        "source_id": "16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6:135:2",
+        "metric": "net_profit",
+        "year": 2024,
+        "scope": "consolidated",
+        "raw_value": 38757214.0,
+        "unit": "CNY_thousand",
+        "value": 38757214000.0,
+        "page": 135,
+        "published_at": "2026-03-31",
+        "report_year": 2025
+      },
+      {
+        "id": 56,
+        "filing_id": "16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6",
+        "source_id": "16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6:137:1",
+        "metric": "operating_cash_flow",
+        "year": 2024,
+        "scope": "consolidated",
+        "raw_value": 60511572.0,
+        "unit": "CNY_thousand",
+        "value": 60511572000.0,
+        "page": 137,
+        "published_at": "2026-03-31",
+        "report_year": 2025
+      },
+      {
+        "id": 50,
+        "filing_id": "16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6",
+        "source_id": "16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6:135:0",
+        "metric": "revenue",
+        "year": 2024,
+        "scope": "consolidated",
+        "raw_value": 407149600.0,
+        "unit": "CNY_thousand",
+        "value": 407149600000.0,
+        "page": 135,
+        "published_at": "2026-03-31",
+        "report_year": 2025
+      },
+      {
+        "id": 48,
+        "filing_id": "16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6",
+        "source_id": "16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6:132:2",
+        "metric": "total_assets",
+        "year": 2024,
+        "scope": "consolidated",
+        "raw_value": 604351853.0,
+        "unit": "CNY_thousand",
+        "value": 604351853000.0,
+        "page": 132,
+        "published_at": "2026-03-31",
+        "report_year": 2025
+      }
+    ],
+    "missing_fields": [],
+    "data_quality_note": "Financial figures are derived from Member 1 extraction; PDF value accuracy has not been independently audited."
+  },
+  "candidates": [
+    {
+      "claim_id": "c6fcbfc207d1e014",
+      "rule": "revenue_cashflow",
+      "title": "营业收入与经营现金流增长背离",
+      "candidate_type": "RULE_ALERT",
+      "triggered": true,
+      "inputs": [
+        {
+          "id": 50,
+          "filing_id": "16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6",
+          "source_id": "16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6:135:0",
+          "metric": "revenue",
+          "year": 2024,
+          "scope": "consolidated",
+          "raw_value": 407149600.0,
+          "unit": "CNY_thousand",
+          "value": 407149600000.0,
+          "page": 135,
+          "published_at": "2026-03-31",
+          "report_year": 2025
+        },
+        {
+          "id": 49,
+          "filing_id": "16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6",
+          "source_id": "16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6:135:0",
+          "metric": "revenue",
+          "year": 2025,
+          "scope": "consolidated",
+          "raw_value": 456451731.0,
+          "unit": "CNY_thousand",
+          "value": 456451731000.0,
+          "page": 135,
+          "published_at": "2026-03-31",
+          "report_year": 2025
+        },
+        {
+          "id": 56,
+          "filing_id": "16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6",
+          "source_id": "16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6:137:1",
+          "metric": "operating_cash_flow",
+          "year": 2024,
+          "scope": "consolidated",
+          "raw_value": 60511572.0,
+          "unit": "CNY_thousand",
+          "value": 60511572000.0,
+          "page": 137,
+          "published_at": "2026-03-31",
+          "report_year": 2025
+        },
+        {
+          "id": 55,
+          "filing_id": "16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6",
+          "source_id": "16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6:137:1",
+          "metric": "operating_cash_flow",
+          "year": 2025,
+          "scope": "consolidated",
+          "raw_value": 53345930.0,
+          "unit": "CNY_thousand",
+          "value": 53345930000.0,
+          "page": 137,
+          "published_at": "2026-03-31",
+          "report_year": 2025
+        }
+      ],
+      "formula": "growth(revenue) - growth(operating_cash_flow)",
+      "difference": 0.23950866,
+      "threshold": 0.2
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "c6fcbfc207d1e014",
+      "rule": "revenue_cashflow",
+      "title": "营业收入与经营现金流增长背离",
+      "candidate_type": "RULE_ALERT",
+      "verification_status": "SUPPORTED",
+      "explanation_status": "INSUFFICIENT",
+      "finding": "Numeric screening difference independently verified; no fraud/causal conclusion.",
+      "calculation": {
+        "formula": "growth(revenue) - growth(operating_cash_flow)",
+        "growth": {
+          "revenue": 0.12109095,
+          "operating_cash_flow": -0.11841771
+        },
+        "difference": 0.23950866,
+        "threshold": 0.2
+      },
+      "supporting_evidence": [
+        {
+          "machine_raw_value_literal_match": true,
+          "source_id": "16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6:135:0",
+          "filing_id": "16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6",
+          "page": 135,
+          "published_at": "2026-03-31",
+          "fact_year": 2024,
+          "metric": "revenue",
+          "raw_value": 407149600.0,
+          "unit": "CNY_thousand",
+          "value_cny": 407149600000.0,
+          "excerpt": "美的集团股份有限公司\n\n2025 年度合并及公司利润表\n(除特别注明外，金额单位为人民币千元)\n\n      项目       附注    2025年度   2024年度   2025年度   2024年度\n                      合并    合并    公司    公司\n\n一、营业总收入                        458,502,407  409,084,266     936,519     946,607\n                             四(48),\n  其中：营业收入         十八(3) 456,451,731  407,149,600     936,519     946,607\n     利息收入           四(49)    2,050,168    1,934,090                  -                  -\n     手续费及佣金收入          "
+        },
+        {
+          "machine_raw_value_literal_match": true,
+          "source_id": "16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6:135:0",
+          "filing_id": "16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6",
+          "page": 135,
+          "published_at": "2026-03-31",
+          "fact_year": 2025,
+          "metric": "revenue",
+          "raw_value": 456451731.0,
+          "unit": "CNY_thousand",
+          "value_cny": 456451731000.0,
+          "excerpt": "美的集团股份有限公司\n\n2025 年度合并及公司利润表\n(除特别注明外，金额单位为人民币千元)\n\n      项目       附注    2025年度   2024年度   2025年度   2024年度\n                      合并    合并    公司    公司\n\n一、营业总收入                        458,502,407  409,084,266     936,519     946,607\n                             四(48),\n  其中：营业收入         十八(3) 456,451,731  407,149,600     936,519     946,607\n     利息收入           四(49)    2,050,168    1,934,090                  -                  -\n     手续费及佣金收入          "
+        },
+        {
+          "machine_raw_value_literal_match": true,
+          "source_id": "16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6:137:1",
+          "filing_id": "16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6",
+          "page": 137,
+          "published_at": "2026-03-31",
+          "fact_year": 2024,
+          "metric": "operating_cash_flow",
+          "raw_value": 60511572.0,
+          "unit": "CNY_thousand",
+          "value_cny": 60511572000.0,
+          "excerpt": "563,018\n    经营活动现金流入小计                            449,542,460  412,775,133     1,047,622     6,563,018\n  购买商品、接受劳务支付的现金                         (281,799,282) (245,627,386)                  -                   -\n  发放贷款和垫款净增加额                                   (1,016,970)                  -                   -                   -\n  吸收存款和同业存放款项净减少额                               (3,234)                  -                   -                   -\n  存放中"
+        },
+        {
+          "machine_raw_value_literal_match": true,
+          "source_id": "16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6:137:1",
+          "filing_id": "16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6",
+          "page": 137,
+          "published_at": "2026-03-31",
+          "fact_year": 2025,
+          "metric": "operating_cash_flow",
+          "raw_value": 53345930.0,
+          "unit": "CNY_thousand",
+          "value_cny": 53345930000.0,
+          "excerpt": "563,018\n    经营活动现金流入小计                            449,542,460  412,775,133     1,047,622     6,563,018\n  购买商品、接受劳务支付的现金                         (281,799,282) (245,627,386)                  -                   -\n  发放贷款和垫款净增加额                                   (1,016,970)                  -                   -                   -\n  吸收存款和同业存放款项净减少额                               (3,234)                  -                   -                   -\n  存放中"
+        }
+      ],
+      "counter_evidence": [],
+      "missing_evidence": [
+        "Independent primary-source explanation of the cause, including accounting basis and management disclosures"
+      ],
+      "scope": "consolidated",
+      "financial_value_status": "EXTRACTED_NOT_MANUALLY_VERIFIED",
+      "counter_evidence_candidates": [
+        {
+          "source_id": "16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6:98:0",
+          "filing_id": "16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6",
+          "page": 98,
+          "excerpt": "                                       美的集团股份有限公司2025 年年度报告全文\n\n\n\n2、公司资产或项目存在盈利预测，且报告期仍处在盈利预测期间，公司就资产或项目达到原盈利预测及\n其原因做出说明\n\n\n□ 适用 √ 不适用\n\n\n3、公司涉及业绩承诺\n\n\n□ 适用 √ 不适用\n\n\n二、控股股东及其他关联方对上市公司的非经营性占用资金情况\n\n\n□ 适用 √ 不适用\n\n公司报告期不存在控股股东及其他关联方对上市公司的非经营性占用资金。\n\n\n三、违规对外担保情况"
+        },
+        {
+          "source_id": "16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6:147:0",
+          "filing_id": "16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6",
+          "page": 147,
+          "excerpt": "   美的集团股份有限公司\n\n     2025 年度财务报表附注\n    (除特别注明外，金额单位为人民币千元)\n\n二  主要会计政策和会计估计(续)\n\n(7)  合并财务报表的编制方法\n\n   编制合并财务报表时，合并范围包括本公司及全部子公司。在本集团未持有\n   超过50%的投票权时，本集团基于法律法规、股东之间的协议、其他股东持\n   有股权离散度、历史决策过程和结果以及与被投资主体的业务协同度等情\n   况，综合评估对被投资主体是否存在实际控制权。\n\n   从取得子公司的实际控制权之"
+        },
+        {
+          "source_id": "b17a9b9b84bca1d2a4e4a3cadc5dd5ba5c85e3f1fd2d758acd3315b5b040ecd9:168:0",
+          "filing_id": "b17a9b9b84bca1d2a4e4a3cadc5dd5ba5c85e3f1fd2d758acd3315b5b040ecd9",
+          "page": 168,
+          "excerpt": "   美的集团股份有限公司\n\n     2024 年度财务报表附注\n    (除特别注明外，金额单位为人民币千元)\n\n二  主要会计政策和会计估计(续)\n\n(7)  合并财务报表的编制方法\n\n   编制合并财务报表时，合并范围包括本公司及全部子公司。在本集团未持有\n   超过50%的投票权时，本集团基于法律法规、股东之间的协议、其他股东持\n   有股权离散度、历史决策过程和结果以及与被投资主体的业务协同度等情\n   况，综合评估对被投资主体是否存在实际控制权。\n\n   从取得子公司的实际控制权之"
+        }
+      ]
+    }
+  ],
+  "reflection_rounds": [
+    {
+      "round": 1,
+      "issues": [],
+      "tool_failures": [],
+      "missing_or_next": "Independent primary-source explanation of the cause, including accounting basis and management disclosures",
+      "self_critique": {
+        "round": 1,
+        "lesson": "Inspect source pages and reporting scope; no causal inference",
+        "invalid_tool_calls": 0,
+        "unresolved_claims": []
+      },
+      "memory_promoted": false,
+      "reason": "Only analyst-approved verified methods may be persisted"
+    },
+    {
+      "round": 2,
+      "issues": [],
+      "tool_failures": [],
+      "missing_or_next": "Independent primary-source explanation of the cause, including accounting basis and management disclosures",
+      "self_critique": {
+        "round": 2,
+        "lesson": "Inspect source pages and reporting scope; no causal inference",
+        "invalid_tool_calls": 0,
+        "unresolved_claims": []
+      },
+      "memory_promoted": false,
+      "reason": "Only analyst-approved verified methods may be persisted"
+    },
+    {
+      "round": 3,
+      "issues": [],
+      "tool_failures": [],
+      "missing_or_next": "Independent primary-source explanation of the cause, including accounting basis and management disclosures",
+      "self_critique": {
+        "round": 3,
+        "lesson": "Inspect source pages and reporting scope; no causal inference",
+        "invalid_tool_calls": 0,
+        "unresolved_claims": []
+      },
+      "memory_promoted": false,
+      "reason": "Only analyst-approved verified methods may be persisted"
+    },
+    {
+      "round": 4,
+      "issues": [],
+      "tool_failures": [],
+      "missing_or_next": "Independent primary-source explanation of the cause, including accounting basis and management disclosures",
+      "self_critique": {
+        "round": 4,
+        "lesson": "Record residual uncertainty and human-review need",
+        "invalid_tool_calls": 0,
+        "unresolved_claims": []
+      },
+      "memory_promoted": false,
+      "reason": "Only analyst-approved verified methods may be persisted"
+    },
+    {
+      "round": 5,
+      "issues": [],
+      "tool_failures": [],
+      "missing_or_next": "Independent primary-source explanation of the cause, including accounting basis and management disclosures",
+      "self_critique": {
+        "round": 5,
+        "lesson": "Record residual uncertainty and human-review need",
+        "invalid_tool_calls": 0,
+        "unresolved_claims": []
+      },
+      "memory_promoted": false,
+      "reason": "Only analyst-approved verified methods may be persisted"
+    }
+  ],
+  "metadata": {
+    "llm_enabled": false,
+    "max_reflection_rounds": 5,
+    "verified_method_memories": 1,
+    "raw_pdf_values_manually_audited": false,
+    "safety": "No trading/fraud recommendation",
+    "graph_backend": "finite_state_sqlite",
+    "rounds_completed": 5,
+    "api_tokens": 0,
+    "api_requests": 0
+  },
+  "evidence_graph": {
+    "nodes": [
+      {
+        "id": "claim:c6fcbfc207d1e014",
+        "type": "claim",
+        "label": "营业收入与经营现金流增长背离",
+        "status": "SUPPORTED"
+      },
+      {
+        "id": "calculation:c6fcbfc207d1e014",
+        "type": "calculation",
+        "label": "growth(revenue) - growth(operating_cash_flow)"
+      },
+      {
+        "id": "unresolved:c6fcbfc207d1e014",
+        "type": "unresolved",
+        "label": "Causal explanation is unverified"
+      },
+      {
+        "id": "source:16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6:135:0",
+        "type": "source",
+        "label": "PDF p.135 · 2026-03-31",
+        "source_id": "16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6:135:0"
+      },
+      {
+        "id": "source:16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6:137:1",
+        "type": "source",
+        "label": "PDF p.137 · 2026-03-31",
+        "source_id": "16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6:137:1"
+      }
+    ],
+    "edges": [
+      {
+        "from": "claim:c6fcbfc207d1e014",
+        "to": "calculation:c6fcbfc207d1e014",
+        "relation": "RECALCULATED_BY"
+      },
+      {
+        "from": "claim:c6fcbfc207d1e014",
+        "to": "unresolved:c6fcbfc207d1e014",
+        "relation": "REQUIRES_EVIDENCE"
+      },
+      {
+        "from": "claim:c6fcbfc207d1e014",
+        "to": "source:16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6:135:0",
+        "relation": "SUPPORTED_BY_PRIMARY_SOURCE"
+      },
+      {
+        "from": "claim:c6fcbfc207d1e014",
+        "to": "source:16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6:135:0",
+        "relation": "SUPPORTED_BY_PRIMARY_SOURCE"
+      },
+      {
+        "from": "claim:c6fcbfc207d1e014",
+        "to": "source:16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6:137:1",
+        "relation": "SUPPORTED_BY_PRIMARY_SOURCE"
+      },
+      {
+        "from": "claim:c6fcbfc207d1e014",
+        "to": "source:16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6:137:1",
+        "relation": "SUPPORTED_BY_PRIMARY_SOURCE"
+      }
+    ]
+  },
+  "summary": "1 abnormality/disclosure candidates; each numeric conclusion has independent verification, but causal explanations require manual evidence review.",
+  "is_static_example": true,
+  "example_note": "Generated by actual deterministic code; cannot be loaded by run_id until you execute a new investigation. Does not imply DeepSeek API run."
+}

@@ -1,0 +1,3 @@
+# Optional native LangGraph finite-state graph, SQLite checkpointer (not needed for offline app)
+langgraph>=1.0,<2
+langgraph-checkpoint-sqlite>=3.0.1

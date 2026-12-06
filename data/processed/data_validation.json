@@ -1,0 +1,153 @@
+{
+  "database": "data/processed/research.db",
+  "integrity": "ok",
+  "counts": {
+    "filings": 9,
+    "chunks": 5868,
+    "facts": 126
+  },
+  "metrics": [
+    "accounts_receivable",
+    "cost_of_sales",
+    "inventory",
+    "net_profit",
+    "operating_cash_flow",
+    "revenue",
+    "total_assets"
+  ],
+  "units": {
+    "CNY_thousand": 84,
+    "CNY": 42
+  },
+  "coverage": [
+    {
+      "company": "000333",
+      "filing_year": 2023,
+      "fact_year": 2022,
+      "scope": "consolidated",
+      "metrics": 7
+    },
+    {
+      "company": "000333",
+      "filing_year": 2023,
+      "fact_year": 2023,
+      "scope": "consolidated",
+      "metrics": 7
+    },
+    {
+      "company": "000333",
+      "filing_year": 2024,
+      "fact_year": 2023,
+      "scope": "consolidated",
+      "metrics": 7
+    },
+    {
+      "company": "000333",
+      "filing_year": 2024,
+      "fact_year": 2024,
+      "scope": "consolidated",
+      "metrics": 7
+    },
+    {
+      "company": "000333",
+      "filing_year": 2025,
+      "fact_year": 2024,
+      "scope": "consolidated",
+      "metrics": 7
+    },
+    {
+      "company": "000333",
+      "filing_year": 2025,
+      "fact_year": 2025,
+      "scope": "consolidated",
+      "metrics": 7
+    },
+    {
+      "company": "000651",
+      "filing_year": 2023,
+      "fact_year": 2022,
+      "scope": "consolidated",
+      "metrics": 7
+    },
+    {
+      "company": "000651",
+      "filing_year": 2023,
+      "fact_year": 2023,
+      "scope": "consolidated",
+      "metrics": 7
+    },
+    {
+      "company": "000651",
+      "filing_year": 2024,
+      "fact_year": 2023,
+      "scope": "consolidated",
+      "metrics": 7
+    },
+    {
+      "company": "000651",
+      "filing_year": 2024,
+      "fact_year": 2024,
+      "scope": "consolidated",
+      "metrics": 7
+    },
+    {
+      "company": "000651",
+      "filing_year": 2025,
+      "fact_year": 2024,
+      "scope": "consolidated",
+      "metrics": 7
+    },
+    {
+      "company": "000651",
+      "filing_year": 2025,
+      "fact_year": 2025,
+      "scope": "consolidated",
+      "metrics": 7
+    },
+    {
+      "company": "002594",
+      "filing_year": 2023,
+      "fact_year": 2022,
+      "scope": "consolidated",
+      "metrics": 7
+    },
+    {
+      "company": "002594",
+      "filing_year": 2023,
+      "fact_year": 2023,
+      "scope": "consolidated",
+      "metrics": 7
+    },
+    {
+      "company": "002594",
+      "filing_year": 2024,
+      "fact_year": 2023,
+      "scope": "consolidated",
+      "metrics": 7
+    },
+    {
+      "company": "002594",
+      "filing_year": 2024,
+      "fact_year": 2024,
+      "scope": "consolidated",
+      "metrics": 7
+    },
+    {
+      "company": "002594",
+      "filing_year": 2025,
+      "fact_year": 2024,
+      "scope": "consolidated",
+      "metrics": 7
+    },
+    {
+      "company": "002594",
+      "filing_year": 2025,
+      "fact_year": 2025,
+      "scope": "consolidated",
+      "metrics": 7
+    }
+  ],
+  "errors": 0,
+  "warnings": 0,
+  "issues": []
+}

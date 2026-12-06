@@ -1,0 +1,13 @@
+{
+  "as_of_date": "2026-12-03",
+  "real_case_company_years": 9,
+  "rule_evaluations": 27,
+  "review_required": 6,
+  "insufficient": 0,
+  "source_links_present": 108,
+  "duration_seconds": 0.008,
+  "precision": null,
+  "recall": null,
+  "f1": null,
+  "reason": "No independently human-labelled anomaly explanations or ground-truth causes; no invented scores."
+}

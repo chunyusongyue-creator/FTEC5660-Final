@@ -1,0 +1,16 @@
+# Additional project app dependencies, alongside member-1 requirements.txt
+fastapi>=0.115,<1
+uvicorn>=0.30,<1
+jinja2>=3.1,<4
+python-multipart>=0.0.9,<1
+openai>=1.50,<3
+pydantic>=2.7,<3
+python-dotenv>=1.0,<2
+pytest>=8,<10
+httpx>=0.27,<1
+PyMuPDF>=1.24,<2
+openpyxl>=3.1,<4
+
+# Member-1 retrieval tools (also needed for historical PIT tests)
+jieba==0.42.1
+rank-bm25==0.2.2

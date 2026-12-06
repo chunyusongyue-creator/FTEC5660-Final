@@ -1,0 +1,402 @@
+{
+  "generated_at": "2026-12-03T11:17:14+00:00",
+  "environment": {
+    "python": "3.12.10",
+    "data_db": "C:\\Users\\Lenovo\\Desktop\\AlphaResearch-AI\\data\\processed\\research.db",
+    "as_of_date": "2026-12-03",
+    "company": "000333",
+    "mode": "offline (deterministic); zero paid model calls"
+  },
+  "experiment_a_memory_retrieval": {
+    "label_source": "fixture-derived gold labels (NOT expert annotation)",
+    "corpus_facts": 6,
+    "queries": 7,
+    "fts_available": true,
+    "fts_tokenizer": "trigram",
+    "semantic_reranking": "not measured: no embedding stack or paid model used",
+    "modes": {
+      "keyword_only": {
+        "precision_at_k": 0.8571,
+        "recall_at_k": 1.0,
+        "mrr": 1.0,
+        "incorrect_reuse_rate": 0.0,
+        "median_latency_ms": 3.92,
+        "mean_returned": 1.43,
+        "semantic_model_calls": 0,
+        "queries": [
+          {
+            "query": "营业成本 2023 经重列",
+            "metric_filter": null,
+            "rank": 1
+          },
+          {
+            "query": "cost of sales 2023 as originally reported",
+            "metric_filter": null,
+            "rank": 1
+          },
+          {
+            "query": "营业收入 2025",
+            "metric_filter": "revenue",
+            "rank": 1
+          },
+          {
+            "query": "operating cash flow 2025",
+            "metric_filter": "operating_cash_flow",
+            "rank": 1
+          },
+          {
+            "query": "应收账款 2025",
+            "metric_filter": "accounts_receivable",
+            "rank": 1
+          },
+          {
+            "query": "inventory 2024",
+            "metric_filter": "inventory",
+            "rank": 1
+          },
+          {
+            "query": "COGS",
+            "metric_filter": null,
+            "rank": 1
+          }
+        ]
+      },
+      "exact_keyword_bm25": {
+        "precision_at_k": 0.8571,
+        "recall_at_k": 1.0,
+        "mrr": 1.0,
+        "incorrect_reuse_rate": 0.0,
+        "median_latency_ms": 10.17,
+        "mean_returned": 1.43,
+        "semantic_model_calls": 0,
+        "queries": [
+          {
+            "query": "营业成本 2023 经重列",
+            "metric_filter": null,
+            "rank": 1
+          },
+          {
+            "query": "cost of sales 2023 as originally reported",
+            "metric_filter": null,
+            "rank": 1
+          },
+          {
+            "query": "营业收入 2025",
+            "metric_filter": "revenue",
+            "rank": 1
+          },
+          {
+            "query": "operating cash flow 2025",
+            "metric_filter": "operating_cash_flow",
+            "rank": 1
+          },
+          {
+            "query": "应收账款 2025",
+            "metric_filter": "accounts_receivable",
+            "rank": 1
+          },
+          {
+            "query": "inventory 2024",
+            "metric_filter": "inventory",
+            "rank": 1
+          },
+          {
+            "query": "COGS",
+            "metric_filter": null,
+            "rank": 1
+          }
+        ]
+      },
+      "hybrid_plus_semantic_hook_no_model": {
+        "precision_at_k": 0.8571,
+        "recall_at_k": 1.0,
+        "mrr": 1.0,
+        "incorrect_reuse_rate": 0.0,
+        "median_latency_ms": 8.05,
+        "mean_returned": 1.43,
+        "semantic_model_calls": 0,
+        "queries": [
+          {
+            "query": "营业成本 2023 经重列",
+            "metric_filter": null,
+            "rank": 1
+          },
+          {
+            "query": "cost of sales 2023 as originally reported",
+            "metric_filter": null,
+            "rank": 1
+          },
+          {
+            "query": "营业收入 2025",
+            "metric_filter": "revenue",
+            "rank": 1
+          },
+          {
+            "query": "operating cash flow 2025",
+            "metric_filter": "operating_cash_flow",
+            "rank": 1
+          },
+          {
+            "query": "应收账款 2025",
+            "metric_filter": "accounts_receivable",
+            "rank": 1
+          },
+          {
+            "query": "inventory 2024",
+            "metric_filter": "inventory",
+            "rank": 1
+          },
+          {
+            "query": "COGS",
+            "metric_filter": null,
+            "rank": 1
+          }
+        ]
+      }
+    },
+    "caveat": "The six-fact evaluation corpus is small and unambiguous, so the three modes rank identically; the ablation is not discriminative at this size. BM25 and the semantic hook add measurable latency without changing ranks here.",
+    "wall_clock_ms": 421.0
+  },
+  "experiment_b_knowledge_reuse": {
+    "without_memory": {
+      "status": "PENDING_HUMAN_REVIEW",
+      "rounds_completed": 2,
+      "tool_calls": 7,
+      "duplicate_tool_calls": 1,
+      "cache_hits": 1,
+      "api_calls": 0,
+      "api_tokens": 0,
+      "wiki_reused_claims": 0,
+      "evidence_records": 6,
+      "latency_ms": 3591.9,
+      "claims": 2,
+      "claim_status": [
+        "EXPLAINED_DIFFERENCE",
+        "SUPPORTED"
+      ],
+      "open_claims": 0,
+      "sources": 7,
+      "citation_completeness": 1.0,
+      "literal_match_rate": 1.0
+    },
+    "with_verified_memory": {
+      "status": "PENDING_HUMAN_REVIEW",
+      "rounds_completed": 0,
+      "tool_calls": 0,
+      "duplicate_tool_calls": 0,
+      "cache_hits": 0,
+      "api_calls": 0,
+      "api_tokens": 0,
+      "wiki_reused_claims": 2,
+      "evidence_records": 0,
+      "latency_ms": 387.2,
+      "claims": 2,
+      "claim_status": [
+        "EXPLAINED_DIFFERENCE",
+        "SUPPORTED"
+      ],
+      "open_claims": 0,
+      "sources": 7,
+      "citation_completeness": 1.0,
+      "literal_match_rate": 1.0
+    },
+    "approved_claims": 2,
+    "approved_facts": 7,
+    "deltas": {
+      "tool_calls": 7,
+      "rounds": 2,
+      "latency_ms": 3204.7
+    },
+    "not_measured": [
+      "token cost difference on a live model (offline mode makes zero model calls)",
+      "expert-reviewed citation correctness beyond literal source matching"
+    ],
+    "wall_clock_ms": 4717.5
+  },
+  "experiment_c_procedural_memory": {
+    "planner_without_procedures": {
+      "memory": {
+        "procedures": 0,
+        "tool_order": [],
+        "scenarios": [
+          "cross_report_difference"
+        ]
+      },
+      "run": {
+        "status": "PENDING_HUMAN_REVIEW",
+        "rounds_completed": 1,
+        "tool_calls": 5,
+        "duplicate_tool_calls": 0,
+        "cache_hits": 0,
+        "api_calls": 0,
+        "api_tokens": 0,
+        "wiki_reused_claims": 0,
+        "evidence_records": 6,
+        "latency_ms": 2619.8,
+        "claims": 2,
+        "claim_status": [
+          "EXPLAINED_DIFFERENCE",
+          "SUPPORTED"
+        ],
+        "open_claims": 0,
+        "sources": 7,
+        "citation_completeness": 1.0,
+        "literal_match_rate": 1.0
+      }
+    },
+    "planner_with_procedures": {
+      "memory": {
+        "procedures": 1,
+        "tool_order": [
+          "investigate_restatement",
+          "retrieve_evidence",
+          "compare_disclosures"
+        ],
+        "scenarios": [
+          "cross_report_difference"
+        ]
+      },
+      "run": {
+        "status": "PENDING_HUMAN_REVIEW",
+        "rounds_completed": 1,
+        "tool_calls": 5,
+        "duplicate_tool_calls": 0,
+        "cache_hits": 0,
+        "api_calls": 0,
+        "api_tokens": 0,
+        "wiki_reused_claims": 0,
+        "evidence_records": 6,
+        "latency_ms": 2462.4,
+        "claims": 2,
+        "claim_status": [
+          "EXPLAINED_DIFFERENCE",
+          "SUPPORTED"
+        ],
+        "open_claims": 0,
+        "sources": 7,
+        "citation_completeness": 1.0,
+        "literal_match_rate": 1.0
+      }
+    },
+    "tool_order_changed": true,
+    "not_measured": [
+      "generalisation across companies (needs a larger reviewed corpus)",
+      "token savings on a live model (offline mode makes zero model calls)"
+    ],
+    "wall_clock_ms": 5122.2
+  },
+  "experiment_d_dual_memory": {
+    "fixture_based": true,
+    "configurations": {
+      "without_memory": {
+        "rounds_completed": 2,
+        "tool_calls": 7,
+        "duplicate_tool_calls": 1,
+        "cache_hits": 7,
+        "api_calls": 0,
+        "api_tokens": 0,
+        "latency_ms": 2186.8,
+        "claims": 2,
+        "verified_claims": 2,
+        "wiki_reused_claims": 0,
+        "rag_hints": 0,
+        "rag_warnings": 0,
+        "rag_influenced_plan": false,
+        "wiki_exact_reuse_accuracy": null,
+        "incorrect_wiki_reuse_rate": 0.0,
+        "rag_hint_relevance": null,
+        "unsupported_claim_rate": 0.0,
+        "claim_verification_accuracy": 1.0,
+        "new_evidence_per_round": 3.0,
+        "citation_completeness": 1.0,
+        "priming_seconds": 3.74
+      },
+      "verified_wiki_only": {
+        "rounds_completed": 0,
+        "tool_calls": 0,
+        "duplicate_tool_calls": 0,
+        "cache_hits": 0,
+        "api_calls": 0,
+        "api_tokens": 0,
+        "latency_ms": 434.9,
+        "claims": 2,
+        "verified_claims": 2,
+        "wiki_reused_claims": 2,
+        "rag_hints": 0,
+        "rag_warnings": 0,
+        "rag_influenced_plan": false,
+        "wiki_exact_reuse_accuracy": 1.0,
+        "incorrect_wiki_reuse_rate": 0.0,
+        "rag_hint_relevance": null,
+        "unsupported_claim_rate": 0.0,
+        "claim_verification_accuracy": 1.0,
+        "new_evidence_per_round": 0.0,
+        "citation_completeness": 1.0,
+        "priming_seconds": 3.71
+      },
+      "historical_rag_only": {
+        "rounds_completed": 2,
+        "tool_calls": 10,
+        "duplicate_tool_calls": 1,
+        "cache_hits": 7,
+        "api_calls": 0,
+        "api_tokens": 0,
+        "latency_ms": 2753.6,
+        "claims": 2,
+        "verified_claims": 2,
+        "wiki_reused_claims": 0,
+        "rag_hints": 2,
+        "rag_warnings": 0,
+        "rag_influenced_plan": true,
+        "wiki_exact_reuse_accuracy": null,
+        "incorrect_wiki_reuse_rate": 0.0,
+        "rag_hint_relevance": 1.0,
+        "unsupported_claim_rate": 0.0,
+        "claim_verification_accuracy": 1.0,
+        "new_evidence_per_round": 3.0,
+        "citation_completeness": 1.0,
+        "priming_seconds": 3.34
+      },
+      "wiki_plus_rag": {
+        "rounds_completed": 0,
+        "tool_calls": 0,
+        "duplicate_tool_calls": 0,
+        "cache_hits": 0,
+        "api_calls": 0,
+        "api_tokens": 0,
+        "latency_ms": 676.8,
+        "claims": 2,
+        "verified_claims": 2,
+        "wiki_reused_claims": 2,
+        "rag_hints": 0,
+        "rag_warnings": 0,
+        "rag_influenced_plan": false,
+        "wiki_exact_reuse_accuracy": 1.0,
+        "incorrect_wiki_reuse_rate": 0.0,
+        "rag_hint_relevance": null,
+        "unsupported_claim_rate": 0.0,
+        "claim_verification_accuracy": 1.0,
+        "new_evidence_per_round": 0.0,
+        "citation_completeness": 1.0,
+        "priming_seconds": 3.38
+      }
+    },
+    "deltas": {
+      "tool_calls_saved_by_wiki": 7,
+      "latency_saved_by_wiki_ms": 1751.9,
+      "rag_arm_added_hints": 2,
+      "unsupported_claim_rate_delta_rag": 0
+    },
+    "notes": [
+      "Wiki arms contain human-approved claims from the priming run.",
+      "RAG arms read only untrusted historical hints; they never add facts.",
+      "Rates are deterministic counts, not model judgements."
+    ],
+    "not_measured": [
+      "token cost differences: offline mode makes zero paid model calls",
+      "human-labelled RAG relevance beyond investigation-type matching"
+    ],
+    "wall_clock_ms": 21190.2
+  },
+  "disclaimer": "All measurements were produced by this script on this machine. Gold labels for Experiment A are fixture-derived, not expert annotations. No live DeepSeek call was made; token-cost deltas are therefore Not Measured."
+}

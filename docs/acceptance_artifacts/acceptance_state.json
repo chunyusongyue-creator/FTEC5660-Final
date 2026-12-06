@@ -1,0 +1,1660 @@
+{
+ "checks": [
+  {
+   "name": "A DEMO_OFFLINE completed",
+   "ok": true,
+   "detail": "{\"run_id\":\"dac20302a5104848a6fd2a641e8a6e05\",\"status\":\"PENDING_HUMAN_REVIEW\",\"current_round\":1,\"requested_rounds\":2,\"cancel_requested\":false,\"last_version\":1,\"error\":null}",
+   "at": "2026-12-06T06:50:33.394Z"
+  },
+  {
+   "name": "A offline multi-round run completed",
+   "ok": true,
+   "detail": "{\"run_id\":\"d13ceb46cf574b919cec071e0f6862d7\",\"status\":\"PENDING_HUMAN_REVIEW\",\"current_round\":1,\"requested_rounds\":5,\"cancel_requested\":false,\"last_version\":1,\"error\":null}",
+   "at": "2026-12-06T06:50:36.677Z"
+  },
+  {
+   "name": "A fixed demo PIT/model",
+   "ok": true,
+   "detail": "{\"status\":200,\"history_years\":[2023,2024],\"forecast_years\":[2025,2026,2027],\"solver\":\"2025-03-30\",\"value_per_share\":109.8867}",
+   "at": "2026-12-06T06:50:37.011Z"
+  },
+  {
+   "name": "B upload 2023 annual",
+   "ok": true,
+   "detail": "{\"filing_id\":\"22f4915d91ada74a37eab8d074aef4c15420f3b1a8b5f5bd5777c00f97d58b86\",\"sha256\":\"22f4915d91ada74a37eab8d074aef4c15420f3b1a8b5f5bd5777c00f97d58b86\",\"published_at\":\"2024-03-28\",\"status\":\"INGESTED_TEXT_ONLY\"}",
+   "at": "2026-12-06T08:13:31.055Z"
+  },
+  {
+   "name": "B upload 2024 annual",
+   "ok": true,
+   "detail": "{\"filing_id\":\"b17a9b9b84bca1d2a4e4a3cadc5dd5ba5c85e3f1fd2d758acd3315b5b040ecd9\",\"sha256\":\"b17a9b9b84bca1d2a4e4a3cadc5dd5ba5c85e3f1fd2d758acd3315b5b040ecd9\",\"published_at\":\"2025-03-29\",\"status\":\"INGESTED_TEXT_ONLY\"}",
+   "at": "2026-12-06T08:13:31.638Z"
+  },
+  {
+   "name": "B upload 2025 annual",
+   "ok": true,
+   "detail": "{\"filing_id\":\"16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6\",\"sha256\":\"16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6\",\"published_at\":\"2026-03-31\",\"status\":\"INGESTED_TEXT_ONLY\"}",
+   "at": "2026-12-06T08:13:32.187Z"
+  },
+  {
+   "name": "B review session created",
+   "ok": false,
+   "detail": "",
+   "at": "2026-12-06T08:14:34.628Z"
+  },
+  {
+   "name": "ONLINE_BASELINE_NO_KNOWLEDGE completed",
+   "ok": true,
+   "detail": "{\"status\":{\"run_id\":\"24eb48a50f2b404594e096585bdb1601\",\"status\":\"PENDING_HUMAN_REVIEW\",\"current_round\":1,\"requested_rounds\":3,\"cancel_requested\":false,\"last_version\":1,\"error\":null},\"tokens\":10168,\"requests\":3,\"rag_used\":[],\"rag_influenced\":false}",
+   "at": "2026-12-06T08:25:12.642Z"
+  },
+  {
+   "name": "ONLINE_RAG_REFERENCE_ONLY completed",
+   "ok": true,
+   "detail": "{\"status\":{\"run_id\":\"99850b0fbc494a06886cd412e37664e0\",\"status\":\"PENDING_HUMAN_REVIEW\",\"current_round\":1,\"requested_rounds\":3,\"cancel_requested\":false,\"last_version\":1,\"error\":null},\"tokens\":3092,\"requests\":2,\"rag_used\":[\"H-886f248a7c4a346e\",\"H-8c74a85c43c60117\"],\"rag_influenced\":true}",
+   "at": "2026-12-06T08:48:44.052Z"
+  },
+  {
+   "name": "E wiki approval (API fallback)",
+   "ok": false,
+   "detail": "{\"detail\":[{\"type\":\"json_invalid\",\"loc\":[\"body\",1],\"msg\":\"JSON decode error\",\"input\":{},\"ctx\":{\"error\":\"Expecting value\"}}]}",
+   "at": "2026-12-06T08:49:12.933Z"
+  },
+  {
+   "name": "E wiki approval persisted",
+   "ok": false,
+   "detail": "{\"count\":0,\"wiki\":[]}",
+   "at": "2026-12-06T08:49:12.949Z"
+  },
+  {
+   "name": "E approved Wiki reuse run completed",
+   "ok": true,
+   "detail": "{\"status\":{\"run_id\":\"c98393b05e464d71b515fbbb08318cd4\",\"status\":\"PENDING_HUMAN_REVIEW\",\"current_round\":1,\"requested_rounds\":3,\"cancel_requested\":false,\"last_version\":1,\"error\":null},\"tokens\":3145,\"wiki_reused\":0,\"claims\":[{\"claim_id\":\"c6fcbfc207d1e014\",\"status\":\"SUPPORTED\",\"reused_from_wiki\":null,\"reused_fact_ids\":[]},{\"claim_id\":\"51cd9ed7a6b2c1a8\",\"status\":\"EXPLAINED_DIFFERENCE\",\"reused_from_wiki\":null,\"reused_fact_ids\":[]}]}",
+   "at": "2026-12-06T08:49:19.686Z"
+  },
+  {
+   "name": "E approved Wiki reuse run completed",
+   "ok": true,
+   "detail": "{\"status\":{\"run_id\":\"b521ab6aa3d54deaa9215e5b085605b1\",\"status\":\"PENDING_HUMAN_REVIEW\",\"current_round\":1,\"requested_rounds\":3,\"cancel_requested\":false,\"last_version\":1,\"error\":null},\"tokens\":3111,\"wiki_reused\":0,\"claims\":[{\"claim_id\":\"c6fcbfc207d1e014\",\"status\":\"SUPPORTED\",\"reused_from_wiki\":null,\"reused_fact_ids\":[]},{\"claim_id\":\"51cd9ed7a6b2c1a8\",\"status\":\"EXPLAINED_DIFFERENCE\",\"reused_from_wiki\":null,\"reused_fact_ids\":[\"F-218980eb60bead87\",\"F-d3cac53219fd996b\",\"F-3d446df4c394a0f3\"]}]}",
+   "at": "2026-12-06T08:50:46.215Z"
+  },
+  {
+   "name": "E approved Wiki reuse at PIT after approval",
+   "ok": true,
+   "detail": "{\"status\":{\"run_id\":\"af18727194a249e4843d4d6597b02b55\",\"status\":\"PENDING_HUMAN_REVIEW\",\"current_round\":1,\"requested_rounds\":3,\"cancel_requested\":false,\"last_version\":1,\"error\":null},\"tokens\":3059,\"wiki_reused\":1,\"claims\":[{\"claim_id\":\"c6fcbfc207d1e014\",\"status\":\"SUPPORTED\",\"reused_from_wiki\":null,\"reused_fact_ids\":[]},{\"claim_id\":\"51cd9ed7a6b2c1a8\",\"status\":\"EXPLAINED_DIFFERENCE\",\"reused_from_wiki\":{\"source_run\":\"24eb48a50f2b404594e096585bdb1601\"},\"reused_fact_ids\":[\"F-3d446df4c394a0f3\"]}]}",
+   "at": "2026-12-06T08:52:17.627Z"
+  },
+  {
+   "name": "F uploaded PDF DeepSeek run completed",
+   "ok": true,
+   "detail": "{\"status\":{\"run_id\":\"ddabf85b777c43a09dd1a69e7e7403ab\",\"status\":\"PENDING_HUMAN_REVIEW\",\"current_round\":1,\"requested_rounds\":3,\"cancel_requested\":false,\"last_version\":1,\"error\":null},\"tokens\":10126,\"uploads\":[{\"file\":\"data/raw/000333_2023_annual.pdf\",\"year\":2023,\"published_at\":\"2024-03-28\",\"filing_id\":\"22f4915d91ada74a37eab8d074aef4c15420f3b1a8b5f5bd5777c00f97d58b86\",\"sha256\":\"22f4915d91ada74a37eab8d074aef4c15420f3b1a8b5f5bd5777c00f97d58b86\",\"status\":\"INGESTED_TEXT_ONLY\"},{\"file\":\"data/raw/000333_2024_annual.pdf\",\"year\":2024,\"published_at\":\"2025-03-29\",\"filing_id\":\"b17a9b9b84bca1d2a4e4a3cadc5dd5ba5c85e3f1fd2d758acd3315b5b040ecd9\",\"sha256\":\"b17a9b9b84bca1d2a4e4a3cadc5dd5ba5c85e3f1fd2d758acd3315b5b040ecd9\",\"status\":\"INGESTED_TEXT_ONLY\"},{\"file\":\"data/raw/000333_2025_annual.pdf\",\"year\":2025,\"published_at\":\"2026-03-31\",\"filing_id\":\"16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6\",\"sha256\":\"16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6\",\"status\":\"INGESTED_",
+   "at": "2026-12-06T08:52:36.436Z"
+  },
+  {
+   "name": "G AI assumptions attempted",
+   "ok": true,
+   "detail": "{\"before\":0,\"after\":3,\"proposals\":[{\"proposal_id\":\"929c1f0c49414d30\",\"company\":\"000333\",\"mode\":\"fixed_demo\",\"research_pit\":\"2025-03-30\",\"year\":2025,\"driver\":\"da_ratio\",\"traditional\":0.019216,\"proposed\":0.0135,\"rationale\":\"D&A rose from 7,348,921 (FY2023) to 7,823,840 (FY2024), a ~6.5% increase, while total assets grew from 486,038,184 to 604,351,853. Scaling D&A to the larger asset base implies a modestly higher D&A-to-assets ratio; assuming continued asset expansion, D&A ratio is projected to rise slightly.\",\"evidence_ids\":\"[\\\"22f4915d91ada74a37eab8d074aef4c15420f3b1a8b5f5bd5777c00f97d58b86#p254\\\", \\\"b17a9b9b84bca1d2a4e4a3cadc5dd5ba5c85e3f1fd2d758acd3315b5b040ecd9#p256\\\", \\\"b17a9b9b84bca1d2",
+   "at": "2026-12-06T08:55:38.977Z"
+  }
+ ],
+ "runs": {
+  "DEMO_OFFLINE": {
+   "run_id": "dac20302a5104848a6fd2a641e8a6e05",
+   "status": {
+    "run_id": "dac20302a5104848a6fd2a641e8a6e05",
+    "status": "PENDING_HUMAN_REVIEW",
+    "current_round": 1,
+    "requested_rounds": 2,
+    "cancel_requested": false,
+    "last_version": 1,
+    "error": null
+   },
+   "metadata": {
+    "adaptive_stop": false,
+    "api_requests": 0,
+    "api_tokens": 0,
+    "cache_hits": 0,
+    "early_stop_reason": "All hypotheses reached a terminal status; no open uncertainty remains.",
+    "episode_id": "E-9047880981bd13d6",
+    "evidence_literal_match_count": 2,
+    "evidence_records": 2,
+    "evidence_traceable_percent": 100,
+    "evidence_traceable_ratio": 1,
+    "fact_memory_reuse": {
+     "claims_with_reuse": 0,
+     "note": "Approved facts annotate the plan and claims; the full company analysis and independent verification always run.",
+     "queries": 1,
+     "reused_fact_ids": [],
+     "semantic_calls": 0
+    },
+    "gate_blocks": 0,
+    "graph_backend": "finite_state_sqlite",
+    "hypotheses": 1,
+    "information_gain_classes": [
+     "PRODUCTIVE"
+    ],
+    "knowledge_conflicts": [],
+    "knowledge_retrieval_order": [
+     "VERIFIED_WIKI",
+     "HISTORICAL_RAG"
+    ],
+    "llm_enabled": false,
+    "max_reflection_rounds": 2,
+    "memory_scenarios": [
+     "cross_report_difference"
+    ],
+    "offline_is_not_llm": true,
+    "procedures_applied": [],
+    "rag_archived": {
+     "counts": {
+      "VERIFIED_PENDING_HUMAN_APPROVAL": 1
+     },
+     "hints_written": 1
+    },
+    "rag_hint_ids_used": [],
+    "rag_hints_retrieved": 0,
+    "rag_influenced_plan": false,
+    "rag_trust_level": "UNVERIFIED",
+    "rag_warnings_retrieved": 0,
+    "raw_pdf_values_manually_audited": false,
+    "rounds_completed": 1,
+    "runtime_kind": "OFFLINE_DETERMINISTIC",
+    "safety": "No trading/fraud recommendation",
+    "source_signature": "2f4e9bb696652ab713b751affa75eeac8246d974344bb2c3210ffc14f7b02773",
+    "tool_budget_per_round": 30,
+    "tool_calls": 4,
+    "tool_failures": 0,
+    "verified_method_memories": 0,
+    "wiki_full_coverage_claim_ids": [],
+    "wiki_partial_coverage_claim_ids": [],
+    "wiki_reused_claim_count": 0,
+    "wiki_reused_claim_ids": [],
+    "workflow": "planner+investigator+independent_verifier+reflection"
+   },
+   "report": "# AlphaResearch AI — 美的集团 Midea | Fiscal 2025\n**Point-in-time:** 2025-03-30 · **Scope:** Consolidated · **Data status:** PARTIAL\n**Runtime:** NOT_RECORDED\n\n## Executive summary\nThe investigation identified matters for source review; no accounting error or fraud has been established.\n- Financial screening alerts: 0\n- Disclosure/source review issues: 1\n- Confirmed financial-statement errors: **0 established** (limited testing, not an audit opinion)\n- Independent Agent claims: 1 (0 numeric support, 1 explained difference, 0 open)\n- Evidence records with a verbatim source match: 2\n\n## Revenue and profitability analysis\n- Revenue: Not available CNY, comparative growth Not available.\n- Net profit: Not available CNY, comparative growth Not available.\n- Cost of sales: Not available CNY.\n- Gross margin Not available, net margin Not available.\n- Margins are ratios of extracted figures, not an assertion about profit quality.\n\n## Financial performance by reporting year (CNY)\n| Year | Filing publis"
+  },
+  "DEMO_OFFLINE_5": {
+   "run_id": "d13ceb46cf574b919cec071e0f6862d7",
+   "status": {
+    "run_id": "d13ceb46cf574b919cec071e0f6862d7",
+    "status": "PENDING_HUMAN_REVIEW",
+    "current_round": 1,
+    "requested_rounds": 5,
+    "cancel_requested": false,
+    "last_version": 1,
+    "error": null
+   },
+   "metadata": {
+    "adaptive_stop": false,
+    "api_requests": 0,
+    "api_tokens": 0,
+    "cache_hits": 0,
+    "early_stop_reason": "No scheduled action can add evidence without repeating an execution.",
+    "episode_id": "E-740f0e27dfffaca5",
+    "evidence_literal_match_count": 6,
+    "evidence_records": 6,
+    "evidence_traceable_percent": 100,
+    "evidence_traceable_ratio": 1,
+    "fact_memory_reuse": {
+     "claims_with_reuse": 0,
+     "note": "Approved facts annotate the plan and claims; the full company analysis and independent verification always run.",
+     "queries": 2,
+     "reused_fact_ids": [],
+     "semantic_calls": 0
+    },
+    "gate_blocks": 0,
+    "graph_backend": "finite_state_sqlite",
+    "hypotheses": 2,
+    "information_gain_classes": [
+     "PRODUCTIVE"
+    ],
+    "knowledge_conflicts": [],
+    "knowledge_retrieval_order": [
+     "VERIFIED_WIKI",
+     "HISTORICAL_RAG"
+    ],
+    "llm_enabled": false,
+    "max_reflection_rounds": 5,
+    "memory_scenarios": [
+     "cash_conversion",
+     "cross_report_difference"
+    ],
+    "offline_is_not_llm": true,
+    "procedures_applied": [],
+    "rag_archived": {
+     "counts": {
+      "VERIFIED_PENDING_HUMAN_APPROVAL": 2
+     },
+     "hints_written": 2
+    },
+    "rag_hint_ids_used": [
+     "H-84aff1bd31dbf037"
+    ],
+    "rag_hints_retrieved": 1,
+    "rag_influenced_plan": true,
+    "rag_trust_level": "UNVERIFIED",
+    "rag_warnings_retrieved": 0,
+    "raw_pdf_values_manually_audited": false,
+    "rounds_completed": 1,
+    "runtime_kind": "OFFLINE_DETERMINISTIC",
+    "safety": "No trading/fraud recommendation",
+    "source_signature": "2043389c5bdae20227ef79438ca878607f1a9adf6dbdd112ad3eeed2ad40f1e0",
+    "tool_budget_per_round": 30,
+    "tool_calls": 7,
+    "tool_failures": 0,
+    "verified_method_memories": 0,
+    "wiki_full_coverage_claim_ids": [],
+    "wiki_partial_coverage_claim_ids": [],
+    "wiki_reused_claim_count": 0,
+    "wiki_reused_claim_ids": [],
+    "workflow": "planner+investigator+independent_verifier+reflection"
+   }
+  },
+  "ONLINE_BASELINE_NO_KNOWLEDGE": {
+   "run_id": "24eb48a50f2b404594e096585bdb1601",
+   "status": {
+    "run_id": "24eb48a50f2b404594e096585bdb1601",
+    "status": "PENDING_HUMAN_REVIEW",
+    "current_round": 1,
+    "requested_rounds": 3,
+    "cancel_requested": false,
+    "last_version": 1,
+    "error": null
+   },
+   "metadata": {
+    "adaptive_stop": false,
+    "api_requests": 3,
+    "api_tokens": 10168,
+    "cache_hits": 3,
+    "early_stop_reason": "No scheduled action can add evidence without repeating an execution.",
+    "episode_id": "E-c20868967f1e6db7",
+    "evidence_literal_match_count": 6,
+    "evidence_records": 6,
+    "evidence_traceable_percent": 100,
+    "evidence_traceable_ratio": 1,
+    "fact_memory_reuse": {
+     "claims_with_reuse": 0,
+     "note": "Approved facts annotate the plan and claims; the full company analysis and independent verification always run.",
+     "queries": 2,
+     "reused_fact_ids": [],
+     "semantic_calls": 0
+    },
+    "gate_blocks": 0,
+    "graph_backend": "finite_state_sqlite",
+    "hypotheses": 2,
+    "information_gain_classes": [
+     "PRODUCTIVE"
+    ],
+    "knowledge_conflicts": [],
+    "knowledge_retrieval_order": [
+     "VERIFIED_WIKI",
+     "HISTORICAL_RAG"
+    ],
+    "llm_enabled": true,
+    "max_reflection_rounds": 3,
+    "memory_scenarios": [
+     "cash_conversion",
+     "cross_report_difference"
+    ],
+    "offline_is_not_llm": false,
+    "procedures_applied": [],
+    "rag_archived": {
+     "counts": {
+      "VERIFIED_PENDING_HUMAN_APPROVAL": 2
+     },
+     "hints_written": 2
+    },
+    "rag_hint_ids_used": [],
+    "rag_hints_retrieved": 0,
+    "rag_influenced_plan": false,
+    "rag_trust_level": "UNVERIFIED",
+    "rag_warnings_retrieved": 0,
+    "raw_pdf_values_manually_audited": false,
+    "rounds_completed": 1,
+    "runtime_kind": "DEEPSEEK_LIVE",
+    "safety": "No trading/fraud recommendation",
+    "source_signature": "2043389c5bdae20227ef79438ca878607f1a9adf6dbdd112ad3eeed2ad40f1e0",
+    "tool_budget_per_round": 30,
+    "tool_calls": 11,
+    "tool_failures": 0,
+    "verified_method_memories": 0,
+    "wiki_full_coverage_claim_ids": [],
+    "wiki_partial_coverage_claim_ids": [],
+    "wiki_reused_claim_count": 0,
+    "wiki_reused_claim_ids": [],
+    "workflow": "planner+investigator+independent_verifier+reflection"
+   },
+   "claims": [
+    {
+     "claim_id": "c6fcbfc207d1e014",
+     "status": "SUPPORTED",
+     "numeric": "SUPPORTED",
+     "causal": "PARTIALLY_VERIFIED_DRIVER",
+     "explanation": "INSUFFICIENT",
+     "reused_from_wiki": null,
+     "rag_hints_considered": []
+    },
+    {
+     "claim_id": "51cd9ed7a6b2c1a8",
+     "status": "EXPLAINED_DIFFERENCE",
+     "numeric": "SUPPORTED",
+     "causal": "VERIFIED_CAUSAL",
+     "explanation": "EXPLAINED_DIFFERENCE",
+     "reused_from_wiki": null,
+     "rag_hints_considered": []
+    }
+   ],
+   "plans": [
+    {
+     "round": 1,
+     "rag_influenced": false,
+     "rag_hint_ids": [],
+     "open_questions": [
+      "LLM focus: Execute the two scheduled tasks: decompose the operating-cash-flow movement into disclosed statement drivers for H-330ac7e7cb, and locate the authoritative disclosure explaining the fiscal 2023 cost_of_sales difference for H-27408ad18f, then assess whether each hypothesis is confirmed, refuted or st"
+     ],
+     "tasks": [
+      [
+       {
+        "tool": "reconcile_cash_flow",
+        "args": {}
+       }
+      ],
+      [
+       {
+        "tool": "investigate_restatement",
+        "args": {
+         "financial_year": 2023,
+         "metric": "cost_of_sales"
+        }
+       }
+      ]
+     ]
+    }
+   ],
+   "rag_before": 0,
+   "rag_after": 2,
+   "rag_ids": [
+    "H-886f248a7c4a346e",
+    "H-8c74a85c43c60117"
+   ]
+  },
+  "ONLINE_RAG_REFERENCE_ONLY": {
+   "run_id": "99850b0fbc494a06886cd412e37664e0",
+   "status": {
+    "run_id": "99850b0fbc494a06886cd412e37664e0",
+    "status": "PENDING_HUMAN_REVIEW",
+    "current_round": 1,
+    "requested_rounds": 3,
+    "cancel_requested": false,
+    "last_version": 1,
+    "error": null
+   },
+   "metadata": {
+    "adaptive_stop": false,
+    "api_requests": 2,
+    "api_tokens": 3092,
+    "cache_hits": 9,
+    "early_stop_reason": "No scheduled action can add evidence without repeating an execution.",
+    "episode_id": "E-ca8d24e90ceb9e4b",
+    "evidence_literal_match_count": 6,
+    "evidence_records": 6,
+    "evidence_traceable_percent": 100,
+    "evidence_traceable_ratio": 1,
+    "fact_memory_reuse": {
+     "claims_with_reuse": 0,
+     "note": "Approved facts annotate the plan and claims; the full company analysis and independent verification always run.",
+     "queries": 2,
+     "reused_fact_ids": [],
+     "semantic_calls": 0
+    },
+    "gate_blocks": 0,
+    "graph_backend": "finite_state_sqlite",
+    "hypotheses": 2,
+    "information_gain_classes": [
+     "PRODUCTIVE"
+    ],
+    "knowledge_conflicts": [],
+    "knowledge_retrieval_order": [
+     "VERIFIED_WIKI",
+     "HISTORICAL_RAG"
+    ],
+    "llm_enabled": true,
+    "max_reflection_rounds": 3,
+    "memory_scenarios": [
+     "cash_conversion",
+     "cross_report_difference"
+    ],
+    "offline_is_not_llm": false,
+    "procedures_applied": [],
+    "rag_archived": {
+     "counts": {
+      "VERIFIED_PENDING_HUMAN_APPROVAL": 2
+     },
+     "hints_written": 2
+    },
+    "rag_hint_ids_used": [
+     "H-886f248a7c4a346e",
+     "H-8c74a85c43c60117"
+    ],
+    "rag_hints_retrieved": 2,
+    "rag_influenced_plan": true,
+    "rag_trust_level": "UNVERIFIED",
+    "rag_warnings_retrieved": 0,
+    "raw_pdf_values_manually_audited": false,
+    "rounds_completed": 1,
+    "runtime_kind": "DEEPSEEK_LIVE",
+    "safety": "No trading/fraud recommendation",
+    "source_signature": "2043389c5bdae20227ef79438ca878607f1a9adf6dbdd112ad3eeed2ad40f1e0",
+    "tool_budget_per_round": 30,
+    "tool_calls": 12,
+    "tool_failures": 0,
+    "verified_method_memories": 0,
+    "wiki_full_coverage_claim_ids": [],
+    "wiki_partial_coverage_claim_ids": [],
+    "wiki_reused_claim_count": 0,
+    "wiki_reused_claim_ids": [],
+    "workflow": "planner+investigator+independent_verifier+reflection"
+   },
+   "claims": [
+    {
+     "claim_id": "c6fcbfc207d1e014",
+     "status": "SUPPORTED",
+     "numeric": "SUPPORTED",
+     "causal": "PARTIALLY_VERIFIED_DRIVER",
+     "explanation": "INSUFFICIENT",
+     "reused_from_wiki": null,
+     "rag_hints_considered": [
+      "H-886f248a7c4a346e",
+      "H-8c74a85c43c60117"
+     ]
+    },
+    {
+     "claim_id": "51cd9ed7a6b2c1a8",
+     "status": "EXPLAINED_DIFFERENCE",
+     "numeric": "SUPPORTED",
+     "causal": "VERIFIED_CAUSAL",
+     "explanation": "EXPLAINED_DIFFERENCE",
+     "reused_from_wiki": null,
+     "rag_hints_considered": [
+      "H-886f248a7c4a346e",
+      "H-8c74a85c43c60117"
+     ]
+    }
+   ],
+   "plans": [
+    {
+     "round": 1,
+     "rag_influenced": true,
+     "rag_hint_ids": [
+      "H-886f248a7c4a346e",
+      "H-8c74a85c43c60117"
+     ],
+     "open_questions": [
+      "RAG hint H-886f248a7c4a346e: parse the indirect-method cash-flow reconciliation",
+      "RAG hint H-886f248a7c4a346e: compare receivables, inventory and operating payables movements",
+      "RAG hint H-886f248a7c4a346e: read the management explanation for the cash-flow movement",
+      "RAG hint H-8c74a85c43c60117: check whether the comparative period is restated (经重列)",
+      "RAG hint H-8c74a85c43c60117: check the accounting-policy-change note for a disclosed adjustment amount",
+      "RAG hint H-8c74a85c43c60117: check reclassification between cost of sales and selling expenses",
+      "RAG hint H-8c74a85c43c60117: reconcile the earlier value plus the disclosed adjustment to the later value",
+      "LLM focus: Prioritize reconcile_cash_flow and investigate_restatement to resolve the two OPEN hypotheses; use the historical-hint tasks only to corroborate the cash-conversion lead against primary disclosures, keeping all findings provisional pending human approval."
+     ],
+     "tasks": [
+      [
+       {
+        "tool": "reconcile_cash_flow",
+        "args": {}
+       }
+      ],
+      [
+       {
+        "tool": "investigate_restatement",
+        "args": {
+         "financial_year": 2023,
+         "metric": "cost_of_sales"
+        }
+       }
+      ],
+      [
+       {
+        "tool": "get_financial_series",
+        "args": {
+         "metric": "cost_of_sales"
+        }
+       }
+      ],
+      [
+       {
+        "tool": "retrieve_evidence",
+        "args": {
+         "query": "A cash_conversion finding passed independent verification for 000333 FY2025 but has not been approved by a human, so it ",
+         "top_k": 4
+        }
+       }
+      ],
+      [
+       {
+        "tool": "compare_disclosures",
+        "args": {
+         "financial_year": 2023,
+         "metric": "cost_of_sales"
+        }
+       }
+      ]
+     ]
+    }
+   ],
+   "rag_before": 2,
+   "rag_after": 2,
+   "rag_ids": [
+    "H-70708ec5c233edad",
+    "H-8bc14375717f7e84"
+   ]
+  },
+  "ONLINE_APPROVED_WIKI_REUSE": {
+   "run_id": "b521ab6aa3d54deaa9215e5b085605b1",
+   "status": {
+    "run_id": "b521ab6aa3d54deaa9215e5b085605b1",
+    "status": "PENDING_HUMAN_REVIEW",
+    "current_round": 1,
+    "requested_rounds": 3,
+    "cancel_requested": false,
+    "last_version": 1,
+    "error": null
+   },
+   "metadata": {
+    "adaptive_stop": false,
+    "api_requests": 2,
+    "api_tokens": 3111,
+    "cache_hits": 12,
+    "early_stop_reason": "No scheduled action can add evidence without repeating an execution.",
+    "episode_id": "E-a08bf36fc7d89612",
+    "evidence_literal_match_count": 6,
+    "evidence_records": 6,
+    "evidence_traceable_percent": 100,
+    "evidence_traceable_ratio": 1,
+    "fact_memory_reuse": {
+     "claims_with_reuse": 1,
+     "note": "Approved facts annotate the plan and claims; the full company analysis and independent verification always run.",
+     "queries": 2,
+     "reused_fact_ids": [
+      "F-218980eb60bead87",
+      "F-3d446df4c394a0f3",
+      "F-d3cac53219fd996b"
+     ],
+     "semantic_calls": 0
+    },
+    "gate_blocks": 0,
+    "graph_backend": "finite_state_sqlite",
+    "hypotheses": 2,
+    "information_gain_classes": [
+     "PRODUCTIVE"
+    ],
+    "knowledge_conflicts": [
+     {
+      "claim_id": "51cd9ed7a6b2c1a8",
+      "difference_cny": 273481373000,
+      "fact_id": "F-d3cac53219fd996b",
+      "fiscal_year": 2023,
+      "knowledge_status": "APPROVED",
+      "metric": "cost_of_sales",
+      "new_value_cny": 276409404000,
+      "old_value_cny": 2928031000,
+      "source_publication_date": "2025-03-29"
+     },
+     {
+      "claim_id": "51cd9ed7a6b2c1a8",
+      "difference_cny": -273481373000,
+      "fact_id": "F-218980eb60bead87",
+      "fiscal_year": 2023,
+      "knowledge_status": "APPROVED",
+      "metric": "cost_of_sales",
+      "new_value_cny": 2928031000,
+      "old_value_cny": 276409404000,
+      "source_publication_date": "2025-03-29"
+     }
+    ],
+    "knowledge_retrieval_order": [
+     "VERIFIED_WIKI",
+     "HISTORICAL_RAG"
+    ],
+    "llm_enabled": true,
+    "max_reflection_rounds": 3,
+    "memory_scenarios": [
+     "cash_conversion",
+     "cross_report_difference"
+    ],
+    "offline_is_not_llm": false,
+    "procedures_applied": [],
+    "rag_archived": {
+     "counts": {
+      "VERIFIED_PENDING_HUMAN_APPROVAL": 2
+     },
+     "hints_written": 2
+    },
+    "rag_hint_ids_used": [
+     "H-2b92f9d38dd3c7b4",
+     "H-543f9efbf4759e80"
+    ],
+    "rag_hints_retrieved": 2,
+    "rag_influenced_plan": true,
+    "rag_trust_level": "UNVERIFIED",
+    "rag_warnings_retrieved": 0,
+    "raw_pdf_values_manually_audited": false,
+    "rounds_completed": 1,
+    "runtime_kind": "DEEPSEEK_LIVE",
+    "safety": "No trading/fraud recommendation",
+    "source_signature": "2043389c5bdae20227ef79438ca878607f1a9adf6dbdd112ad3eeed2ad40f1e0",
+    "tool_budget_per_round": 30,
+    "tool_calls": 12,
+    "tool_failures": 0,
+    "verified_method_memories": 0,
+    "wiki_full_coverage_claim_ids": [],
+    "wiki_partial_coverage_claim_ids": [
+     "51cd9ed7a6b2c1a8"
+    ],
+    "wiki_reused_claim_count": 0,
+    "wiki_reused_claim_ids": [],
+    "workflow": "planner+investigator+independent_verifier+reflection"
+   },
+   "claims": [
+    {
+     "claim_id": "c6fcbfc207d1e014",
+     "status": "SUPPORTED",
+     "reused_from_wiki": null,
+     "reused_fact_ids": []
+    },
+    {
+     "claim_id": "51cd9ed7a6b2c1a8",
+     "status": "EXPLAINED_DIFFERENCE",
+     "reused_from_wiki": null,
+     "reused_fact_ids": [
+      "F-218980eb60bead87",
+      "F-d3cac53219fd996b",
+      "F-3d446df4c394a0f3"
+     ]
+    }
+   ],
+   "plans": [
+    {
+     "round": 1,
+     "rag_influenced": true,
+     "rag_hint_ids": [
+      "H-2b92f9d38dd3c7b4",
+      "H-543f9efbf4759e80"
+     ]
+    }
+   ],
+   "rag_before": 3,
+   "rag_after": 3
+  },
+  "ONLINE_APPROVED_WIKI_REUSE_PIT_AFTER_APPROVAL": {
+   "run_id": "af18727194a249e4843d4d6597b02b55",
+   "status": {
+    "run_id": "af18727194a249e4843d4d6597b02b55",
+    "status": "PENDING_HUMAN_REVIEW",
+    "current_round": 1,
+    "requested_rounds": 3,
+    "cancel_requested": false,
+    "last_version": 1,
+    "error": null
+   },
+   "metadata": {
+    "adaptive_stop": false,
+    "api_requests": 2,
+    "api_tokens": 3059,
+    "cache_hits": 3,
+    "early_stop_reason": "No scheduled action can add evidence without repeating an execution.",
+    "episode_id": "E-067cab8527a22caf",
+    "evidence_literal_match_count": 4,
+    "evidence_records": 4,
+    "evidence_traceable_percent": 100,
+    "evidence_traceable_ratio": 1,
+    "fact_memory_reuse": {
+     "claims_with_reuse": 1,
+     "note": "Approved facts annotate the plan and claims; the full company analysis and independent verification always run.",
+     "queries": 2,
+     "reused_fact_ids": [
+      "F-3d446df4c394a0f3"
+     ],
+     "semantic_calls": 0
+    },
+    "gate_blocks": 0,
+    "graph_backend": "finite_state_sqlite",
+    "hypotheses": 1,
+    "information_gain_classes": [
+     "PRODUCTIVE"
+    ],
+    "knowledge_conflicts": [],
+    "knowledge_retrieval_order": [
+     "VERIFIED_WIKI",
+     "HISTORICAL_RAG"
+    ],
+    "llm_enabled": true,
+    "max_reflection_rounds": 3,
+    "memory_scenarios": [
+     "cash_conversion"
+    ],
+    "offline_is_not_llm": false,
+    "procedures_applied": [],
+    "rag_archived": {
+     "counts": {
+      "VERIFIED_PENDING_HUMAN_APPROVAL": 2
+     },
+     "hints_written": 2
+    },
+    "rag_hint_ids_used": [
+     "H-2b92f9d38dd3c7b4",
+     "H-2e814e6b47cc8d28"
+    ],
+    "rag_hints_retrieved": 2,
+    "rag_influenced_plan": true,
+    "rag_trust_level": "UNVERIFIED",
+    "rag_warnings_retrieved": 0,
+    "raw_pdf_values_manually_audited": false,
+    "rounds_completed": 1,
+    "runtime_kind": "DEEPSEEK_LIVE",
+    "safety": "No trading/fraud recommendation",
+    "source_signature": "2043389c5bdae20227ef79438ca878607f1a9adf6dbdd112ad3eeed2ad40f1e0",
+    "tool_budget_per_round": 30,
+    "tool_calls": 12,
+    "tool_failures": 0,
+    "verified_method_memories": 0,
+    "wiki_full_coverage_claim_ids": [
+     "51cd9ed7a6b2c1a8"
+    ],
+    "wiki_partial_coverage_claim_ids": [],
+    "wiki_reused_claim_count": 1,
+    "wiki_reused_claim_ids": [
+     "51cd9ed7a6b2c1a8"
+    ],
+    "workflow": "planner+investigator+independent_verifier+reflection"
+   },
+   "pit": "2026-12-07",
+   "claims": [
+    {
+     "claim_id": "c6fcbfc207d1e014",
+     "status": "SUPPORTED",
+     "reused_from_wiki": null,
+     "reused_fact_ids": []
+    },
+    {
+     "claim_id": "51cd9ed7a6b2c1a8",
+     "status": "EXPLAINED_DIFFERENCE",
+     "reused_from_wiki": {
+      "source_run": "24eb48a50f2b404594e096585bdb1601"
+     },
+     "reused_fact_ids": [
+      "F-3d446df4c394a0f3"
+     ]
+    }
+   ],
+   "rag_before": 3,
+   "rag_after": 3
+  },
+  "ONLINE_UPLOADED_PDF_INVESTIGATION": {
+   "run_id": "ddabf85b777c43a09dd1a69e7e7403ab",
+   "status": {
+    "run_id": "ddabf85b777c43a09dd1a69e7e7403ab",
+    "status": "PENDING_HUMAN_REVIEW",
+    "current_round": 1,
+    "requested_rounds": 3,
+    "cancel_requested": false,
+    "last_version": 1,
+    "error": null
+   },
+   "metadata": {
+    "adaptive_stop": false,
+    "api_requests": 3,
+    "api_tokens": 10126,
+    "cache_hits": 4,
+    "early_stop_reason": "No scheduled action can add evidence without repeating an execution.",
+    "episode_id": "E-315de3b849ba4789",
+    "evidence_literal_match_count": 6,
+    "evidence_records": 6,
+    "evidence_traceable_percent": 100,
+    "evidence_traceable_ratio": 1,
+    "fact_memory_reuse": {
+     "claims_with_reuse": 0,
+     "note": "Approved facts annotate the plan and claims; the full company analysis and independent verification always run.",
+     "queries": 2,
+     "reused_fact_ids": [],
+     "semantic_calls": 0
+    },
+    "gate_blocks": 0,
+    "graph_backend": "finite_state_sqlite",
+    "hypotheses": 2,
+    "information_gain_classes": [
+     "PRODUCTIVE"
+    ],
+    "knowledge_conflicts": [],
+    "knowledge_retrieval_order": [
+     "VERIFIED_WIKI",
+     "HISTORICAL_RAG"
+    ],
+    "llm_enabled": true,
+    "max_reflection_rounds": 3,
+    "memory_scenarios": [
+     "cash_conversion",
+     "cross_report_difference"
+    ],
+    "offline_is_not_llm": false,
+    "procedures_applied": [],
+    "rag_archived": {
+     "counts": {
+      "VERIFIED_PENDING_HUMAN_APPROVAL": 2
+     },
+     "hints_written": 2
+    },
+    "rag_hint_ids_used": [],
+    "rag_hints_retrieved": 0,
+    "rag_influenced_plan": false,
+    "rag_trust_level": "UNVERIFIED",
+    "rag_warnings_retrieved": 0,
+    "raw_pdf_values_manually_audited": false,
+    "rounds_completed": 1,
+    "runtime_kind": "DEEPSEEK_LIVE",
+    "safety": "No trading/fraud recommendation",
+    "source_signature": "2043389c5bdae20227ef79438ca878607f1a9adf6dbdd112ad3eeed2ad40f1e0",
+    "tool_budget_per_round": 30,
+    "tool_calls": 10,
+    "tool_failures": 0,
+    "verified_method_memories": 0,
+    "wiki_full_coverage_claim_ids": [],
+    "wiki_partial_coverage_claim_ids": [],
+    "wiki_reused_claim_count": 0,
+    "wiki_reused_claim_ids": [],
+    "workflow": "planner+investigator+independent_verifier+reflection"
+   },
+   "claims": [
+    {
+     "claim_id": "c6fcbfc207d1e014",
+     "status": "SUPPORTED",
+     "numeric": "SUPPORTED",
+     "causal": "PARTIALLY_VERIFIED_DRIVER"
+    },
+    {
+     "claim_id": "51cd9ed7a6b2c1a8",
+     "status": "EXPLAINED_DIFFERENCE",
+     "numeric": "SUPPORTED",
+     "causal": "VERIFIED_CAUSAL"
+    }
+   ]
+  }
+ },
+ "uploads": [
+  {
+   "file": "data/raw/000333_2023_annual.pdf",
+   "year": 2023,
+   "published_at": "2024-03-28",
+   "filing_id": "22f4915d91ada74a37eab8d074aef4c15420f3b1a8b5f5bd5777c00f97d58b86",
+   "sha256": "22f4915d91ada74a37eab8d074aef4c15420f3b1a8b5f5bd5777c00f97d58b86",
+   "status": "INGESTED_TEXT_ONLY"
+  },
+  {
+   "file": "data/raw/000333_2024_annual.pdf",
+   "year": 2024,
+   "published_at": "2025-03-29",
+   "filing_id": "b17a9b9b84bca1d2a4e4a3cadc5dd5ba5c85e3f1fd2d758acd3315b5b040ecd9",
+   "sha256": "b17a9b9b84bca1d2a4e4a3cadc5dd5ba5c85e3f1fd2d758acd3315b5b040ecd9",
+   "status": "INGESTED_TEXT_ONLY"
+  },
+  {
+   "file": "data/raw/000333_2025_annual.pdf",
+   "year": 2025,
+   "published_at": "2026-03-31",
+   "filing_id": "16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6",
+   "sha256": "16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6",
+   "status": "INGESTED_TEXT_ONLY"
+  }
+ ],
+ "lastStage": "ai",
+ "lastStageErrors": [],
+ "fixed_demo_model": {
+  "status": 200,
+  "history_years": [
+   2023,
+   2024
+  ],
+  "forecast_years": [
+   2025,
+   2026,
+   2027
+  ],
+  "solver": "2025-03-30",
+  "value_per_share": 109.8867
+ },
+ "wiki": [
+  {
+   "wiki_id": "6a82e5a3b42c431a94958d6446f42885",
+   "source_run": "24eb48a50f2b404594e096585bdb1601",
+   "source_claim": "51cd9ed7a6b2c1a8",
+   "approved_at": "2026-12-06T08:49:34+00:00",
+   "valid_as_of": "2026-12-03",
+   "signature": "fdffa16603afbec202dd7bd9f7b502cf135777451ec2703d1791aa862b0db078"
+  }
+ ],
+ "ai": {
+  "before": 0,
+  "after": 3,
+  "proposals": [
+   {
+    "proposal_id": "929c1f0c49414d30",
+    "company": "000333",
+    "mode": "fixed_demo",
+    "research_pit": "2025-03-30",
+    "year": 2025,
+    "driver": "da_ratio",
+    "traditional": 0.019216,
+    "proposed": 0.0135,
+    "rationale": "D&A rose from 7,348,921 (FY2023) to 7,823,840 (FY2024), a ~6.5% increase, while total assets grew from 486,038,184 to 604,351,853. Scaling D&A to the larger asset base implies a modestly higher D&A-to-assets ratio; assuming continued asset expansion, D&A ratio is projected to rise slightly.",
+    "evidence_ids": "[\"22f4915d91ada74a37eab8d074aef4c15420f3b1a8b5f5bd5777c00f97d58b86#p254\", \"b17a9b9b84bca1d2a4e4a3cadc5dd5ba5c85e3f1fd2d758acd3315b5b040ecd9#p256\", \"b17a9b9b84bca1d2a4e4a3cadc5dd5ba5c85e3f1fd2d758acd3315b5b040ecd9#p156\"]",
+    "filing_id": "b17a9b9b84bca1d2a4e4a3cadc5dd5ba5c85e3f1fd2d758acd3315b5b040ecd9",
+    "page": 256,
+    "published_at": "2025-03-29",
+    "accounting_basis": "CONSOLIDATED",
+    "confidence": "LOW",
+    "validation_status": "VERIFIED",
+    "approval_status": "PROPOSED",
+    "model_version": "ai-forecast-1",
+    "run_id": "ai-99c2ccb392f4",
+    "created_at": "2026-12-06T08:55:38.375067+00:00"
+   },
+   {
+    "proposal_id": "3ddcd78984b64554",
+    "company": "000333",
+    "mode": "fixed_demo",
+    "research_pit": "2025-03-30",
+    "year": 2026,
+    "driver": "da_ratio",
+    "traditional": 0.019216,
+    "proposed": 0.0138,
+    "rationale": "Continued growth in the asset base (total assets up ~24% YoY) and rising D&A suggest a gradual upward trend in the D&A-to-assets ratio, extrapolated from the FY2023-FY2024 increase.",
+    "evidence_ids": "[\"22f4915d91ada74a37eab8d074aef4c15420f3b1a8b5f5bd5777c00f97d58b86#p254\", \"b17a9b9b84bca1d2a4e4a3cadc5dd5ba5c85e3f1fd2d758acd3315b5b040ecd9#p256\", \"b17a9b9b84bca1d2a4e4a3cadc5dd5ba5c85e3f1fd2d758acd3315b5b040ecd9#p156\"]",
+    "filing_id": "b17a9b9b84bca1d2a4e4a3cadc5dd5ba5c85e3f1fd2d758acd3315b5b040ecd9",
+    "page": 256,
+    "published_at": "2025-03-29",
+    "accounting_basis": "CONSOLIDATED",
+    "confidence": "LOW",
+    "validation_status": "VERIFIED",
+    "approval_status": "PROPOSED",
+    "model_version": "ai-forecast-1",
+    "run_id": "ai-99c2ccb392f4",
+    "created_at": "2026-12-06T08:55:38.394627+00:00"
+   },
+   {
+    "proposal_id": "e0278e7fcfd24db8",
+    "company": "000333",
+    "mode": "fixed_demo",
+    "research_pit": "2025-03-30",
+    "year": 2027,
+    "driver": "da_ratio",
+    "traditional": 0.019216,
+    "proposed": 0.014,
+    "rationale": "Extrapolating the observed upward D&A trend and asset growth, the D&A-to-assets ratio is expected to continue rising modestly.",
+    "evidence_ids": "[\"22f4915d91ada74a37eab8d074aef4c15420f3b1a8b5f5bd5777c00f97d58b86#p254\", \"b17a9b9b84bca1d2a4e4a3cadc5dd5ba5c85e3f1fd2d758acd3315b5b040ecd9#p256\", \"b17a9b9b84bca1d2a4e4a3cadc5dd5ba5c85e3f1fd2d758acd3315b5b040ecd9#p156\"]",
+    "filing_id": "b17a9b9b84bca1d2a4e4a3cadc5dd5ba5c85e3f1fd2d758acd3315b5b040ecd9",
+    "page": 256,
+    "published_at": "2025-03-29",
+    "accounting_basis": "CONSOLIDATED",
+    "confidence": "LOW",
+    "validation_status": "VERIFIED",
+    "approval_status": "PROPOSED",
+    "model_version": "ai-forecast-1",
+    "run_id": "ai-99c2ccb392f4",
+    "created_at": "2026-12-06T08:55:38.394627+00:00"
+   }
+  ],
+  "tokens": "UNKNOWN_UI_DOES_NOT_EXPOSE_TOKEN_USAGE"
+ },
+ "upload_review": {
+  "session_id": "fr9af9015be73a4fd1",
+  "status": "REVIEW_ACCEPTED",
+  "reviewer": "TEST_ANALYST",
+  "data_version": 1,
+  "model_gate": "PASS",
+  "value_per_share_cny": 89.2171,
+  "source_fingerprint": "4f1aa8c35ca4c2d80ae349143bef7ac517b6d44f224f31a692fa4b8ce4e1c19d"
+ },
+ "uploaded_offline_review": {
+  "session_id": "frc61a9b7a0afc41f1",
+  "run_id": "c066199130164da2ac19f30ffe978fb9",
+  "status": "REVIEW_ACCEPTED",
+  "model_gate_http": 409,
+  "model_gate": "BLOCKED_AI_REVIEW_MISMATCH"
+ },
+ "independent_recalc": {
+  "checks": [
+   {
+    "name": "raw_2023_revenue",
+    "status": "PASS",
+    "actual": 372037280.0,
+    "expected": 372037280.0,
+    "difference": 0.0,
+    "tolerance": 0.5,
+    "detail": "SQLite facts.raw_value vs model historical value (cogs sign convention)"
+   },
+   {
+    "name": "raw_2023_cogs",
+    "status": "PASS",
+    "actual": 273481373.0,
+    "expected": 273481373.0,
+    "difference": 0.0,
+    "tolerance": 0.5,
+    "detail": "SQLite facts.raw_value vs model historical value (cogs sign convention)"
+   },
+   {
+    "name": "raw_2023_cfo",
+    "status": "PASS",
+    "actual": 57902611.0,
+    "expected": 57902611.0,
+    "difference": 0.0,
+    "tolerance": 0.5,
+    "detail": "SQLite facts.raw_value vs model historical value (cogs sign convention)"
+   },
+   {
+    "name": "raw_2023_net_profit",
+    "status": "PASS",
+    "actual": 33745352.0,
+    "expected": 33745352.0,
+    "difference": 0.0,
+    "tolerance": 0.5,
+    "detail": "SQLite facts.raw_value vs model historical value (cogs sign convention)"
+   },
+   {
+    "name": "raw_2023_total_assets",
+    "status": "PASS",
+    "actual": 486038184.0,
+    "expected": 486038184.0,
+    "difference": 0.0,
+    "tolerance": 0.5,
+    "detail": "SQLite facts.raw_value vs model historical value (cogs sign convention)"
+   },
+   {
+    "name": "raw_2024_revenue",
+    "status": "PASS",
+    "actual": 407149600.0,
+    "expected": 407149600.0,
+    "difference": 0.0,
+    "tolerance": 0.5,
+    "detail": "SQLite facts.raw_value vs model historical value (cogs sign convention)"
+   },
+   {
+    "name": "raw_2024_cogs",
+    "status": "PASS",
+    "actual": 299584935.0,
+    "expected": 299584935.0,
+    "difference": 0.0,
+    "tolerance": 0.5,
+    "detail": "SQLite facts.raw_value vs model historical value (cogs sign convention)"
+   },
+   {
+    "name": "raw_2024_cfo",
+    "status": "PASS",
+    "actual": 60511572.0,
+    "expected": 60511572.0,
+    "difference": 0.0,
+    "tolerance": 0.5,
+    "detail": "SQLite facts.raw_value vs model historical value (cogs sign convention)"
+   },
+   {
+    "name": "raw_2024_net_profit",
+    "status": "PASS",
+    "actual": 38757214.0,
+    "expected": 38757214.0,
+    "difference": 0.0,
+    "tolerance": 0.5,
+    "detail": "SQLite facts.raw_value vs model historical value (cogs sign convention)"
+   },
+   {
+    "name": "raw_2024_total_assets",
+    "status": "PASS",
+    "actual": 604351853.0,
+    "expected": 604351853.0,
+    "difference": 0.0,
+    "tolerance": 0.5,
+    "detail": "SQLite facts.raw_value vs model historical value (cogs sign convention)"
+   },
+   {
+    "name": "raw_2025_revenue",
+    "status": "PASS",
+    "actual": 456451731.0,
+    "expected": 456451731.0,
+    "difference": 0.0,
+    "tolerance": 0.5,
+    "detail": "SQLite facts.raw_value vs model historical value (cogs sign convention)"
+   },
+   {
+    "name": "raw_2025_cogs",
+    "status": "PASS",
+    "actual": 335989528.0,
+    "expected": 335989528.0,
+    "difference": 0.0,
+    "tolerance": 0.5,
+    "detail": "SQLite facts.raw_value vs model historical value (cogs sign convention)"
+   },
+   {
+    "name": "raw_2025_cfo",
+    "status": "PASS",
+    "actual": 53345930.0,
+    "expected": 53345930.0,
+    "difference": 0.0,
+    "tolerance": 0.5,
+    "detail": "SQLite facts.raw_value vs model historical value (cogs sign convention)"
+   },
+   {
+    "name": "raw_2025_net_profit",
+    "status": "PASS",
+    "actual": 44520196.0,
+    "expected": 44520196.0,
+    "difference": 0.0,
+    "tolerance": 0.5,
+    "detail": "SQLite facts.raw_value vs model historical value (cogs sign convention)"
+   },
+   {
+    "name": "raw_2025_total_assets",
+    "status": "PASS",
+    "actual": 608791766.0,
+    "expected": 608791766.0,
+    "difference": 0.0,
+    "tolerance": 0.5,
+    "detail": "SQLite facts.raw_value vs model historical value (cogs sign convention)"
+   },
+   {
+    "name": "balance_2023",
+    "status": "PASS",
+    "actual": 486038184.0,
+    "expected": 486038184.0,
+    "difference": 0.0,
+    "tolerance": 0.5,
+    "detail": "assets - (liabilities + equity)"
+   },
+   {
+    "name": "cash_roll_2023",
+    "status": "PASS",
+    "actual": 59887260.0,
+    "expected": 59887260.0,
+    "difference": 0.0,
+    "tolerance": 0.5,
+    "detail": "cash_begin + CFO + CFI + CFF + FX = cash_end"
+   },
+   {
+    "name": "balance_2024",
+    "status": "PASS",
+    "actual": 604351853.0,
+    "expected": 604351853.0,
+    "difference": 0.0,
+    "tolerance": 0.5,
+    "detail": "assets - (liabilities + equity)"
+   },
+   {
+    "name": "cash_roll_2024",
+    "status": "PASS",
+    "actual": 55118728.0,
+    "expected": 55118728.0,
+    "difference": 0.0,
+    "tolerance": 0.5,
+    "detail": "cash_begin + CFO + CFI + CFF + FX = cash_end"
+   },
+   {
+    "name": "balance_2025",
+    "status": "PASS",
+    "actual": 608791766.0,
+    "expected": 608791766.0,
+    "difference": 0.0,
+    "tolerance": 0.5,
+    "detail": "assets - (liabilities + equity)"
+   },
+   {
+    "name": "cash_roll_2025",
+    "status": "PASS",
+    "actual": 68508670.0,
+    "expected": 68508670.0,
+    "difference": 0.0,
+    "tolerance": 0.5,
+    "detail": "cash_begin + CFO + CFI + CFF + FX = cash_end"
+   },
+   {
+    "name": "balance_2026",
+    "status": "PASS",
+    "actual": 635428710.1223085,
+    "expected": 635428710.1223085,
+    "difference": 0.0,
+    "tolerance": 0.5,
+    "detail": "assets - (liabilities + equity)"
+   },
+   {
+    "name": "pdf_literal_273,481,373",
+    "status": "PASS",
+    "actual": "22f4915d91ada74a37eab8d074aef4c15420f3b1a8b5f5bd5777c00f97d58b86:161",
+    "expected": "273,481,373",
+    "tolerance": null,
+    "detail": "real PDF chunk"
+   },
+   {
+    "name": "pdf_literal_276,409,404",
+    "status": "PASS",
+    "actual": "b17a9b9b84bca1d2a4e4a3cadc5dd5ba5c85e3f1fd2d758acd3315b5b040ecd9:158",
+    "expected": "276,409,404",
+    "tolerance": null,
+    "detail": "real PDF chunk"
+   },
+   {
+    "name": "restatement_cogs_original",
+    "status": "PASS",
+    "actual": -273481373.0,
+    "expected": -273481373,
+    "difference": 0.0,
+    "tolerance": 0.5,
+    "detail": ""
+   },
+   {
+    "name": "restatement_cogs_restated",
+    "status": "PASS",
+    "actual": -276409404.0,
+    "expected": -276409404,
+    "difference": 0.0,
+    "tolerance": 0.5,
+    "detail": ""
+   },
+   {
+    "name": "restatement_cogs_difference",
+    "status": "PASS",
+    "actual": 2928031.0,
+    "expected": 2928031,
+    "difference": 0.0,
+    "tolerance": 0.5,
+    "detail": ""
+   },
+   {
+    "name": "restatement_selling_offset",
+    "status": "PASS",
+    "actual": 2928031.0,
+    "expected": 2928031,
+    "difference": 0.0,
+    "tolerance": 0.5,
+    "detail": ""
+   },
+   {
+    "name": "ratio_2024_roa",
+    "status": "PASS",
+    "actual": 0.07108871630308192,
+    "expected": 0.07108871630308192,
+    "difference": 0.0,
+    "tolerance": 1e-08,
+    "detail": "independent formula"
+   },
+   {
+    "name": "ratio_2024_roe",
+    "status": "PASS",
+    "actual": 0.20302584353948075,
+    "expected": 0.20302584353948075,
+    "difference": 0.0,
+    "tolerance": 1e-08,
+    "detail": "independent formula"
+   },
+   {
+    "name": "ratio_2024_operating_margin",
+    "status": "PASS",
+    "actual": 0.11394767918229565,
+    "expected": 0.11394767918229565,
+    "difference": 0.0,
+    "tolerance": 1e-08,
+    "detail": "independent formula"
+   },
+   {
+    "name": "ratio_2024_debt_ratio",
+    "status": "PASS",
+    "actual": 0.6232866832957323,
+    "expected": 0.6232866832957323,
+    "difference": 0.0,
+    "tolerance": 1e-08,
+    "detail": "independent formula"
+   },
+   {
+    "name": "ratio_2024_current_ratio",
+    "status": "PASS",
+    "actual": 1.1058609531494086,
+    "expected": 1.1058609531494086,
+    "difference": 0.0,
+    "tolerance": 1e-08,
+    "detail": "independent formula"
+   },
+   {
+    "name": "ratio_2024_quick_ratio",
+    "status": "PASS",
+    "actual": 0.9258279165784089,
+    "expected": 0.9258279165784089,
+    "difference": 0.0,
+    "tolerance": 1e-08,
+    "detail": "independent formula"
+   },
+   {
+    "name": "ratio_2024_receivable_turnover",
+    "status": "PASS",
+    "actual": 11.855783044227676,
+    "expected": 11.855783044227676,
+    "difference": 0.0,
+    "tolerance": 1e-08,
+    "detail": "independent formula"
+   },
+   {
+    "name": "ratio_2024_inventory_turnover",
+    "status": "PASS",
+    "actual": 5.413609495753387,
+    "expected": 5.413609495753387,
+    "difference": 0.0,
+    "tolerance": 1e-08,
+    "detail": "independent formula"
+   },
+   {
+    "name": "ratio_2024_payable_turnover",
+    "status": "PASS",
+    "actual": 3.6240648458127525,
+    "expected": 3.6240648458127525,
+    "difference": 0.0,
+    "tolerance": 1e-08,
+    "detail": "independent formula"
+   },
+   {
+    "name": "ratio_2024_receivable_days",
+    "status": "PASS",
+    "actual": 30.78666323754217,
+    "expected": 30.78666323754217,
+    "difference": 0.0,
+    "tolerance": 1e-08,
+    "detail": "independent formula"
+   },
+   {
+    "name": "ratio_2024_inventory_days",
+    "status": "PASS",
+    "actual": 67.42266879174015,
+    "expected": 67.42266879174015,
+    "difference": 0.0,
+    "tolerance": 1e-08,
+    "detail": "independent formula"
+   },
+   {
+    "name": "ratio_2024_payable_days",
+    "status": "PASS",
+    "actual": 100.71563714477165,
+    "expected": 100.71563714477165,
+    "difference": 0.0,
+    "tolerance": 1e-08,
+    "detail": "independent formula"
+   },
+   {
+    "name": "ratio_2024_cash_conversion_cycle",
+    "status": "PASS",
+    "actual": -2.506305115489326,
+    "expected": -2.506305115489326,
+    "difference": 0.0,
+    "tolerance": 1e-08,
+    "detail": "independent formula"
+   },
+   {
+    "name": "ratio_2024_free_cash_flow",
+    "status": "PASS",
+    "actual": 52671936.0,
+    "expected": 52671936.0,
+    "difference": 0.0,
+    "tolerance": 1e-08,
+    "detail": "independent formula"
+   },
+   {
+    "name": "ratio_2024_capex_to_revenue",
+    "status": "PASS",
+    "actual": 0.01925492742716682,
+    "expected": 0.01925492742716682,
+    "difference": 0.0,
+    "tolerance": 1e-08,
+    "detail": "independent formula"
+   },
+   {
+    "name": "ratio_2025_roa",
+    "status": "PASS",
+    "actual": 0.07339641457570903,
+    "expected": 0.07339641457570903,
+    "difference": 0.0,
+    "tolerance": 1e-08,
+    "detail": "independent formula"
+   },
+   {
+    "name": "ratio_2025_roe",
+    "status": "PASS",
+    "actual": 0.19976487015079858,
+    "expected": 0.19976487015079858,
+    "difference": 0.0,
+    "tolerance": 1e-08,
+    "detail": "independent formula"
+   },
+   {
+    "name": "ratio_2025_operating_margin",
+    "status": "PASS",
+    "actual": 0.11606653979366768,
+    "expected": 0.11606653979366768,
+    "difference": 0.0,
+    "tolerance": 1e-08,
+    "detail": "independent formula"
+   },
+   {
+    "name": "ratio_2025_debt_ratio",
+    "status": "PASS",
+    "actual": 0.6116500974489198,
+    "expected": 0.6116500974489198,
+    "difference": 0.0,
+    "tolerance": 1e-08,
+    "detail": "independent formula"
+   },
+   {
+    "name": "ratio_2025_current_ratio",
+    "status": "PASS",
+    "actual": 1.2134016291396477,
+    "expected": 1.2134016291396477,
+    "difference": 0.0,
+    "tolerance": 1e-08,
+    "detail": "independent formula"
+   },
+   {
+    "name": "ratio_2025_quick_ratio",
+    "status": "PASS",
+    "actual": 1.0251899172849497,
+    "expected": 1.0251899172849497,
+    "difference": 0.0,
+    "tolerance": 1e-08,
+    "detail": "independent formula"
+   },
+   {
+    "name": "ratio_2025_receivable_turnover",
+    "status": "PASS",
+    "actual": 11.97265028973271,
+    "expected": 11.97265028973271,
+    "difference": 0.0,
+    "tolerance": 1e-08,
+    "detail": "independent formula"
+   },
+   {
+    "name": "ratio_2025_inventory_turnover",
+    "status": "PASS",
+    "actual": 5.251148259523774,
+    "expected": 5.251148259523774,
+    "difference": 0.0,
+    "tolerance": 1e-08,
+    "detail": "independent formula"
+   },
+   {
+    "name": "ratio_2025_payable_turnover",
+    "status": "PASS",
+    "actual": 3.4200728816834665,
+    "expected": 3.4200728816834665,
+    "difference": 0.0,
+    "tolerance": 1e-08,
+    "detail": "independent formula"
+   },
+   {
+    "name": "ratio_2025_receivable_days",
+    "status": "PASS",
+    "actual": 30.486148945067754,
+    "expected": 30.486148945067754,
+    "difference": 0.0,
+    "tolerance": 1e-08,
+    "detail": "independent formula"
+   },
+   {
+    "name": "ratio_2025_inventory_days",
+    "status": "PASS",
+    "actual": 69.50860687241419,
+    "expected": 69.50860687241419,
+    "difference": 0.0,
+    "tolerance": 1e-08,
+    "detail": "independent formula"
+   },
+   {
+    "name": "ratio_2025_payable_days",
+    "status": "PASS",
+    "actual": 106.72287188813813,
+    "expected": 106.72287188813813,
+    "difference": 0.0,
+    "tolerance": 1e-08,
+    "detail": "independent formula"
+   },
+   {
+    "name": "ratio_2025_cash_conversion_cycle",
+    "status": "PASS",
+    "actual": -6.728116070656185,
+    "expected": -6.728116070656185,
+    "difference": 0.0,
+    "tolerance": 1e-08,
+    "detail": "independent formula"
+   },
+   {
+    "name": "ratio_2025_free_cash_flow",
+    "status": "PASS",
+    "actual": 42204041.0,
+    "expected": 42204041.0,
+    "difference": 0.0,
+    "tolerance": 1e-08,
+    "detail": "independent formula"
+   },
+   {
+    "name": "ratio_2025_capex_to_revenue",
+    "status": "PASS",
+    "actual": 0.02440978583998403,
+    "expected": 0.02440978583998403,
+    "difference": 0.0,
+    "tolerance": 1e-08,
+    "detail": "independent formula"
+   },
+   {
+    "name": "dcf_ev",
+    "status": "PASS",
+    "actual": 643075410.0198259,
+    "expected": 643075410.019821,
+    "difference": 4.887580871582031e-06,
+    "tolerance": 1.0,
+    "detail": ""
+   },
+   {
+    "name": "dcf_net_debt",
+    "status": "PASS",
+    "actual": -34719602.14293161,
+    "expected": -34719602.142932,
+    "difference": 3.8743019104003906e-07,
+    "tolerance": 1.0,
+    "detail": ""
+   },
+   {
+    "name": "dcf_equity",
+    "status": "PASS",
+    "actual": 677795012.1627575,
+    "expected": 677795012.162753,
+    "difference": 4.5299530029296875e-06,
+    "tolerance": 1.0,
+    "detail": ""
+   },
+   {
+    "name": "dcf_per_share",
+    "status": "PASS",
+    "actual": 89.21706526512959,
+    "expected": 89.2171,
+    "difference": -3.473487041105727e-05,
+    "tolerance": 0.01,
+    "detail": ""
+   },
+   {
+    "name": "dcf_terminal_share",
+    "status": "PASS",
+    "actual": 0.8296554289438364,
+    "expected": 0.829655,
+    "difference": 4.2894383633917954e-07,
+    "tolerance": 1e-06,
+    "detail": ""
+   },
+   {
+    "name": "dcf_wacc_gt_g",
+    "status": "PASS",
+    "actual": 0.085,
+    "expected": "> 0.02",
+    "tolerance": null,
+    "detail": "WACC must exceed terminal growth"
+   },
+   {
+    "name": "dcf_finite",
+    "status": "PASS",
+    "actual": [
+     643075410.0198259,
+     677795012.1627575,
+     89.21706526512959
+    ],
+    "expected": "finite",
+    "tolerance": null,
+    "detail": "no NaN/Inf"
+   }
+  ],
+  "passed": 65,
+  "failed": 0,
+  "model": "B_uploaded_formal_model.json",
+  "run_id": "ddabf85b777c43a09dd1a69e7e7403ab"
+ },
+ "negative": [
+  {
+   "check": "illegal_wacc_le_growth",
+   "status": "PASS",
+   "http": 200,
+   "detail": "WACC must exceed terminal growth"
+  },
+  {
+   "check": "invalid_page_rejected",
+   "status": "PASS",
+   "http": 422,
+   "detail": "Cited page is not part of the cited filing"
+  },
+  {
+   "check": "fake_filing_rejected",
+   "status": "PASS",
+   "http": 422,
+   "detail": "The cited filing does not exist in this workspace"
+  },
+  {
+   "check": "fixed_demo_history_excludes_2025",
+   "status": "PASS",
+   "http": 200,
+   "detail": [
+    2023,
+    2024
+   ]
+  }
+ ],
+ "totals": {
+  "online_tokens": 29556,
+  "online_requests": 12
+ },
+ "wiki_ui": {
+  "wiki_id": "2cbb15dfc15440c8b70c9388c26607b9",
+  "workspace": "ac000000-0000-4000-8000-000000000001",
+  "source_run": "dac20302a5104848a6fd2a641e8a6e05",
+  "source_claim": "51cd9ed7a6b2c1a8",
+  "screenshot": "data/acceptance/screenshots/E_wiki_ui_approval.png",
+  "note": "approved by clicking the real UI Approve button; UI does not expose a reviewer field, so TEST_ANALYST identity is recorded only for the API-driven approval in the online workspace"
+ }
+}

@@ -1,0 +1,8 @@
+# Optional extras. The core FastAPI app and offline demo do not need these.
+# Semantic retrieval (downloads a sentence-transformers/BGE-style model on first use):
+sentence-transformers>=3,<6
+
+# Optional legacy research/evaluation scripts and workbook pipelines:
+pandas>=2.2,<3
+numpy>=1.26,<3
+pdfplumber>=0.11,<1

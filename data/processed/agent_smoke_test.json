@@ -1,0 +1,104 @@
+{
+  "as_of_date": "2026-06-30",
+  "total": 24,
+  "passed": 24,
+  "failed": 0,
+  "results": [
+    {
+      "test": "Midea: search_filings",
+      "status": "PASS"
+    },
+    {
+      "test": "Midea: series/revenue",
+      "status": "PASS"
+    },
+    {
+      "test": "Midea: retrieval/revenue",
+      "status": "PASS"
+    },
+    {
+      "test": "Midea: series/inventory",
+      "status": "PASS"
+    },
+    {
+      "test": "Midea: retrieval/inventory",
+      "status": "PASS"
+    },
+    {
+      "test": "Midea: series/accounts_receivable",
+      "status": "PASS"
+    },
+    {
+      "test": "Midea: retrieval/accounts_receivable",
+      "status": "PASS"
+    },
+    {
+      "test": "Midea: disclosure_comparison",
+      "status": "PASS"
+    },
+    {
+      "test": "Gree: search_filings",
+      "status": "PASS"
+    },
+    {
+      "test": "Gree: series/revenue",
+      "status": "PASS"
+    },
+    {
+      "test": "Gree: retrieval/revenue",
+      "status": "PASS"
+    },
+    {
+      "test": "Gree: series/inventory",
+      "status": "PASS"
+    },
+    {
+      "test": "Gree: retrieval/inventory",
+      "status": "PASS"
+    },
+    {
+      "test": "Gree: series/accounts_receivable",
+      "status": "PASS"
+    },
+    {
+      "test": "Gree: retrieval/accounts_receivable",
+      "status": "PASS"
+    },
+    {
+      "test": "Gree: disclosure_comparison",
+      "status": "PASS"
+    },
+    {
+      "test": "BYD: search_filings",
+      "status": "PASS"
+    },
+    {
+      "test": "BYD: series/revenue",
+      "status": "PASS"
+    },
+    {
+      "test": "BYD: retrieval/revenue",
+      "status": "PASS"
+    },
+    {
+      "test": "BYD: series/inventory",
+      "status": "PASS"
+    },
+    {
+      "test": "BYD: retrieval/inventory",
+      "status": "PASS"
+    },
+    {
+      "test": "BYD: series/accounts_receivable",
+      "status": "PASS"
+    },
+    {
+      "test": "BYD: retrieval/accounts_receivable",
+      "status": "PASS"
+    },
+    {
+      "test": "BYD: disclosure_comparison",
+      "status": "PASS"
+    }
+  ]
+}
