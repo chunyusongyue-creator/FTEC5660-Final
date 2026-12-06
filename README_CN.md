@@ -11,7 +11,7 @@
 Windows PowerShell：
 
 ```powershell
-git clone <YOUR_GITHUB_REPOSITORY_URL> FTEC5660-Final
+git clone https://github.com/chunyusongyue-creator/FTEC5660-Final.git FTEC5660-Final
 cd FTEC5660-Final
 py -3.12 -m venv .venv
 .venv\Scripts\Activate.ps1
@@ -63,7 +63,7 @@ Copy-Item .env.example .env
 完整实验矩阵、状态和真实 Run ID 见英文 [README.md](README.md) 第 10 节；摘要：
 
 1. 内置离线 Demo — PASS
-2. 固定历史预测 — PASS（2025 事后评价工作簿未提交，PARTIAL）
+2. 固定历史预测 — PASS（含 2025 事后评价工作簿）
 3. 真实 PDF 上传 + 离线调查 — PARTIAL（调查/审核 PASS；正式模型被 AI 门禁正确 409）
 4. DeepSeek 无知识基线 — PASS
 5. 历史 RAG 参考 — PASS（实际影响 Planner）
@@ -87,6 +87,25 @@ Copy-Item .env.example .env
 已保存结果和截图在 `docs/acceptance_artifacts/`；详细报告见
 [FINAL_BUSINESS_ACCEPTANCE.md](FINAL_BUSINESS_ACCEPTANCE.md) 和
 [FINAL_BUSINESS_ACCEPTANCE.json](FINAL_BUSINESS_ACCEPTANCE.json)。
+
+
+## Excel 工作簿（已提交）
+
+- `docs/financial_workbooks/AlphaResearch_Midea_Financial_Backtest.xlsx`
+  SHA-256 `B158C643F6209DED389FE96B35D235142A910246F41D7B4D84BB10A1710FF8D6`
+- `docs/financial_workbooks/AlphaResearch_Midea_2025_Forecast_vs_Actual.xlsx`
+  SHA-256 `44F49D170CFAF35D59666E981F65F63A508F7592DD9A9E7E87E5FEE0AE4F105E`
+  包含固定模型 `two-mode-demo-2`、PIT 2025-03-30、股本 7,655,955,883、每股 109.8867 CNY。
+
+从种子数据库重新生成（不调用 DeepSeek）：
+
+```powershell
+$env:PYTHONPATH=(Get-Location).Path
+.venv\Scripts\python.exe scripts\build_backtest_payload.py
+.venv\Scripts\python.exe scripts\build_demo_eval_payload.py
+python scripts\write_workbook.py --payload .ui-temp\backtest_payload.json --out outputs\AlphaResearch_Midea_Financial_Backtest.xlsx
+python scripts\write_workbook.py --payload .ui-temp\demo_eval_payload.json --out outputs\AlphaResearch_Midea_2025_Forecast_vs_Actual.xlsx
+```
 
 ## 重要限制
 

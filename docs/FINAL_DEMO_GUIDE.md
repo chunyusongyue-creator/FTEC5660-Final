@@ -3,7 +3,7 @@
 ## 1. 启动
 
 ```powershell
-cd C:\Users\Lenovo\Desktop\AlphaResearch-AI
+cd AlphaResearch-AI
 .\.venv\Scripts\python.exe -m uvicorn app:app --host 127.0.0.1 --port 8000
 ```
 

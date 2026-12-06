@@ -174,7 +174,7 @@ Requirements:
 ### Windows
 
 ```powershell
-git clone <YOUR_GITHUB_REPOSITORY_URL> FTEC5660-Final
+git clone https://github.com/chunyusongyue-creator/FTEC5660-Final.git FTEC5660-Final
 cd FTEC5660-Final
 py -3.12 -m venv .venv
 .venv\Scripts\Activate.ps1
@@ -189,7 +189,7 @@ Open **http://127.0.0.1:8000** (API docs: `/docs`).
 ### macOS / Linux
 
 ```bash
-git clone <YOUR_GITHUB_REPOSITORY_URL> FTEC5660-Final
+git clone https://github.com/chunyusongyue-creator/FTEC5660-Final.git FTEC5660-Final
 cd FTEC5660-Final
 python3 -m venv .venv
 . .venv/bin/activate
@@ -282,7 +282,7 @@ not executed in this acceptance.
 | ID | Experiment | Data | PIT | API | UI steps | Expected outcome | Status | Saved result |
 |---|---|---|---|---|---:|---|---|---|
 | 1 | Built-in offline demo | Seed DB | 2025-03-30 / 2026-12-03 | No | Investigation → Run Midea Offline Demo / Start | 0 LLM/tokens, report, evidence, stop reason | **PASS** | Runs `dac20302...`, `d13ceb46...` |
-| 2 | Fixed historical forecast | 2023–2024 actuals | 2025-03-30 | No | Financial Modelling → fixed demo | 2025–2027 forecast; no 2025 actual input | **PASS** (forecast); **PARTIAL** (2025 evaluation workbook not committed) | `data/seed/midea_2025_forecast.json` |
+| 2 | Fixed historical forecast | 2023–2024 actuals | 2025-03-30 | No | Financial Modelling → fixed demo | 2025–2027 forecast; no 2025 actual input | **PASS** (forecast and evaluation workbook) | `docs/financial_workbooks/AlphaResearch_Midea_2025_Forecast_vs_Actual.xlsx` |
 | 3 | Real PDF upload + offline investigation | Uploaded 2023–2025 PDFs | 2026-12-03 | No | Watchlist upload → Review start/investigate | Uploaded data/source ids; formal model gate | **PARTIAL** (investigation/review PASS; formal model correctly 409) | Review `frc61a9b7...`, run `c066199...` |
 | 4 | DeepSeek baseline, no knowledge | Seed DB | 2026-12-03 | Yes | Investigation → DeepSeek → Start | real requests/tools/verifier | **PASS** | Run `24eb48a5...`, 10,168 tokens |
 | 5 | Historical RAG reference | Seed DB + prior run | 2026-12-03 | Yes | same settings, second run | RAG retrieved and affects planning; not a fact | **PASS** | Run `99850b0f...`, 2 hints |
@@ -299,7 +299,6 @@ causal experiment: LLM sampling, cache state, PIT and the growing history all af
 the numbers. Do not attribute all token changes to RAG/Wiki.
 
 ## 11. Experimental Results
-
 Backend:
 - `python -m pytest -q tests`: **427 passed, 5 skipped, 1 warning**.
   - 3 skips: `openpyxl` not installed in the acceptance venv.
@@ -325,6 +324,28 @@ Real DeepSeek runs (model `deepseek-flash`):
 
 One additional AI-assumption call generated 3 proposals; its token usage is not
 exposed by the current UI/API and is marked **UNKNOWN**. No key is committed.
+
+## 11.1 Financial Workbooks (committed deliverables)
+
+Two real Excel workbooks are included under `docs/financial_workbooks/`:
+
+| Workbook | Contents | SHA-256 |
+|---|---|---|
+| [`AlphaResearch_Midea_Financial_Backtest.xlsx`](docs/financial_workbooks/AlphaResearch_Midea_Financial_Backtest.xlsx) | Historical backtest: data sources, annual/Q3 backtest, baseline comparison, PIT audit, assumptions, forward forecast and validation. | `B158C643F6209DED389FE96B35D235142A910246F41D7B4D84BB10A1710FF8D6` |
+| [`AlphaResearch_Midea_2025_Forecast_vs_Actual.xlsx`](docs/financial_workbooks/AlphaResearch_Midea_2025_Forecast_vs_Actual.xlsx) | Fixed 2025 forecast vs later actual, PIT audit, assumptions, model validation and valuation (model `two-mode-demo-2`, shares 7,655,955,883, value 109.8867 CNY/share). | `44F49D170CFAF35D59666E981F65F63A508F7592DD9A9E7E87E5FEE0AE4F105E` |
+
+Regenerate from the seeded database (no DeepSeek call):
+
+```powershell
+# Windows PowerShell, from the repository root
+$env:PYTHONPATH=(Get-Location).Path
+.venv\Scripts\python.exe scripts\build_backtest_payload.py
+.venv\Scripts\python.exe scripts\build_demo_eval_payload.py
+python scripts\write_workbook.py --payload .ui-temp\backtest_payload.json --out outputs\AlphaResearch_Midea_Financial_Backtest.xlsx
+python scripts\write_workbook.py --payload .ui-temp\demo_eval_payload.json --out outputs\AlphaResearch_Midea_2025_Forecast_vs_Actual.xlsx
+```
+
+On macOS/Linux use `PYTHONPATH=. python ...` and forward slashes. The payload scripts read the real filings/model; the writer only formats rows and does not calculate financial figures.
 
 ## 12. Repository Structure
 
@@ -434,7 +455,10 @@ python scripts/independent_financial_recalc.py
 
 ## 15. Documentation
 
-- [DATA_MANIFEST.md](DATA_MANIFEST.md) — seed, PDF hashes, official sources.
+- [README_CN.md](README_CN.md) — Chinese quick start and links.
+- [DATA_MANIFEST.md](DATA_MANIFEST.md) — seed, PDF hashes, official sources, workbook hashes.
+- [CLEAN_CLONE_VERIFICATION.md](CLEAN_CLONE_VERIFICATION.md) — clean-checkout reproduction result.
+- `docs/financial_workbooks/` — two real, final-version Excel workbooks.
 - [FINAL_BUSINESS_ACCEPTANCE.md](FINAL_BUSINESS_ACCEPTANCE.md) — real business acceptance.
 - [FINAL_BUSINESS_ACCEPTANCE.json](FINAL_BUSINESS_ACCEPTANCE.json) — machine-readable.
 - [RAG_WIKI_COMPARISON.md](RAG_WIKI_COMPARISON.md) — three-stage comparison.

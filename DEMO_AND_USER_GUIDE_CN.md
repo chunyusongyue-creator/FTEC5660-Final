@@ -1,5 +1,7 @@
 # AlphaResearch AI — 网页操作与演示手册（中文）
 
+> 重要：本手册中的 `data/acceptance/`、`data/uploads/` 是本地持久化演示环境，**不在 Git 仓库中**；公开仓库提供的是 `data/seed/` 种子和 `docs/acceptance_artifacts/` 脱敏证据。普通用户请按 `README.md` 的安装步骤创建自己的新运行。
+
 适用版本：`fec6eb6`  
 验收 ID：`ALPHA-BA-20261206`  
 本手册基于 2026-12-06 真实 Edge 操作编写；所有按钮、页面、Run ID、截图均来自本次实际运行。
@@ -76,7 +78,7 @@ powershell -ExecutionPolicy Bypass -File .\scripts\start_acceptance.ps1
 3. 查看历史区间：2023–2024；预测：2025–2027；PIT：2025-03-30。
 4. 查看三表、DCF、Base/Bull/Bear、敏感性。
 5. 下载 JSON/Markdown 按钮在模型页底部。
-6. 若需 2025 实际评价，使用 `outputs/AlphaResearch_Midea_2025_Forecast_vs_Actual.xlsx`（本次未重新生成；已有文件）。
+6. 若需 2025 实际评价，使用已交付的 `docs/financial_workbooks/AlphaResearch_Midea_2025_Forecast_vs_Actual.xlsx`。
 
 本次固定模型导出：
 - `data/acceptance/exports/A_fixed_demo_model.json`

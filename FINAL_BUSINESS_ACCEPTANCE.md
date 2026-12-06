@@ -1,5 +1,7 @@
 # AlphaResearch AI — 最终业务验收报告
 
+> 说明：`data/acceptance/` 是本次验收机器上的持久化演示库，未提交 Git；公开仓库只包含脱敏的 `docs/acceptance_artifacts/`。其他开发者 clone 后不会自动拥有这些历史运行，需要按 README 重新生成。
+
 验收 ID：`ALPHA-BA-20261206`  
 冻结版本：`fec6eb6`（HEAD，业务代码未修改）  
 验收日期：2026-12-06  
@@ -63,7 +65,7 @@ Run `ddabf85b777c43a09dd1a69e7e7403ab`（workspace `...002`）：3 次请求，1
 - claims 同上；证据 6 条。
 - Review Session `fr9af9015be73a4fd1`：`TEST_ANALYST` 接受，数据版本 1，source fingerprint `4f1aa8c3...`。
 - 正式模型 PASS：EV 643,075,410.02；Equity 677,795,012.16；每股 **89.2171 CNY**；WACC 8.5%；g 2.0%；净债务 -34,719,602.14（净现金）。
-- 模型导出：`data/acceptance/exports/B_uploaded_formal_model.json`。
+- 模型导出：`docs/acceptance_artifacts/B_uploaded_formal_model.json`。
 
 ## 3. 历史 RAG 学习闭环
 
@@ -119,7 +121,7 @@ PIT 限制：在原始 PIT 2026-12-03 下，Wiki 审批时间晚于 PIT，按严
 - 2024/2025 ROA、ROE、营业利润率、资产负债率、流动/速动比率、应收/存货/应付周转与天数、CCC、FCF、CapEx/营收；
 - DCF EV、净债务、股权价值、每股价值、终值占比；WACC>g；输出有限非 NaN/Inf。
 
-明细：`data/acceptance/exports/independent_recalc.json`。
+明细：`docs/acceptance_artifacts/independent_recalc.json`。
 
 ## 6. 负向与安全验收
 
@@ -199,7 +201,7 @@ AI 辅助预测：1 次真实调用，生成 3 条 proposal；当前 UI/API 未�
 
 ## 12. AI 提案表隔离限制
 
-当前冻结代码把 `ai_proposals` 存在全局 `data/processed/research.db`，不是 workspace 级隔离。验收产生的 3 条 proposal 已保存到 `data/acceptance/exports/G_ai_proposals.json`，随后从全局表删除，以恢复生产/测试隔离基线并保证最终 Edge smoke 111/111。  
+当前冻结代码把 `ai_proposals` 存在全局 `data/processed/research.db`，不是 workspace 级隔离。验收产生的 3 条 proposal 已保存到 `docs/acceptance_artifacts/G_ai_proposals.json`，随后从全局表删除，以恢复生产/测试隔离基线并保证最终 Edge smoke 111/111。
 这是当前实现的真实限制；不修改冻结生产代码。
 
 ## 13. 持久化演示环境

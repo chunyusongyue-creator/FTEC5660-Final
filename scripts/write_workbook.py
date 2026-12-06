@@ -5,6 +5,7 @@ by the project virtual environment from the real filings and model.
 """
 from __future__ import annotations
 
+import argparse
 import json
 import pathlib
 
@@ -85,8 +86,21 @@ def write_sheet(wb, spec: dict) -> None:
 
 
 def main() -> None:
-    payload = json.loads(PAYLOAD.read_text(encoding='utf-8'))
-    out = ROOT / payload.get('output', '') if payload.get('output') else DEFAULT_OUT
+    parser = argparse.ArgumentParser(description='Write a formatted workbook from a JSON payload.')
+    parser.add_argument('--payload', type=pathlib.Path, default=PAYLOAD,
+                        help='Payload JSON produced by build_backtest_payload.py or '
+                             'build_demo_eval_payload.py')
+    parser.add_argument('--out', type=pathlib.Path, default=None,
+                        help='Optional output .xlsx path; otherwise payload["output"] '
+                             'or the historical backtest default is used')
+    args = parser.parse_args()
+    payload = json.loads(args.payload.read_text(encoding='utf-8'))
+    if args.out is not None:
+        out = args.out
+    elif payload.get('output'):
+        out = ROOT / payload['output']
+    else:
+        out = DEFAULT_OUT
     wb = Workbook()
     wb.remove(wb.active)
     for spec in payload['sheets']:

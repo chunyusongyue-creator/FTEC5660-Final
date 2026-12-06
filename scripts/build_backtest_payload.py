@@ -307,6 +307,7 @@ def main() -> None:
         sheet('Validation', ['Check', 'Result', 'Detail'],
               build_validation(payload, forward), [38, 30, 90]),
     ]
+    OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps({'sheets': sheets}, ensure_ascii=False, indent=1),
                    encoding='utf-8')
     print('payload written', OUT, 'sheets', [item['name'] for item in sheets])

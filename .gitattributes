@@ -1,0 +1,7 @@
+# Keep the canonical demo snapshot byte-stable across Windows/macOS/Linux checkouts.
+data/seed/midea_2025_forecast.json text eol=lf
+
+# Binary deliverables must not be line-ending converted.
+*.xlsx binary
+*.pdf binary
+*.gz binary

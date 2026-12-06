@@ -8,7 +8,7 @@ echo AlphaResearch AI - Complete Setup
 echo ==========================================
 echo.
 if not exist ".venv\Scripts\python.exe" (
-  echo [1/3] Creating isolated Python environment...
+  echo [1/4] Creating isolated Python environment...
   py -3.12 -m venv .venv 2>nul
   if errorlevel 1 py -3 -m venv .venv
   if errorlevel 1 (
@@ -18,7 +18,7 @@ if not exist ".venv\Scripts\python.exe" (
     exit /b 1
   )
 )
-echo [2/3] Installing required Python packages...
+echo [2/4] Installing required Python packages...
 ".venv\Scripts\python.exe" -m pip install --disable-pip-version-check -r requirements-app.txt
 if errorlevel 1 (
   echo.

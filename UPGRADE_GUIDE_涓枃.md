@@ -5,13 +5,13 @@
 ## 使用方法（Windows）
 
 1. 在 VS Code 的终端按 `Ctrl+C` 停止正在运行的 `uvicorn`。
-2. 备份现有 `C:\Users\Lenovo\Desktop\AlphaResearch-AI` 文件夹；尤其保留 `data/processed/agent_runtime.db`、`data/uploads` 和 `.env`。
+2. 备份现有项目文件夹（例如 `AlphaResearch-AI`）；尤其保留 `data/processed/agent_runtime.db`、`data/uploads` 和 `.env`。
 3. 将本补丁 ZIP **解压到 Windows 桌面**。解压后有 `AlphaResearch-AI` 文件夹，保持里面的 `src/agentic`、`web/static` 等原目录结构。
 4. 将这个补丁文件夹的**内部文件与子文件夹**复制/合并到桌面**已有的** `AlphaResearch-AI` 文件夹，选择覆盖同名源码。勿放成 `AlphaResearch-AI/AlphaResearch-AI` 两层。**不要删除原项目中的其它文件**。
 5. 在 VS Code 打开原 `AlphaResearch-AI` 文件夹，在终端运行：
 
 ```powershell
-cd "C:\Users\Lenovo\Desktop\AlphaResearch-AI"
+cd AlphaResearch-AI
 .\.venv\Scripts\python.exe -m pip install -r requirements-app.txt
 .\.venv\Scripts\python.exe -c "from src.agentic import company_report,finance,store,tools,workflow; import app; print('IMPORT OK')"
 .\.venv\Scripts\python.exe -m uvicorn app:app --host 127.0.0.1 --port 8000 --reload

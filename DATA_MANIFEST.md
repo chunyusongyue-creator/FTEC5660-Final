@@ -10,8 +10,8 @@ Git; download them from the official disclosure channels and place them in
 
 | File | Purpose | Size | SHA-256 |
 |---|---|---:|---|
-| `data/seed/research.db.gz` | Compressed demo research database: 11 filings, 126 extracted facts, 5,939 source chunks. No runs, Wiki, RAG or AI proposals. | 2,170,681 | `AE1073B158BDDBC63FF94F28258609BBDE537172FF55FC23E837EA603EF599AC` |
-| `data/seed/midea_2025_forecast.json` | Frozen fixed-demo forecast snapshot, model `two-mode-demo-2`. | 3,411 | `68E9136F61BD148D65EEFE7332DEC4E410B06ABBF4B2F89F498A064AD7F12ADB` |
+| `data/seed/research.db.gz` | Compressed demo research database: 11 filings, 126 extracted facts, 5,939 source chunks, relative PDF paths only. No runs, Wiki, RAG or AI proposals. | 2,143,361 | `226842714AC69B9530CD3AB407B1723604B01F5D4A9907AAA5C6205DDD68B0B4` |
+| `data/seed/midea_2025_forecast.json` | Frozen fixed-demo forecast snapshot, model `two-mode-demo-2` (canonical Git blob; Windows CRLF checkout is 3,411 bytes but the same JSON). | 3,268 | `19054CCBDF362C6E3A5E0DE7B77A2F965858697954E4D9ABE4D96800CDE86F20` |
 
 Initialize with:
 
@@ -70,22 +70,32 @@ upload tests skip if absent.
 - `B_uploaded_formal_model.json` — representative formal model export.
 - `G_ai_proposals.json` — 3 AI proposals (no key, no token usage).
 - `acceptance_state.json` — Run IDs, metadata and checks from the acceptance run.
-- screenshots: Home, model, upload, RAG, Wiki approval, uploaded online.
+- screenshots: Home, model, upload, RAG, Wiki approval, uploaded online, clean-clone UI.
 
 These are **evidence artifacts**, not a runnable history database. The full
 persistent acceptance database stays local at `data/acceptance/agent_runtime.db`
 and is intentionally not committed.
 
-## 5. Optional Excel workbooks
+## 5. Excel workbooks (committed final versions)
 
-The course workbook files are generated artifacts and are not committed:
-- `outputs/AlphaResearch_Midea_Financial_Backtest.xlsx`
-- `outputs/AlphaResearch_Midea_2025_Forecast_vs_Actual.xlsx`
+The final workbooks are committed under `docs/financial_workbooks/`:
 
-To regenerate, install `openpyxl` (included in `requirements-app.txt`) and run
-the workbook scripts in `scripts/`. The three workbook-dependent tests skip with
-a clear `openpyxl`/workbook reason when the files are absent; this does not
-affect the core app.
+| Workbook | Purpose | Bytes | SHA-256 |
+|---|---|---:|---|
+| `AlphaResearch_Midea_Financial_Backtest.xlsx` | Historical backtest, sources, baseline, PIT audit and forward model. | 19,462 | `B158C643F6209DED389FE96B35D235142A910246F41D7B4D84BB10A1710FF8D6` |
+| `AlphaResearch_Midea_2025_Forecast_vs_Actual.xlsx` | Fixed 2025 forecast vs later actual, assumptions, PIT audit, validation and valuation (two-mode-demo-2; shares 7,655,955,883; 109.8867 CNY/share). | 23,302 | `44F49D170CFAF35D59666E981F65F63A508F7592DD9A9E7E87E5FEE0AE4F105E` |
+
+The copies under `outputs/` are generated locally and are ignored by Git. Regenerate:
+
+```powershell
+$env:PYTHONPATH=(Get-Location).Path
+.venv\Scripts\python.exe scripts\build_backtest_payload.py
+.venv\Scripts\python.exe scripts\build_demo_eval_payload.py
+python scripts\write_workbook.py --payload .ui-temp\backtest_payload.json --out outputs\AlphaResearch_Midea_Financial_Backtest.xlsx
+python scripts\write_workbook.py --payload .ui-temp\demo_eval_payload.json --out outputs\AlphaResearch_Midea_2025_Forecast_vs_Actual.xlsx
+```
+
+`openpyxl` is in `requirements-app.txt`; `write_workbook.py` only formats the payload and does not calculate financial figures. The workbook-dependent tests skip only when `openpyxl` or the expected workbook is absent.
 
 ## 6. What must not be committed
 

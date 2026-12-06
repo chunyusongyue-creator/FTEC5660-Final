@@ -1,5 +1,7 @@
 # AlphaResearch AI — 5–10 分钟答辩快速演示
 
+> `data/acceptance/` 与 `data/uploads/` 为本机持久化验收环境，不在 Git；公开复现请使用 `README.md` 的 seed 初始化流程和 `docs/acceptance_artifacts/`。
+
 冻结版本：`fec6eb6`  
 启动：`powershell -ExecutionPolicy Bypass -File .\scripts\start_acceptance.ps1`  
 地址：`http://127.0.0.1:8020`

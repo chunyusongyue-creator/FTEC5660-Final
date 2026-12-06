@@ -175,6 +175,30 @@ def main() -> None:
                ['AI run', ai_status, ai_reason]], [34, 16, 70]),
     ]
 
+    valuation = snapshot.get('valuation') or {}
+    valuation_inputs = snapshot.get('assumptions') or {}
+    valuation_rows = [
+        ['Model version', snapshot.get('model_version', 'NOT_RECORDED')],
+        ['Snapshot hash', snapshot.get('snapshot_hash', '')],
+        ['Research PIT', snapshot.get('research_pit', '')],
+        ['Shares outstanding', valuation_inputs.get('shares_outstanding'),
+         'shares', 'FROZEN_AT_PIT'],
+        ['WACC', valuation_inputs.get('wacc'), 'ratio', 'ASSUMPTION'],
+        ['Terminal growth', valuation_inputs.get('terminal_growth'), 'ratio', 'ASSUMPTION'],
+        ['Cash availability ratio', valuation_inputs.get('cash_availability_ratio'),
+         'ratio', 'ASSUMPTION'],
+        ['Enterprise value', money(valuation.get('enterprise_value')), 'CNY mn', 'MODEL_OUTPUT'],
+        ['Equity value', money(valuation.get('equity_value')), 'CNY mn', 'MODEL_OUTPUT'],
+        ['Net debt', money(valuation.get('net_debt')), 'CNY mn', 'MODEL_OUTPUT'],
+        ['Value per share', valuation.get('value_per_share_cny'), 'CNY', 'MODEL_OUTPUT'],
+        ['Terminal value share', valuation.get('terminal_value_share', 'NOT_RECORDED'),
+         'ratio', 'MODEL_OUTPUT'],
+        ['Share capital source', str((valuation_inputs.get('shares_outstanding_source') or {}).get('filing_id', '')),
+         'filing_id', 'PIT_VISIBLE_ANNUAL_REPORT'],
+        ['Share capital source page',
+         (valuation_inputs.get('shares_outstanding_source') or {}).get('page'),
+         'page', 'PIT_VISIBLE_ANNUAL_REPORT'],
+    ]
     sheets = [
         sheet('README', None, readme, [22, 110], freeze=False, filters=False),
         sheet('Historical_2023_2024',
@@ -202,6 +226,8 @@ def main() -> None:
               pit_rows, [34, 46, 14]),
         sheet('Model_Validation', ['Check', 'Result', 'Detail'],
               validation_rows, [40, 20, 70]),
+        sheet('Valuation', ['Item', 'Value', 'Unit', 'Status'],
+              valuation_rows, [30, 24, 12, 28]),
         *ai_sheets,
         sheet('Wiki_AB_Comparison', ['Item', 'Value'],
               [['Status', 'NOT_RUN'],
@@ -209,6 +235,7 @@ def main() -> None:
                ['Recorded runs', 'See /api/live/compare for persisted runs only.']],
               [24, 90]),
     ]
+    OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps({'output': XLSX, 'sheets': sheets}, ensure_ascii=False,
                               indent=1), encoding='utf-8')
     print('payload written', OUT)
