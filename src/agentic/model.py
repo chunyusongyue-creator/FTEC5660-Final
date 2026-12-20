@@ -4,7 +4,7 @@ import json, os
 from .tools import SPECS,ToolRegistry
 
 class DeepSeek:
-    def __init__(self):
+    def __init__(self, max_retries=None):
         from dotenv import load_dotenv
         from .store import ROOT
         load_dotenv(ROOT/'.env')
@@ -15,17 +15,21 @@ class DeepSeek:
             timeout = float(os.getenv('DEEPSEEK_TIMEOUT', '45'))
         except (TypeError, ValueError):
             timeout = 45.0
+        sdk_retries = 1 if max_retries is None else max(0, int(max_retries))
         self.client=OpenAI(api_key=key,base_url=os.getenv('DEEPSEEK_BASE_URL','https://api.deepseek.com'),
-                          timeout=timeout,max_retries=1)
+                          timeout=timeout,max_retries=sdk_retries)
         self.model=os.getenv('DEEPSEEK_MODEL','deepseek-flash')
         self.tokens=0;self.requests=0
         self.usage_available=False;self.usage_records=0;self.usage_missing=0
         self.last_request=None;self.last_raw_response=None;self.last_response=None
         self.last_response_id=None;self.last_response_model=None
-        self.last_finish_reason=None;self.last_usage=None
+        self.last_finish_reason=None;self.last_usage=None;self.last_reasoning_chars=0
         self.call_log=[]
-    def call(self,messages,tools=None,response_format=None):
-        kwargs={'model':self.model,'messages':messages,'max_tokens':1250,'temperature':0.1,
+    def call(self,messages,tools=None,response_format=None,max_tokens=None):
+        output_budget = 1250 if max_tokens is None else int(max_tokens)
+        if output_budget <= 0:
+            raise ValueError('max_tokens must be a positive integer')
+        kwargs={'model':self.model,'messages':messages,'max_tokens':output_budget,'temperature':0.1,
                 'extra_body':{'thinking':{'type':'disabled'}}}
         if tools:kwargs.update(tools=tools,tool_choice='auto')
         if response_format:kwargs['response_format']={'type':'json_object'}
@@ -43,11 +47,14 @@ class DeepSeek:
             self.usage_records+=1
         message=answer.choices[0].message
         self.last_request={'model':kwargs['model'],'messages':messages,
-                            'tools':tools,'response_format':response_format}
+                            'tools':tools,'response_format':response_format,
+                            'max_tokens':output_budget}
         self.last_raw_response=message.content or ''
         self.last_response_id=getattr(answer,'id',None)
         self.last_response_model=getattr(answer,'model',None)
         self.last_finish_reason=getattr(answer.choices[0],'finish_reason',None)
+        reasoning=getattr(message,'reasoning_content',None)
+        self.last_reasoning_chars=len(reasoning) if isinstance(reasoning,str) else 0
         self.last_usage=(usage.model_dump() if hasattr(usage,'model_dump') else
                          (dict(usage) if isinstance(usage,dict) else None))
         try:
@@ -58,12 +65,14 @@ class DeepSeek:
                               'response_id':self.last_response_id,
                               'response_model':self.last_response_model,
                               'finish_reason':self.last_finish_reason,
+                              'reasoning_chars':self.last_reasoning_chars,
                               'usage':self.last_usage})
         self.call_log=self.call_log[-12:]
         return message
-    def json(self,system,user):
+    def json(self,system,user,max_tokens=None):
         out=self.call([{'role':'system','content':system+'\nReturn one valid JSON object. No Markdown.'},
-                       {'role':'user','content':user}],response_format=True)
+                       {'role':'user','content':user}],response_format=True,
+                     max_tokens=max_tokens)
         try:
             parsed=json.loads(out.content or '{}')
             return parsed if isinstance(parsed,dict) else {'note':str(parsed)}

@@ -1,6 +1,6 @@
 """AlphaResearch FastAPI dashboard: local-first, transparent offline/DeepSeek modes."""
 from __future__ import annotations
-import csv,io,json,os,hashlib,shutil,uuid,re,zipfile,datetime,math
+import csv,io,json,os,hashlib,shutil,uuid,re,zipfile,datetime,math,copy
 from concurrent.futures import ThreadPoolExecutor
 import math
 from datetime import date
@@ -451,6 +451,24 @@ def _ai_storage_db(workspace_id:str,write:bool=False):
         return store.DATA_DB
     return workspace_data_db(workspace_id,create=write)
 
+
+def _ai_model_context_hash(context:dict)->str|None:
+    """Compute the same model-context hash used by the Traditional model page.
+
+    The AI run is bound to the immutable base payload, not to the derived AI-assisted
+    model. The returned value is archived alongside the run for Replay verification.
+    """
+    base=context.get('proposal_base_payload')
+    if not base:
+        return None
+    try:
+        annotated=_annotate_model(copy.deepcopy(base),context,
+            model_source='TRADITIONAL',what_if=False,
+            base_model_source='TRADITIONAL',wacc_basis=_base_wacc_basis(base))
+        return (annotated.get('model_context') or {}).get('context_hash')
+    except Exception:
+        return None
+
 def _ai_context(request:Request,mode:str,as_of:str|None=None,session_id:str|None=None,
                 execution:str='live_api',write:bool=False)->dict:
     """Resolve data mode, AI execution mode and the exact reviewed data scope.
@@ -472,7 +490,8 @@ def _ai_context(request:Request,mode:str,as_of:str|None=None,session_id:str|None
         'proposal_base_payload':None,'traditional_payload':None,
         'base_assumptions':{},'overrides':None,'review_basis':None,
         'basis_hash':None,'archive':None,'replay_session_id':None,
-        'legacy_visible':False,'forecast_years':[],
+        'legacy_visible':False,'forecast_years':[],'context_hash':None,
+        'data_basis':None,'formal':True,'preview':False,'reviewed':False,
     }
     if mode=='fixed_demo':
         pit=financial_modes.DEMO_PIT
@@ -480,6 +499,8 @@ def _ai_context(request:Request,mode:str,as_of:str|None=None,session_id:str|None
         storage_db=_ai_storage_db(workspace_id,write=write)
         context.update({
             'research_pit':pit,'data_db':store.DATA_DB,'proposal_db':storage_db,
+            'data_basis':'FIXED_DEMO_FROZEN_SEED','formal':True,
+            'preview':False,'reviewed':False,
             'proposal_base_payload':base_payload,'traditional_payload':base_payload,
             'has_traditional_model':True,
             'base_assumptions':finance_model.assumption_inputs(
@@ -491,6 +512,7 @@ def _ai_context(request:Request,mode:str,as_of:str|None=None,session_id:str|None
         })
         context['basis_hash']=financial_ai.basis_fingerprint(
             base_payload,company=MODEL_COMPANY,mode=mode,research_pit=pit)
+        context['context_hash']=_ai_model_context_hash(context)
         archive=financial_ai.archive_metadata(company=MODEL_COMPANY,mode=mode,
                                               as_of=pit)
         if archive.get('status')=='AVAILABLE':
@@ -524,6 +546,8 @@ def _ai_context(request:Request,mode:str,as_of:str|None=None,session_id:str|None
     context.update({
         'research_pit':pit,'review_session_status':session['status'],
         'review_session_id':session['session_id'],
+        'data_basis':'REVIEWED_SESSION','formal':True,
+        'preview':False,'reviewed':True,
         'proposal_db':session.get('data_path') or _ai_storage_db(workspace_id,write=False),
     })
     if session['status'] not in (financial_review.STATUS_ACCEPTED,
@@ -569,6 +593,7 @@ def _ai_context(request:Request,mode:str,as_of:str|None=None,session_id:str|None
         data_version=context['data_version'],snapshot_hash=context['snapshot_hash'],
         evidence_filing_ids=context['evidence_filing_ids'],
         source_fingerprint=context['source_fingerprint'])
+    context['context_hash']=_ai_model_context_hash(context)
     if execution==financial_ai.EXECUTION_REPLAY:
         context.update(status=financial_ai.STATUS_REPLAY_NOT_AVAILABLE,
                        reason=('Only the fixed historical experiment has a real archived '
@@ -581,7 +606,8 @@ def _ai_context_meta(context:dict)->dict:
         'company','data_mode','research_pit','execution_mode','workspace_id',
         'is_live_call','review_session_id','data_version','snapshot_hash','basis_hash',
         'forecast_years','status','reason','review_session_status',
-        'has_traditional_model','replay_session_id','legacy_visible')} | {
+        'has_traditional_model','replay_session_id','legacy_visible',
+        'context_hash')} | {
         'mode':context.get('data_mode')}
 
 def _ai_scope_kwargs(context:dict)->dict:
@@ -760,6 +786,7 @@ def _ai_replay_view(context:dict)->dict:
         'archive_label':archive.get('archive_label'),
         'archive_status':archive.get('archive_status'),
         'source_environment':archive.get('source_environment'),
+        'context_hash':archive.get('context_hash'),
         'source_run_ids':archive.get('source_run_ids') or [],
         'model_versions':archive.get('model_versions') or [],
         'engine_model_version':archive.get('engine_model_version'),
@@ -1019,15 +1046,25 @@ def ai_investigate(request:Request,body:AiInvestigateInput):
             overrides=context.get('overrides'),
             source_fingerprint=context.get('source_fingerprint'),
             evidence_filing_ids=context.get('evidence_filing_ids'),
+            context_hash=context.get('context_hash'),
             **_ai_scope_kwargs(context))
-        if result.get('status')=='AI_FAILED':
+        if result.get('status') in financial_ai.AI_FAILURE_STATUSES:
             # A synchronous provider failure is not a successful prediction. Do not
             # let the UI treat a 200 response as a usable proposal set.
             raise HTTPException(502,{
-                'status':'AI_FAILED',
+                'status':result.get('status') or financial_ai.STATUS_AI_FAILED,
+                'failure_code':result.get('failure_code'),
                 'reason':result.get('reason','AI provider call failed'),
                 'proposals':[],
                 'assumptions_unchanged':True,
+                'run_id':result.get('run_id'),
+                'attempts':result.get('attempts') or [],
+                'attempt_count':result.get('attempt_count',0),
+                'finish_reason':result.get('finish_reason'),
+                'tokens':result.get('tokens'),
+                'requests':result.get('requests'),
+                'elapsed_ms':result.get('elapsed_ms'),
+                'context_hash':result.get('context_hash'),
             })
         result.setdefault('execution_mode',financial_ai.EXECUTION_LIVE)
         result['is_live_call']=result.get('status') not in (
@@ -1125,6 +1162,7 @@ def ai_replay_export(request:Request,body:AiArchiveExportInput):
             data_version=context.get('data_version'),
             snapshot_hash=context.get('snapshot_hash'),
             basis_hash=context.get('basis_hash'),
+            context_hash=context.get('context_hash'),
             source_fingerprint=context.get('source_fingerprint'),
             run_id=body.run_id,label=body.label)
         result.update({'data_mode':body.mode,'company':context['company'],
@@ -2071,7 +2109,7 @@ def _sanitized_usage(rows:list[dict])->list[dict]:
           'provider_response_id','finish_reason','prompt_tokens','completion_tokens',
           'total_tokens','usage_status','requests','created_at','review_session_id',
           'data_version','snapshot_hash','basis_hash','replay_session_id',
-          'source_fingerprint')
+          'source_fingerprint','context_hash','attempts','final_status','elapsed_ms')
     return [{key:item.get(key) for key in keep} for item in (rows or [])]
 
 

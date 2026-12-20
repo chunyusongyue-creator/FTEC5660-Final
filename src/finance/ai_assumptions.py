@@ -32,7 +32,7 @@ from . import drivers, model, modes, statements
 
 #: Bumped when prompt, driver semantics or validation rules change. Historical
 #: archive rows keep their original model_version('ai-forecast-1').
-PROMPT_VERSION = 'ai-forecast-2'
+PROMPT_VERSION = 'ai-forecast-3'
 
 #: Canonical driver contract shared by the prompt, verifier and web UI.
 ALLOWED_DRIVERS = drivers.ALLOWED_DRIVERS
@@ -50,6 +50,20 @@ STATUS_NOT_RUN = 'NOT_RUN'
 STATUS_REVIEW_REQUIRED = 'AI_REVIEW_REQUIRED'
 STATUS_REPLAY_NOT_AVAILABLE = 'AI_REPLAY_NOT_AVAILABLE'
 STATUS_REPLAY_ONLY = 'AI_OFFLINE_REPLAY_ONLY'
+STATUS_NO_PROPOSALS = 'NO_PROPOSALS'
+STATUS_AI_FAILED = 'AI_FAILED'
+STATUS_OUTPUT_TRUNCATED = 'AI_OUTPUT_TRUNCATED'
+STATUS_INVALID_JSON = 'AI_INVALID_JSON'
+STATUS_EMPTY_RESPONSE = 'AI_EMPTY_RESPONSE'
+STATUS_INVALID_SCHEMA = 'AI_INVALID_SCHEMA'
+STATUS_API_TIMEOUT = 'AI_TIMEOUT'
+STATUS_RATE_LIMITED = 'AI_RATE_LIMITED'
+STATUS_PROVIDER_ERROR = 'AI_PROVIDER_ERROR'
+AI_FAILURE_STATUSES = frozenset({
+    STATUS_AI_FAILED, STATUS_OUTPUT_TRUNCATED, STATUS_INVALID_JSON,
+    STATUS_EMPTY_RESPONSE, STATUS_INVALID_SCHEMA, STATUS_API_TIMEOUT,
+    STATUS_RATE_LIMITED, STATUS_PROVIDER_ERROR,
+})
 
 EXECUTION_LIVE = 'live_api'
 EXECUTION_REPLAY = 'offline_replay'
@@ -168,7 +182,18 @@ _AI_RUN_DDL = '''CREATE TABLE IF NOT EXISTS ai_forecast_runs(
     snapshot_hash TEXT,
     basis_hash TEXT,
     replay_session_id TEXT,
-    source_fingerprint TEXT)'''
+    source_fingerprint TEXT,
+    attempts TEXT,
+    final_status TEXT,
+    elapsed_ms INTEGER,
+    context_hash TEXT)'''
+
+_AI_RUN_COLUMNS = (
+    ('attempts', 'TEXT'),
+    ('final_status', 'TEXT'),
+    ('elapsed_ms', 'INTEGER'),
+    ('context_hash', 'TEXT'),
+)
 
 
 def _connect(db_path, *, create: bool = True) -> sqlite3.Connection:
@@ -178,6 +203,12 @@ def _connect(db_path, *, create: bool = True) -> sqlite3.Connection:
         connection.execute(_LEGACY_DDL)
         connection.execute(_SCOPED_DDL)
         connection.execute(_AI_RUN_DDL)
+        present = {row['name'] for row in connection.execute(
+            'PRAGMA table_info(ai_forecast_runs)')}
+        for name, spec in _AI_RUN_COLUMNS:
+            if name not in present:
+                connection.execute(
+                    f'ALTER TABLE ai_forecast_runs ADD COLUMN {name} {spec}')
     return connection
 
 
@@ -376,7 +407,8 @@ def build(company: str, as_of: str, mode: str, db_path, proposals: list[dict],
           replay_session_id: str | None = None, proposal_db_path=None,
           source_fingerprint: str | None = None, evidence_filing_ids=None,
           base_payload: dict | None = None, base_assumptions: dict | None = None,
-          overrides: dict | None = None, replay_meta: list[dict] | None = None) -> dict:
+          overrides: dict | None = None, replay_meta: list[dict] | None = None,
+          empty_status: str = STATUS_INSUFFICIENT) -> dict:
     """Validate and persist proposals; nothing is applied to the model here."""
     if base_payload is None:
         base_payload = model.run(company, db_path, assumptions=base_assumptions,
@@ -420,14 +452,14 @@ def build(company: str, as_of: str, mode: str, db_path, proposals: list[dict],
              replay_session_id=replay_session_id)
     return {'company': company, 'mode': mode, 'research_pit': as_of,
             'forecast_years': projection_years, 'run_id': run_id,
-            'proposals': valid + rejected,
+            'proposals': valid + rejected, 'count': len(valid) + len(rejected),
             'valid_count': len(valid), 'rejected_count': len(rejected),
             'evidence_count': len(evidence),
             'workspace_id': workspace_id, 'execution_mode': execution_mode,
             'review_session_id': review_session_id, 'data_version': data_version,
             'snapshot_hash': snapshot_hash, 'basis_hash': basis_hash,
             'source': source, 'replay_session_id': replay_session_id,
-            'status': 'OK' if valid else (STATUS_INSUFFICIENT if not proposals else 'ALL_REJECTED')}
+            'status': 'OK' if valid else (empty_status if not proposals else 'ALL_REJECTED')}
 
 
 _PERSIST_COLUMNS = (
@@ -504,15 +536,23 @@ def record_run_usage(connection_or_path, *, run_id: str, company: str, mode: str
                      scope_key: str | None = None, review_session_id: str | None = None,
                      data_version=None, snapshot_hash: str | None = None,
                      basis_hash: str | None = None, replay_session_id: str | None = None,
-                     source_fingerprint: str | None = None) -> dict:
+                     source_fingerprint: str | None = None,
+                     context_hash: str | None = None, attempts=None,
+                     final_status: str | None = None,
+                     elapsed_ms: int | None = None) -> dict:
     """Persist provider usage and raw response for a live AI forecast run.
 
-    The run row is separate from the proposal rows so an unapproved run still has an
-    auditable prompt/response/usage record.  A missing provider usage block is
-    stored as usage_status=UNKNOWN with NULL token fields rather than as a fake 0.
+    The run row is separate from the proposal rows so an unapproved or failed run
+    still has an auditable prompt/response/usage record.  Attempt metadata includes
+    each model call's output budget, tokens, finish reason, retry reason and elapsed
+    time.  A missing provider usage block is stored as usage_status=UNKNOWN with
+    NULL token fields rather than as a fake 0.
     """
     prompt_text = prompt if isinstance(prompt, str) else json.dumps(
         prompt or [], ensure_ascii=False, default=str)
+    attempts_text = (attempts if isinstance(attempts, str) else
+                     json.dumps(attempts, ensure_ascii=False) if attempts is not None
+                     else None)
     values = (
         run_id, company, mode, as_of, workspace_id, execution_mode, source,
         model_version, provider_model, prompt_version, prompt_text,
@@ -520,7 +560,8 @@ def record_run_usage(connection_or_path, *, run_id: str, company: str, mode: str
         completion_tokens, total_tokens, usage_status, int(requests or 0),
         datetime.datetime.now(datetime.timezone.utc).isoformat(), scope_key,
         review_session_id, data_version, snapshot_hash, basis_hash,
-        replay_session_id, source_fingerprint)
+        replay_session_id, source_fingerprint, context_hash, attempts_text,
+        final_status, elapsed_ms)
     connection = (connection_or_path if isinstance(connection_or_path, sqlite3.Connection)
                   else _connect(connection_or_path, create=True))
     try:
@@ -532,7 +573,8 @@ def record_run_usage(connection_or_path, *, run_id: str, company: str, mode: str
                 'provider_response_id,finish_reason,prompt_tokens,completion_tokens,'
                 'total_tokens,usage_status,requests,created_at,scope_key,'
                 'review_session_id,data_version,snapshot_hash,basis_hash,'
-                'replay_session_id,source_fingerprint) VALUES('
+                'replay_session_id,source_fingerprint,context_hash,attempts,'
+                'final_status,elapsed_ms) VALUES('
                 + ','.join('?' for _ in values) + ')', values)
     finally:
         if not isinstance(connection_or_path, sqlite3.Connection):
@@ -540,7 +582,9 @@ def record_run_usage(connection_or_path, *, run_id: str, company: str, mode: str
     return {'run_id': run_id, 'usage_status': usage_status,
             'prompt_tokens': prompt_tokens, 'completion_tokens': completion_tokens,
             'total_tokens': total_tokens, 'requests': int(requests or 0),
-            'provider_model': provider_model, 'model_version': model_version}
+            'provider_model': provider_model, 'model_version': model_version,
+            'final_status': final_status, 'elapsed_ms': elapsed_ms,
+            'context_hash': context_hash, 'attempts': attempts}
 
 
 def run_usage(company: str, mode: str, as_of: str, db_path, *, workspace_id: str = 'default',
@@ -576,6 +620,31 @@ def run_usage(company: str, mode: str, as_of: str, db_path, *, workspace_id: str
         connection.close()
 
 
+def _proposal_direction(item: dict) -> str | None:
+    """Restore a proposal's direction from its persisted validation metadata.
+
+    Direction is part of the evidence-use contract (the same evidence cannot be
+    cited for opposing directions in one run). It is stored inside the
+    evidence_validation JSON, not as a separate column, so both live listings and
+    archive revalidation must restore it before running validation().
+    """
+    if item.get('direction'):
+        return item['direction']
+    detail = item.get('evidence_validation_data')
+    if not isinstance(detail, dict):
+        raw = item.get('evidence_validation')
+        if isinstance(raw, str):
+            try:
+                detail = json.loads(raw)
+            except Exception:
+                detail = None
+        elif isinstance(raw, dict):
+            detail = raw
+        else:
+            detail = None
+    return (detail or {}).get('direction') if isinstance(detail, dict) else None
+
+
 def _row_payload(row, *, legacy: bool = False) -> dict:
     item = dict(row)
     item['evidence_ids_list'] = _json_list(item.get('evidence_ids'))
@@ -591,6 +660,11 @@ def _row_payload(row, *, legacy: bool = False) -> dict:
     elif isinstance(item.get('evidence_validation'), dict):
         validation_detail = item['evidence_validation']
     item['evidence_validation_data'] = validation_detail
+    # Direction is part of the evidence-use contract (the same evidence cannot be
+    # cited for opposing directions in one run). It is persisted inside the
+    # evidence_validation JSON, so revalidation must restore it before calling
+    # validation(); otherwise Replay would silently lose the contradiction check.
+    item['direction'] = _proposal_direction(item)
     item['validation_reasons'] = (
         (validation_detail or {}).get('reasons')
         or (validation_detail or {}).get('current_validation_reasons')
@@ -919,6 +993,7 @@ def _archive_metadata_payload(path: Path, raw: bytes, payload: dict,
             'archive_status': (entry or {}).get('status'),
             'source_environment': (entry or {}).get('source_environment'),
             'run_ids': (entry or {}).get('run_ids') or [],
+            'context_hash': payload.get('context_hash'),
             'archive_complete': bool((entry or {}).get('archive_complete', False)),
             'limitation_codes': (entry or {}).get('limitation_codes') or [],
             'manifest_entry': entry or {}}
@@ -981,6 +1056,8 @@ def load_replay_archive(*, company: str, mode: str, as_of: str,
         return meta
     raw = meta.pop('raw')
     rows = _archive_rows(raw, company, mode, as_of)
+    for item in rows:
+        item['direction'] = _proposal_direction(item)
     limitation_codes = replay_limitations(raw)
     result = {
         'status': 'AVAILABLE' if rows else STATUS_REPLAY_NOT_AVAILABLE,
@@ -995,6 +1072,7 @@ def load_replay_archive(*, company: str, mode: str, as_of: str,
         'archive_label': meta.get('archive_label'),
         'archive_status': meta.get('archive_status'),
         'source_environment': meta.get('source_environment'),
+        'context_hash': raw.get('context_hash'),
         'manifest_entry': meta.get('manifest_entry'),
         'source_run_ids': sorted({str(item.get('run_id')) for item in rows
                                   if item.get('run_id')}),
@@ -1104,6 +1182,7 @@ def build_replay_archive(company: str, mode: str, as_of: str, base_payload: dict
                          snapshot_hash: str | None = None,
                          basis_hash: str | None = None,
                          source_fingerprint: str | None = None,
+                         context_hash: str | None = None,
                          run_id: str | None = None, label: str | None = None,
                          source_environment: str | None = None,
                          archive_path=None, archive_dir=None, manifest_path=None,
@@ -1159,6 +1238,10 @@ def build_replay_archive(company: str, mode: str, as_of: str, base_payload: dict
             'usage_status': item.get('usage_status') or 'UNKNOWN',
             'requests': item.get('requests'),
             'created_at': item.get('created_at'),
+            'context_hash': item.get('context_hash'),
+            'attempts': _json_list(item.get('attempts')),
+            'final_status': item.get('final_status'),
+            'elapsed_ms': item.get('elapsed_ms'),
         })
     all_prompts = all(item.get('prompt') for item in runs)
     all_raw = all(item.get('raw_response') for item in runs)
@@ -1203,6 +1286,10 @@ def build_replay_archive(company: str, mode: str, as_of: str, base_payload: dict
                     'PARTIAL' if any(item.get('usage_status') in
                                      ('AVAILABLE', 'PARTIAL') for item in runs)
                     else 'UNKNOWN')
+    context_hash = (context_hash
+                    or ((base_payload.get('model_context') or {}).get('context_hash'))
+                    or next((row.get('context_hash') for row in rows
+                             if row.get('context_hash')), None))
     payload = {
         'schema': 'alpha-ai-replay-2',
         'archive_id': archive_id,
@@ -1224,6 +1311,7 @@ def build_replay_archive(company: str, mode: str, as_of: str, base_payload: dict
         'snapshot_hash': snapshot_hash or next(
             (row.get('snapshot_hash') for row in archive_rows if row.get('snapshot_hash')), None),
         'basis_hash': basis_hash,
+        'context_hash': context_hash,
         'source_fingerprint': source_fingerprint,
         'history_years': base_payload.get('history_years') or [],
         'forecast_years': base_payload.get('forecast_years') or [],
@@ -1289,6 +1377,7 @@ def build_replay_archive(company: str, mode: str, as_of: str, base_payload: dict
         'status': 'CURRENT',
         'archive_complete': payload['archive_complete'],
         'limitation_codes': limitation_codes,
+        'context_hash': payload.get('context_hash'),
     }
     manifest['archives'].append(entry)
     manifest['current'][_scope_manifest_key(company, mode, as_of)] = archive_id
@@ -1297,12 +1386,27 @@ def build_replay_archive(company: str, mode: str, as_of: str, base_payload: dict
         'status': 'OK', 'archive_id': archive_id, 'path': str(path),
         'source_sha256': sha, 'manifest_path': str(manifest_path),
         'entry': entry, 'archive_complete': payload['archive_complete'],
-        'limitation_codes': limitation_codes, 'proposal_count': len(archive_rows),
+        'limitation_codes': limitation_codes, 'context_hash': payload.get('context_hash'),
+        'proposal_count': len(archive_rows),
         'approved_count': statuses.count(STATUS_APPROVED),
         'run_ids': run_ids, 'model_version': payload['model_version'],
         'usage_status': usage_status, 'token_usage': tokens,
         'source_environment': payload['source_environment'],
     }
+
+
+def replay_copy_validation(archived_status: str | None,
+                           current_status: str | None,
+                           basis_verified: bool) -> str:
+    """Effective status for a replay copy.
+
+    A copy may be verified only when both the archived original validation and the
+    current evidence/basis revalidation are VERIFIED. This is deliberately
+    conservative: an originally rejected proposal must never become approvable just
+    because revalidation order or a later evidence check differs.
+    """
+    return ('VERIFIED' if archived_status == 'VERIFIED'
+            and current_status == 'VERIFIED' and basis_verified else 'REJECTED')
 
 
 def replay_session_id(workspace_id: str, mode: str, as_of: str, archive_sha256: str,
@@ -1347,14 +1451,17 @@ def import_replay(company: str, mode: str, as_of: str, proposal_db_path, *,
     try:
         with connection:
             for row in view['proposals']:
-                validation_status = row.get('current_validation_status', 'REJECTED')
-                if not row.get('basis_verified') and validation_status == 'VERIFIED':
-                    validation_status = 'REJECTED'
+                validation_status = replay_copy_validation(
+                    row.get('archived_validation_status') or row.get('validation_status'),
+                    row.get('current_validation_status'),
+                    bool(row.get('basis_verified')))
                 evidence_validation = json.dumps({
                     'archive_sha256': view['source_sha256'],
+                    'direction': row.get('direction'),
                     'original_approval_status': row.get('archived_approval_status'),
                     'original_validation_status': row.get('archived_validation_status'),
                     'current_validation_reasons': row.get('current_validation_reasons') or [],
+                    'effective_import_validation': validation_status,
                     'semantic_issues': row.get('current_semantic_issues') or [],
                     'driver_definition': row.get('driver_definition'),
                     'traditional_current': row.get('traditional_current'),

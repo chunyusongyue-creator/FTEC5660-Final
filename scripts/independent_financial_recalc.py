@@ -54,6 +54,107 @@ def unwrap_export(data: dict) -> tuple[dict, dict | None, dict]:
         return data['model'], data.get('fundamental_analysis'), data.get('export_metadata') or {}
     return data, None, {}
 
+RATIO_KEYS = (
+    'roa', 'roe', 'operating_margin', 'debt_to_assets', 'current_ratio',
+    'quick_ratio', 'receivables_turnover', 'inventory_turnover',
+    'payables_turnover', 'dso', 'dio', 'dpo', 'ccc', 'fcf',
+    'capex_to_revenue',
+)
+
+COMPOSED_FLOW_FIELDS = (
+    'revenue', 'cogs', 'net_profit', 'operating_profit', 'cfo', 'capex', 'da',
+)
+COMPOSED_STOCK_FIELDS = (
+    'total_assets', 'total_liabilities', 'current_assets', 'current_liabilities',
+    'accounts_receivable', 'inventory', 'accounts_payable', 'prepayments',
+    'equity_parent',
+)
+
+
+def ratio_set(v: dict, p: dict) -> dict:
+    """Independent arithmetic for the 15 V5 fundamental ratios.
+
+    ``v`` is the current period and ``p`` the preceding period.  Average balances
+    are used only for flow-to-balance ratios; point-in-time ratios use period-end
+    balances.  No formal model helper is imported.
+    """
+    avg = lambda a, b: (a + b) / 2
+    avg_assets = avg(v['total_assets'], p['total_assets'])
+    avg_equity_parent = avg(v['equity_parent'], p['equity_parent'])
+    avg_ar = avg(v['accounts_receivable'], p['accounts_receivable'])
+    avg_inv = avg(v['inventory'], p['inventory'])
+    avg_ap = avg(v['accounts_payable'], p['accounts_payable'])
+    dso = avg_ar / v['revenue'] * 365
+    dio = avg_inv / abs(v['cogs']) * 365
+    dpo = avg_ap / abs(v['cogs']) * 365
+    return {
+        'roa': v['net_profit'] / avg_assets,
+        'roe': v['net_profit_parent'] / avg_equity_parent,
+        'operating_margin': v['operating_profit'] / v['revenue'],
+        'debt_to_assets': v['total_liabilities'] / v['total_assets'],
+        'current_ratio': v['current_assets'] / v['current_liabilities'],
+        'quick_ratio': (v['current_assets'] - v['inventory']
+                        - (v.get('prepayments') or 0.0))
+                       / v['current_liabilities'],
+        'receivables_turnover': v['revenue'] / avg_ar,
+        'inventory_turnover': abs(v['cogs']) / avg_inv,
+        'payables_turnover': abs(v['cogs']) / avg_ap,
+        'dso': dso,
+        'dio': dio,
+        'dpo': dpo,
+        'ccc': dso + dio - dpo,
+        'fcf': v['cfo'] - abs(v['capex']),
+        'capex_to_revenue': abs(v['capex']) / v['revenue'],
+    }
+
+
+def composed_bridge_values(anchor: dict, previous: dict) -> dict:
+    """Build the composed anchor year from disclosed YTD plus Q4 estimates.
+
+    The reviewed fundamental analysis intentionally excludes this partial year.
+    These values are reconstructed independently from the export's bridge fields:
+    YTD actual + Q4 estimate for flows, final balance estimates for stocks, and the
+    previous-year revenue-scaled fallback used for fields neither disclosure covers.
+    """
+    ytd = anchor.get('ytd_values') or {}
+    q4 = anchor.get('q4_estimate') or {}
+    fy = anchor.get('fy_values') or {}
+    balance = anchor.get('balance_estimate') or {}
+    previous_values = previous.get('values') or {}
+    revenue_parts = [part for part in (ytd.get('revenue'), q4.get('revenue'))
+                     if part is not None]
+    revenue = sum(revenue_parts) if revenue_parts else None
+    previous_revenue = previous_values.get('revenue')
+    scale = (revenue / previous_revenue
+             if revenue is not None and previous_revenue else 1.0)
+    values = {}
+    for field in COMPOSED_FLOW_FIELDS:
+        ytd_value, q4_value = ytd.get(field), q4.get(field)
+        if (field in ('capex', 'da') and ytd_value is None
+                and q4_value is not None):
+            # Neither CapEx nor D&A is disclosed in the quarterly report. The
+            # nine-month estimate is the prior-year full-year amount scaled by the
+            # year-to-date revenue share; Q4 uses the prior-year ratio to revenue.
+            revenue_ytd = ytd.get('revenue')
+            prior_fy_metric = previous_values.get(field)
+            if (revenue_ytd is not None and previous_revenue
+                    and prior_fy_metric is not None):
+                nine_month = prior_fy_metric * (revenue_ytd / previous_revenue)
+                values[field] = nine_month + q4_value
+            else:
+                values[field] = None
+            continue
+        if ytd_value is not None or q4_value is not None:
+            values[field] = (ytd_value or 0.0) + (q4_value or 0.0)
+        else:
+            values[field] = fy.get(field)
+    for field in COMPOSED_STOCK_FIELDS:
+        values[field] = balance.get(field)
+    values['net_profit_parent'] = (
+        previous_values.get('net_profit_parent') * scale
+        if previous_values.get('net_profit_parent') is not None else None)
+    return values
+
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
@@ -160,43 +261,66 @@ def main(argv: list[str] | None = None) -> int:
     # 4. Independent fundamental ratios from the reviewed-basis metrics.
     if fundamentals and isinstance(fundamentals.get('metrics'), list):
         metrics = {item['key']: item for item in fundamentals['metrics']}
-        years = sorted(history, key=lambda year: int(year))
-        for year, previous in zip(years[1:], years[:-1]):
-            v = history[year]['values']
-            p = history[previous]['values']
-            avg = lambda a, b: (a + b) / 2
-            avg_assets = avg(v['total_assets'], p['total_assets'])
-            avg_equity_parent = avg(v['equity_parent'], p['equity_parent'])
-            avg_ar = avg(v['accounts_receivable'], p['accounts_receivable'])
-            avg_inv = avg(v['inventory'], p['inventory'])
-            avg_ap = avg(v['accounts_payable'], p['accounts_payable'])
-            dso = avg_ar / v['revenue'] * 365
-            dio = avg_inv / abs(v['cogs']) * 365
-            dpo = avg_ap / abs(v['cogs']) * 365
-            expected = {
-                'roa': v['net_profit'] / avg_assets,
-                'roe': v['net_profit_parent'] / avg_equity_parent,
-                'operating_margin': v['operating_profit'] / v['revenue'],
-                'debt_to_assets': v['total_liabilities'] / v['total_assets'],
-                'current_ratio': v['current_assets'] / v['current_liabilities'],
-                'quick_ratio': (v['current_assets'] - v['inventory']
-                                - (v.get('prepayments') or 0.0))
-                               / v['current_liabilities'],
-                'receivables_turnover': v['revenue'] / avg_ar,
-                'inventory_turnover': abs(v['cogs']) / avg_inv,
-                'payables_turnover': abs(v['cogs']) / avg_ap,
-                'dso': dso,
-                'dio': dio,
-                'dpo': dpo,
-                'ccc': dso + dio - dpo,
-                'fcf': v['cfo'] - abs(v['capex']),
-                'capex_to_revenue': abs(v['capex']) / v['revenue'],
-            }
-            for key, value in expected.items():
+        formal_years = sorted({int(year) for year in
+                               (fundamentals.get('years') or [])})
+        if not formal_years:
+            formal_years = sorted({int(year)
+                                   for metric in metrics.values()
+                                   for year in ((metric.get('values') or {}).keys())})
+        formal_years = [year for year in formal_years if str(year) in history]
+        for year, previous in zip(formal_years[1:], formal_years[:-1]):
+            ratios = ratio_set(history[str(year)]['values'],
+                               history[str(previous)]['values'])
+            for key in RATIO_KEYS:
                 metric = metrics.get(key)
-                actual = ((metric or {}).get('values') or {}).get(year)
-                check(f'fundamental_ratio_{year}_{key}', actual, value, 1e-8,
+                values = (metric or {}).get('values') or {}
+                actual = values.get(year, values.get(str(year)))
+                check(f'fundamental_ratio_{year}_{key}', actual, ratios[key], 1e-8,
                       'independent formula vs reviewed fundamental metric')
+
+        # A composed anchor year (actual YTD + estimated Q4) is intentionally outside
+        # the reviewed fundamental-analysis scope. Do not compare it with absent
+        # reviewed metrics; validate its bridge and ratio arithmetic independently.
+        period_status = {int(row['year']): row.get('status')
+                         for row in model.get('periods') or []
+                         if row.get('year') is not None}
+        composed_years = sorted(year for year, status in period_status.items()
+                                if status == 'ACTUAL_YTD_PLUS_ESTIMATE')
+        anchor = model.get('anchor_year') or {}
+        anchor_year = int(anchor.get('fiscal_year') or 0)
+        for year in composed_years:
+            if year in formal_years:
+                continue
+            previous_year = year - 1
+            if (year != anchor_year or str(year) not in history or
+                    str(previous_year) not in history):
+                results.append({
+                    'name': f'composed_bridge_{year}_context',
+                    'status': 'FAIL', 'actual': None,
+                    'expected': 'matching anchor_year and prior statement row',
+                    'difference': None, 'tolerance': None,
+                    'detail': 'composed-year bridge inputs are missing or mislabelled',
+                })
+                continue
+            previous = history[str(previous_year)]['values']
+            independent = ratio_set(history[str(year)]['values'], previous)
+            bridge_values = composed_bridge_values(anchor, history[str(previous_year)])
+            bridged = ratio_set(bridge_values, previous)
+            for key in RATIO_KEYS:
+                check(f'composed_bridge_{year}_{key}', independent[key],
+                      bridged[key], 1e-8,
+                      'composed YTD+Q4 bridge vs historical statement row; '
+                      'reviewed fundamental metrics exclude this partial anchor year')
+        if composed_years:
+            overlap = sorted(set(composed_years) & set(formal_years))
+            results.append({
+                'name': 'fundamental_scope_excludes_composed_year',
+                'status': 'PASS' if not overlap else 'FAIL',
+                'actual': overlap, 'expected': [],
+                'difference': None, 'tolerance': None,
+                'detail': ('the reviewed-basis fundamental analysis must not silently '
+                           'mix a composed anchor estimate into historical ratios'),
+            })
     else:
         skip('fundamental_ratio_checks',
              'The export has no fundamental_analysis block; use the full JSON export bundle.')
@@ -269,7 +393,9 @@ def main(argv: list[str] | None = None) -> int:
         'failed': sum(1 for r in results if r['status'] == 'FAIL'),
         'skipped': skipped,
         'note': ('Offline independent arithmetic check; no src.finance formula imports, '
-                 'no server, no API call, and no paid provider usage.'),
+                 'no server, no API call, and no paid provider usage. Reviewed-basis '
+                 'fundamental ratios cover only actual history years; anchor-composed '
+                 'years are checked against their YTD+Q4 bridge and a scope guard.'),
     }
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(json.dumps(summary, ensure_ascii=False, indent=1), encoding='utf-8')

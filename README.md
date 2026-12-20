@@ -357,17 +357,36 @@ The app reads `.env` at startup and never sends the key to the browser.
 - Offline Demo: **no API key, no network, 0 tokens**.
 - Offline Replay (AI assumptions): **no API key and no provider call**. It reads the
   committed real archived run, keeps its original statuses and labels itself as
-  historical, not a live call. The archive is partial (raw model response, prompt,
-  token usage and original snapshot hash were not stored) and the UI says so.
+  historical, not a live call. The committed legacy archive is partial (raw model
+  response, prompt, token usage and original snapshot hash were not stored) and the
+  UI says so. New native archives record the run prompt/raw response, tokens,
+  per-attempt budgets/finish reasons and context hash; any still-missing section
+  remains a limitation code (for example, a fixed-demo original snapshot hash).
+  Imported review copies can be VERIFIED only when both the archived validation and
+  current revalidation are VERIFIED; replay never promotes an originally rejected
+  proposal.
 - Live API (AI assumptions): a **real, paid DeepSeek call**. It needs explicit paid
   confirmation. In uploaded mode it is additionally bound to a `REVIEW_ACCEPTED` /
   `MODEL_GENERATED` session and its frozen snapshot; only APPROVED + VERIFIED
   proposals can enter the Python recomputation.
+- AI-Assisted forecasting has its **own** output budget and does not change the
+  1,250-token budget of the investigation/verifier clients. Configure it with
+  `DEEPSEEK_AI_FORECAST_MAX_TOKENS` (default 16384),
+  `DEEPSEEK_AI_FORECAST_RETRY_MAX_TOKENS` (default 32768) and
+  `DEEPSEEK_AI_FORECAST_MAX_ATTEMPTS` (default and cap 3). Configure the budgets for
+  the selected model's real maximum output length and leave clear headroom; a
+  provider may have a different limit. A logical forecast task makes at most three
+  model attempts. `finish_reason=length`, empty content, invalid/incomplete JSON and
+  malformed structure are explicit failures, never usable proposals. A complete
+  answer with no proposals is `NO_PROPOSALS`; proposals rejected by structural or
+  evidence validation are `ALL_REJECTED`.
 - DeepSeek investigation: paid provider calls; select `DeepSeek (live API)` in the UI.
 - Check configuration with `GET /api/health` (`deepseek_configured`) or the header pill
-  in the UI. A missing key surfaces `AI_NOT_CONFIGURED`; a provider failure is a visible
-  error (`AI_FAILED`, HTTP 502 for the synchronous endpoint), never a fake success.
-  A failed call never changes the traditional model, the frozen snapshot or the archive.
+  in the UI. A missing key surfaces `AI_NOT_CONFIGURED`; a provider failure or
+  incomplete model answer is a visible error (`AI_FAILED` or a specific `AI_*` failure
+  code, HTTP 502 for the synchronous endpoint), never a fake success. A complete
+  answer with no proposals is not a provider failure. A failed call never changes the
+  traditional model, the frozen snapshot or the archive.
 
 Do not commit `.env`, keys, screenshots containing keys or logs with authorization
 headers.

@@ -280,8 +280,10 @@ python scripts/independent_financial_recalc.py --export report_data\model\fixed_
   `--db data/workspaces/<workspace-id>/research.db`。不导入 `src.finance` 的公式函数，
   不启动服务，不调用网络或 API。
 - 它重新计算：原始事实 vs 模型历史值、资产负债/现金滚动恒等式、2023 COGS 重述、
-  2024 基本面比率，以及 DCF（FCFF、终值、EV、净债务、NCI、非经营性金融资产、
-  Equity、每股）。
+  实际历史年度的 reviewed 基本面比率，以及 DCF（FCFF、终值、EV、净债务、NCI、
+  非经营性金融资产、Equity、每股）。含“实际季度 + 剩余季度估计”的组合锚点年度
+  不计入 reviewed 基本面；脚本改用 YTD+Q4 桥接独立核对组合年度，并检查该年度没有
+  被混入 reviewed 基本面范围。
 - V5 的 EV→Equity 桥接为：`EV − 净债务 − NCI + 非经营性金融资产`；派息率来自披露
   分红，不是旧版“默认 0”。
 - 如果输入是只有 `model` 的原始 payload，没有 `fundamental_analysis`，脚本会把基本面
@@ -289,7 +291,9 @@ python scripts/independent_financial_recalc.py --export report_data\model\fixed_
 - 请通过 `--export` 传入自己的 JSON 导出，不依赖固定运行文件。
 
 成功判定：脚本退出码为 0，输出 `failed: 0`，且 `skipped` 为空（使用完整 JSON bundle
-时）。把 `independent_recalc.json` 与输入导出的 SHA-256 一起保存。
+时）。固定 Demo 为 49 项；上述 2026 组合锚点上传模型为 88 项（30 项实际历史年度
+基本面、15 项组合年度桥接、1 项范围守卫）。把 `independent_recalc.json` 与输入导出的
+SHA-256 一起保存。
 
 ### 6.3 可选：本地重生成两个工作簿
 

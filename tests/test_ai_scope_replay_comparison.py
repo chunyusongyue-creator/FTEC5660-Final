@@ -77,8 +77,22 @@ def _accept(client: TestClient, workspace: str, session: dict) -> dict:
 
 def _fake_provider(monkeypatch, proposed: dict):
     monkeypatch.setenv('DEEPSEEK_API_KEY', 'test-key-not-used')
-    monkeypatch.setattr(agentic_model.DeepSeek, 'json',
-                        lambda self, system, prompt: {'proposals': [proposed]})
+
+    def fake(self, system, user, **kwargs):
+        content = json.dumps({'proposals': [proposed]})
+        self.last_finish_reason = 'stop'
+        self.last_raw_response = content
+        self.last_usage = {'prompt_tokens': 10, 'completion_tokens': 10,
+                           'total_tokens': 20}
+        self.last_request = {'system': system, 'user': user,
+                             'max_tokens': kwargs.get('max_tokens')}
+        self.last_response_id = 'test-provider-response'
+        self.last_response_model = 'deepseek-flash'
+        self.last_reasoning_chars = 0
+        self.requests += 1
+        return {'proposals': [proposed]}
+
+    monkeypatch.setattr(agentic_model.DeepSeek, 'json', fake)
 
 
 # --------------------------------------------------------------------------- #

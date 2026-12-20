@@ -57,6 +57,12 @@
       AI_NOT_CONFIGURED: 'ai_not_configured', AI_NOT_AUTHORISED: 'ai_not_authorised',
       AI_REVIEW_REQUIRED: 'ai_review_required', AI_REPLAY_NOT_AVAILABLE: 'ai_replay_not_available',
       AI_REPLAY_ONLY: 'ai_replay_only', AI_FAILED: 'ai_failed', AI_OFFLINE_REPLAY_ONLY: 'ai_replay_only',
+      NO_PROPOSALS: 'ai_no_proposals', ALL_REJECTED: 'ai_all_rejected',
+      INSUFFICIENT_EVIDENCE: 'ai_insufficient_evidence',
+      AI_OUTPUT_TRUNCATED: 'ai_output_truncated', AI_INVALID_JSON: 'ai_invalid_json',
+      AI_EMPTY_RESPONSE: 'ai_empty_response', AI_INVALID_SCHEMA: 'ai_invalid_schema',
+      AI_TIMEOUT: 'ai_timeout', AI_RATE_LIMITED: 'ai_rate_limited',
+      AI_PROVIDER_ERROR: 'ai_provider_error',
       NOT_RUN: 'ai_not_run', NOT_APPROVED: 'ai_not_approved',
       TRADITIONAL_NOT_GENERATED: 'comparison_traditional_missing',
       BLOCKED_BASE_MISMATCH: 'comparison_blocked_short',
@@ -560,8 +566,9 @@
         setStatus(statusLabel('AI_FAILED') + ': ' + (payload.reason || ''), true);
         return;
       }
-      setStatus(statusLabel(payload.status || 'OK'), true);
+      const outcomeStatus = payload.status || 'OK';
       await load();
+      if (outcomeStatus !== 'OK') setStatus(statusLabel(outcomeStatus), true);
     } catch (error) {
       setStatus(error.message, true);
     }

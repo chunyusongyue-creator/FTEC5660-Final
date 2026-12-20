@@ -71,11 +71,18 @@ Copy-Item .env.example .env
 离线 Demo 完全不调用 API。AI 辅助预测有两个独立执行方式：
 
 - **Offline Replay（离线回放）**：不需要 Key，不调用 DeepSeek，只读取已归档的真实
-  运行；原 run_id、PIT、模型版本、证据、置信度、验证状态和审批状态保持不变。归档
-  缺少原始模型回答、提示词、token 用量和原始快照哈希，界面会明确显示该限制。
+  运行；原 run_id、PIT、模型版本、证据、置信度、验证状态和审批状态保持不变。已提交
+  的旧归档缺少原始模型回答、提示词、token 用量和原始快照哈希，界面会明确显示该限制。
+  新导出的原生归档会记录提示词、原始回答、token、每次尝试的预算/结束原因和 context
+  hash；仍缺少的项目会保留在 limitation_codes 中（例如固定 Demo 的原始快照哈希）。
+  导入后的审核副本只有在“归档原始验证”和“当前重新验证”均为 VERIFIED 时才可批准；
+  Replay 不会把原本被拒绝的建议提升为可批准。
 - **Live API（在线 API）**：真实调用 DeepSeek，会产生费用，必须由用户明确确认付费。
   Uploaded 模式还必须绑定已审核会话；只有 APPROVED + VERIFIED 的 AI 建议才进入
-  Python 重算。未配置 Key 时显示 `AI_NOT_CONFIGURED`。
+  Python 重算。未配置 Key 时显示 `AI_NOT_CONFIGURED`。AI 辅助预测使用独立输出预算
+  （`DEEPSEEK_AI_FORECAST_MAX_TOKENS`，默认 16384；重试预算默认 32768）和最多 3 次
+  逻辑尝试，不改变调查/核验等其它 Agent 模块的预算。应按所选模型的真实最大输出长度
+  配置并保留余量；截断、空响应、无效 JSON 或结构错误会明确失败，不会被当作 0 条建议。
 
 密钥只在服务端读取，不写入浏览器、日志或 Git。`.env`、API Key、本地运行数据库、
 上传文件和用户历史记录均不得上传或提交。
