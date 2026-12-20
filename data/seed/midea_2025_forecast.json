@@ -1,0 +1,144 @@
+{
+ "mode": "fixed_demo",
+ "company": "000333",
+ "target_year": 2025,
+ "research_pit": "2025-03-30",
+ "inputs": [
+  {
+   "year": 2023,
+   "filing_id": "22f4915d91ada74a37eab8d074aef4c15420f3b1a8b5f5bd5777c00f97d58b86",
+   "published_at": "2024-03-28"
+  },
+  {
+   "year": 2024,
+   "filing_id": "b17a9b9b84bca1d2a4e4a3cadc5dd5ba5c85e3f1fd2d758acd3315b5b040ecd9",
+   "published_at": "2025-03-29"
+  }
+ ],
+ "forecast": {
+  "revenue": 445584522.24,
+  "net_profit": 42416007.060848,
+  "cfo": 59279167.480957,
+  "capex": -8579729.975731,
+  "da": 8562352.179364,
+  "cash_end": 105818165.505226,
+  "gross_margin": 0.2641900000000008
+ },
+ "forecast_years": [
+  2025,
+  2026,
+  2027
+ ],
+ "assumptions": {
+  "base_year": 2024,
+  "revenue_growth": {
+   "2025": 0.0944,
+   "2026": 0.0944,
+   "2027": 0.0944
+  },
+  "gross_margin": {
+   "2025": 0.26419,
+   "2026": 0.26419,
+   "2027": 0.26419
+  },
+  "opex_ratio": {
+   "2025": 0.17068,
+   "2026": 0.17068,
+   "2027": 0.17068
+  },
+  "taxes_ratio": {
+   "2025": 0.005206,
+   "2026": 0.005206,
+   "2027": 0.005206
+  },
+  "other_operating_ratio": {
+   "2025": 0.017467,
+   "2026": 0.017467,
+   "2027": 0.017467
+  },
+  "net_finance_ratio": {
+   "2025": 0.008177,
+   "2026": 0.008177,
+   "2027": 0.008177
+  },
+  "nonop_ratio": {
+   "2025": 0.000727,
+   "2026": 0.000727,
+   "2027": 0.000727
+  },
+  "tax_rate": {
+   "2025": 0.169899,
+   "2026": 0.169899,
+   "2027": 0.169899
+  },
+  "tax_rate_defaulted": false,
+  "ar_days": {
+   "2025": 32.092935,
+   "2026": 32.092935,
+   "2027": 32.092935
+  },
+  "inv_days": {
+   "2025": 77.169447,
+   "2026": 77.169447,
+   "2027": 77.169447
+  },
+  "ap_days": {
+   "2025": 113.063614,
+   "2026": 113.063614,
+   "2027": 113.063614
+  },
+  "capex_ratio": {
+   "2025": 0.019255,
+   "2026": 0.019255,
+   "2027": 0.019255
+  },
+  "da_ratio": {
+   "2025": 0.019216,
+   "2026": 0.019216,
+   "2027": 0.019216
+  },
+  "payout_ratio": {
+   "2025": 0.0,
+   "2026": 0.0,
+   "2027": 0.0
+  },
+  "net_debt_issue": {
+   "2025": 0.0,
+   "2026": 0.0,
+   "2027": 0.0
+  },
+  "wacc": 0.085,
+  "terminal_growth": 0.02,
+  "cash_availability_ratio": 0.5,
+  "shares_outstanding": 7655955883,
+  "note": "Example assumptions derived from the company's own historical statements. They are not market data, not broker forecasts and not investment advice; edit them to run your own scenario.",
+  "shares_outstanding_source": {
+   "shares": 7655955883,
+   "filing_id": "b17a9b9b84bca1d2a4e4a3cadc5dd5ba5c85e3f1fd2d758acd3315b5b040ecd9",
+   "published_at": "2025-03-29",
+   "page": 165,
+   "source_id": "b17a9b9b84bca1d2a4e4a3cadc5dd5ba5c85e3f1fd2d758acd3315b5b040ecd9:165:0",
+   "reason": "parsed from the annual report share-capital note"
+  }
+ },
+ "valuation": {
+  "wacc": 0.085,
+  "terminal_growth": 0.02,
+  "enterprise_value": 829778551.245947,
+  "equity_value": 841287997.245947,
+  "value_per_share_cny": 109.8867,
+  "cash_availability_ratio": 0.5,
+  "net_debt": -11509446.0
+ },
+ "checks": {
+  "balance_sheet_balances": true,
+  "cash_flow_ties": true,
+  "cfo_reconciles_from_detail": true,
+  "drivers_within_bounds": true,
+  "driver_warnings": [],
+  "max_balance_residual": 0.0,
+  "max_cash_flow_residual": 0.0
+ },
+ "model_version": "two-mode-demo-2",
+ "snapshot_hash": "02671a27bfcf394ad1ec7fed96114d4e8375d612d8e1ad87a8d235e8a58a75e7"
+}

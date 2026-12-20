@@ -1,0 +1,10 @@
+path,company,year,kind,published_at
+data/raw/000333_2023_annual.pdf,000333,2023,annual,2024-03-28
+data/raw/000333_2024_annual.pdf,000333,2024,annual,2025-03-29
+data/raw/000333_2025_annual.pdf,000333,2025,annual,2026-03-31
+data/raw/000651_2023_annual.pdf,000651,2023,annual,2024-04-30
+data/raw/000651_2024_annual.pdf,000651,2024,annual,2025-04-28
+data/raw/000651_2025_annual.pdf,000651,2025,annual,2026-04-29
+data/raw/002594_2024_annual.pdf,002594,2024,annual,2025-03-25
+data/raw/002594_2025_annual.pdf,002594,2025,annual,2026-03-28
+data/raw/002594_2023_annual.pdf,002594,2023,annual,2024-03-27

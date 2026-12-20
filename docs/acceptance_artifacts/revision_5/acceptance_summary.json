@@ -1,0 +1,116 @@
+{
+  "release": "three-statement-dcf-5 + reviewed fundamental analysis",
+  "generated_at_utc": "2026-12-19T05:34:33.348454+00:00",
+  "model_version": "three-statement-dcf-5",
+  "context_hash": "201e886b374bd97cf61fe4b92f58d5378d78baf3757a1a3ab066b0ad7d92c541",
+  "snapshot": {
+    "path": "outputs/snapshots/midea_2025_forecast_three-statement-dcf-5.json",
+    "internal_snapshot_hash": "c3a19cb19e7070233eefba7add212c4595134b6c6dcfa07469aeeb25c8289529",
+    "file_sha256": "9a84ccce514dcdc917aa63140746a4b01e4a35d3cc862ebf6cb80dc8d6611560"
+  },
+  "formal_exports": {
+    "forecast_snapshot": {
+      "path": "outputs/snapshots/midea_2025_forecast_three-statement-dcf-5.json",
+      "sha256": "9a84ccce514dcdc917aa63140746a4b01e4a35d3cc862ebf6cb80dc8d6611560"
+    },
+    "forecast_vs_actual_workbook": {
+      "path": "outputs/AlphaResearch_Midea_2025_Forecast_vs_Actual.xlsx",
+      "sha256": "9bd3fb1a347ab32ba5bc82b9cd479f68b344aca7686d0da0d253e75d642ca653"
+    },
+    "backtest_workbook": {
+      "path": "outputs/AlphaResearch_Midea_Financial_Backtest.xlsx",
+      "sha256": "9e032e67713fa0bf43f19391cfd92ef78708c9995b94ec070b669b7c90abc64a"
+    },
+    "formal_model_workbook": {
+      "path": "outputs/Midea_000333_Traditional_FixedDemo_three-statement-dcf-5_2025-03-30.xlsx",
+      "sha256": "8a9af6195f69b35cb68d7f5a217d5b8153ec8948449b15ea8c0076a15de5ec51"
+    },
+    "formal_model_json": {
+      "path": "outputs/Midea_000333_Traditional_FixedDemo_three-statement-dcf-5_2025-03-30.json",
+      "sha256": "49e0265d25cfb9f8b200097ca5648103846aa9b0017efb39482d0c653381030f"
+    },
+    "formal_model_markdown": {
+      "path": "outputs/Midea_000333_Traditional_FixedDemo_three-statement-dcf-5_2025-03-30.md",
+      "sha256": "f6956071ff9087182cc040f211cb767ce8cae4568a60f203d9113da8a49cabeb"
+    },
+    "fundamental_analysis_json": {
+      "path": "outputs/Midea_000333_Fundamental_FixedDemo_2025-03-30.json",
+      "sha256": "ed5c398ca3e70ef3e6a4d0b6fb3b4b5596b9be12ae0aca57d3c0f22c3634548a"
+    }
+  },
+  "key_results": {
+    "dcf_per_share_cny": 111.1542,
+    "enterprise_value_cny_thousand": 829778551.245947,
+    "equity_value_cny_thousand": 850991405.245947,
+    "net_debt_cny_thousand": -11509446.0,
+    "nci_cny_thousand": 10917334.0,
+    "non_operating_financial_assets_cny_thousand": 20620742.0,
+    "payout_ratio": {
+      "2025": 0.689205,
+      "2026": 0.689205,
+      "2027": 0.689205
+    },
+    "payout_ratio_source": "CASH_DIVIDENDS_DISCLOSED"
+  },
+  "fundamental_analysis": {
+    "status": "OK",
+    "metrics": 88,
+    "statement_inputs": 60,
+    "years": [
+      2023,
+      2024
+    ]
+  },
+  "historical_ai_evidence": {
+    "legacy_archive": "docs/acceptance_artifacts/G_ai_proposals.json",
+    "legacy_archive_sha256": "92ee5b4bc80d76fd6e88cb90d1e800812c518b270019d14f8b2ca75ab3ce6379",
+    "legacy_archive_retained": true,
+    "used_as_default_formal_model": false,
+    "note": "Real historical AI responses/logs remain as historical evidence and are marked legacy/offline. They are not the new default display or formal model. The user will rerun the real API and review."
+  },
+  "tests": {
+    "full_command": "python -m pytest tests -q --disable-warnings",
+    "full_total": 487,
+    "full_passed": 485,
+    "full_failed": 0,
+    "full_skipped": 2,
+    "full_failures_fixed_and_targeted_rerun_passed": [],
+    "full_suite_rerun_after_fixes": true,
+    "targeted_groups_passed": [
+      106,
+      107
+    ],
+    "new_fundamentals_tests_passed": 13,
+    "frontend_static_findings": 0,
+    "paid_api_calls": 0,
+    "post_refactor_targeted": {
+      "test_fundamentals_passed": 13,
+      "company_report_and_agentic_passed": 27,
+      "two_post_full_tests_passed": 2,
+      "frontend_static_findings": 0
+    },
+    "previous_full_run": {
+      "total": 487,
+      "passed": 483,
+      "failed": 2,
+      "skipped": 2,
+      "failure_cause": "two new standalone tests used default ToolRegistry cache against an uninitialised isolated runtime DB",
+      "resolution": "tests set use_cache=False; both re-ran passed before the final full run"
+    },
+    "pre_unification_focused_regression": {
+      "passed": 38,
+      "failed": 0,
+      "command": "pytest tests/test_i18n_integrity.py tests/test_fundamentals.py tests/test_frontend_runtime.py tests/test_fact_resolver.py::test_full_statement_layer_replaces_the_seven_field_view tests/test_supplement_flow.py::test_scenario_b_supplement_resume_then_model -q"
+    }
+  },
+  "not_generated": [
+    "final delivery ZIP (per instruction)"
+  ],
+  "no_paid_api_call": true,
+  "company_report_basis": {
+    "formal_periods_growth_ratio_analysis": "REVIEWED_MODEL",
+    "fundamental_analysis": "REVIEWED_MODEL",
+    "peer_benchmark": "FILING_FACTS",
+    "filing_audit_full_statements_screening": "FILING_FACTS"
+  }
+}
