@@ -1,4 +1,4 @@
-"""Integrated three-statement forecast and DCF valuation for Midea (000333).
+"""Integrated three-statement forecast and DCF valuation.
 
 Everything here is deterministic Python over the extracted historical statements.
 No language model is involved, and no number is invented.
@@ -575,8 +575,13 @@ def historical_ratios(history: dict[int, dict]) -> dict[int, dict]:
 
 
 def default_assumptions(history: dict[int, dict], ratios: dict[int, dict],
-                        years: Iterable[int] = FORECAST_YEARS) -> dict:
-    """Editable starting point: latest observed ratio for every driver."""
+                        years: Iterable[int] = FORECAST_YEARS,
+                        shares_outstanding: float | None = DEFAULT_SHARES) -> dict:
+    """Editable starting point: latest observed ratio for every driver.
+
+    ``shares_outstanding`` is explicit so uploaded companies never inherit the
+    Midea model default. Fixed Demo retains the documented historical fallback.
+    """
     latest = max(ratios)
     r = ratios[latest]
     growth = r['revenue_growth'] if r['revenue_growth'] is not None else 0.05
@@ -610,7 +615,7 @@ def default_assumptions(history: dict[int, dict], ratios: dict[int, dict],
         # whose availability is not disclosed, so only part of it is credited in the
         # equity bridge. Editable, illustrative, not a sourced figure.
         'cash_availability_ratio': 0.5,
-        'shares_outstanding': DEFAULT_SHARES,
+        'shares_outstanding': shares_outstanding,
         'note': ASSUMPTION_NOTE,
     }
 
@@ -952,7 +957,10 @@ def dcf(history: dict[int, dict], ratios: dict[int, dict],
     nofa = (sum(float(value) for value in financial_assets_detail.values())
             if financial_assets_detail else None)
     equity_value = enterprise_value - net_debt - (nci or 0.0) + (nofa or 0.0)
-    shares = float(assumptions.get('shares_outstanding') or DEFAULT_SHARES)
+    raw_shares = assumptions.get('shares_outstanding')
+    if raw_shares is None:
+        return {'error': 'shares_outstanding is required for per-share valuation'}
+    shares = float(raw_shares)
     if not math.isfinite(shares) or shares <= 0:
         return {'error': 'shares_outstanding must be positive and finite'}
     # Statements are in CNY thousand; the per-share value is quoted in CNY.
@@ -1142,7 +1150,8 @@ def _validate_assumption_years(assumptions: dict | None, as_of: str, db_path,
                 raise ValueError('INVALID_FORECAST_PERIOD: Q4 drivers require a '
                                  'quarterly anchor')
             continue
-        if key == 'wacc' or key == 'terminal_growth' or key == 'cash_availability_ratio':
+        if key in ('wacc', 'terminal_growth', 'cash_availability_ratio',
+                   'shares_outstanding_source'):
             continue
         if isinstance(value, dict):
             for year in value:
@@ -1183,12 +1192,17 @@ def assumption_provenance(assumptions: dict, ratios: dict[int, dict],
         },
         'shares_outstanding': {
             'value': assumptions.get('shares_outstanding'),
-            'classification': ('DISCLOSED_SHARE_CAPITAL' if share_source.get('shares')
-                               else 'MODEL_DEFAULT'),
+            'classification': ('MANUAL_ENTRY' if share_source.get('source_type') ==
+                               'MANUAL_ENTRY' else
+                               ('DISCLOSED_SHARE_CAPITAL' if share_source.get('shares')
+                                else 'MODEL_DEFAULT')),
             'filing_id': share_source.get('filing_id'),
             'published_at': share_source.get('published_at'),
             'page': share_source.get('page'),
             'source_id': share_source.get('source_id'),
+            **({'source_type': share_source.get('source_type'),
+                'human_confirmed': bool(share_source.get('human_confirmed'))}
+               if share_source.get('source_type') else {}),
             'source': share_source.get('reason') or PARAMETER_SOURCES['shares_outstanding'],
         },
         'revenue_growth': {
@@ -1448,6 +1462,12 @@ def _compose_anchor_year(bridge: dict, previous: dict, previous_ratios: dict) ->
     estimated = []
     values: dict[str, float | None] = {}
     for field in statements.FIELDS:
+        if field == 'cash_begin':
+            # Opening cash equivalents are the previous fiscal year's closing
+            # cash-equivalent balance, not a revenue-scaled flow. Scaling the
+            # prior year's opening balance here made the composed cash roll fail.
+            values[field] = previous['values'].get('cash_end')
+            continue
         if field in balance:
             values[field] = balance[field]
         elif field in composed:
@@ -1481,18 +1501,25 @@ def _compose_anchor_year(bridge: dict, previous: dict, previous_ratios: dict) ->
 
 def run(company: str, db_path, assumptions: dict | None = None,
         scenarios: Iterable[str] = ('base', 'bull', 'bear'),
-        history_years=HISTORY_YEARS, overrides: dict | None = None,
+        history_years=None, overrides: dict | None = None,
         as_of: str | None = None, mode: str = modes.MODE_UPLOADED) -> dict:
     """Full model payload for the API and the UI.
 
     ``as_of`` restricts the filings used for the historical statements: a report
-    published after the analysis date is treated as unavailable.
+    published after the analysis date is treated as unavailable. Uploaded mode
+    derives its history window from the filings visible at that PIT unless the
+    caller (a reviewed session) supplies the exact years.
     """
     resolved_as_of = (modes.DEMO_PIT if modes.is_fixed_demo(mode)
                       else (as_of or _today()))
     if modes.is_fixed_demo(mode):
         company = modes.DEMO_COMPANY
         history_years = modes.DEMO_INPUT_YEARS
+    elif history_years is None:
+        visible = statements.visible_annual_years(company, db_path, resolved_as_of)
+        history_years = tuple(visible[-3:]) if visible else HISTORY_YEARS
+    else:
+        history_years = tuple(int(year) for year in history_years)
     anchor = anchor_module.resolve(company, resolved_as_of, db_path, mode)
     # Only the projection years may carry drivers. Q4 drivers are legal only when
     # the anchor is a quarterly filing, and they are keyed under ``q4_*``.
@@ -1525,7 +1552,10 @@ def run(company: str, db_path, assumptions: dict | None = None,
     applied_overrides = _apply_overrides(history, overrides)
     coverage = statements.coverage_report(history)
     ratios = historical_ratios(history)
-    defaults = default_assumptions(history, ratios, projection_years)
+    defaults = default_assumptions(history, ratios, projection_years,
+                                   shares_outstanding=(DEFAULT_SHARES
+                                                       if modes.is_fixed_demo(mode)
+                                                       else None))
     # The share count must come from the latest annual report visible at the PIT;
     # the fixed demo must not use the 2025 post-buyback count at 2025-03-30.
     share_source = statements.share_capital(company, db_path, resolved_as_of)
@@ -1540,6 +1570,20 @@ def run(company: str, db_path, assumptions: dict | None = None,
             merged[key] = {**defaults[key], **value}
         else:
             merged[key] = value
+    if isinstance(merged.get('shares_outstanding_source'), dict):
+        # A reviewed manual share count replaces the filing-derived source; the
+        # source record travels with the model and is never relabelled as a filing.
+        share_source = merged['shares_outstanding_source']
+    if not modes.is_fixed_demo(mode):
+        supplied_shares = merged.get('shares_outstanding')
+        if (not share_source.get('shares')
+                and (not isinstance(supplied_shares, (int, float))
+                     or isinstance(supplied_shares, bool)
+                     or not math.isfinite(float(supplied_shares))
+                     or float(supplied_shares) <= 0)):
+            raise ValueError('MODEL_BLOCKED: shares_outstanding for ' + str(company)
+                             + ' is missing or invalid under the current PIT; '
+                               'supply the company-specific share count before modelling')
     base = forecast(history, ratios, merged, 'base', projection_years)
     if base.get('error'):
         raise ValueError('MODEL_BLOCKED: ' + str(base.get('error')) +
@@ -1575,6 +1619,10 @@ def run(company: str, db_path, assumptions: dict | None = None,
             'published_at': share_source.get('published_at'),
             'page': share_source.get('page'),
             'source_id': share_source.get('source_id'),
+            **({'source_type': share_source.get('source_type'),
+                'human_confirmed': bool(share_source.get('human_confirmed')),
+                'unit': share_source.get('unit') or 'shares'}
+               if share_source.get('source_type') else {}),
             'reason': share_source.get('reason'),
         },
         'nci': {
@@ -1638,7 +1686,7 @@ def run(company: str, db_path, assumptions: dict | None = None,
         and abs(float(valuation['equity_value']) - expected_equity) <= 1.0)
     return {
         'company': company,
-        'company_name': '美的集团 Midea Group',
+        'company_name': modes.company_name(company),
         'model_version': MODEL_VERSION,
         'unit': statements.UNIT,
         'driver_definitions': drivers.definitions(),
@@ -1651,7 +1699,9 @@ def run(company: str, db_path, assumptions: dict | None = None,
                                   'missing': payload['missing'],
                                   'warnings': payload['errors'],
                                   'value_status': payload.get('value_status') or {},
-                                  'overrides': payload.get('overrides') or {}}
+                                  'overrides': payload.get('overrides') or {},
+                                  **({'unit_info': payload['unit_info']}
+                                     if payload.get('unit_info') else {})}
                            for year, payload in history.items()},
             'ratios': ratios,
             'cash_basis': {year: {'monetary_funds': ratios[year]['cash_monetary'],

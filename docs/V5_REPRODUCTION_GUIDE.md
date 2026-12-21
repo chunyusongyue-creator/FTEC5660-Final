@@ -1,14 +1,31 @@
-# V5 独立复现与 Report 数据生成指南
+# AlphaResearch V5.2 独立复现与 Report 数据生成指南（保留 V5 历史步骤）
 
-适用模型：**`three-statement-dcf-5`**（V5）  
-交付基线：GitHub 仓库 `FTEC5660-Final`，`main` 分支
-固定 Demo：PIT **2025-03-30** · 历史 **2023、2024** · 预测 **2025、2026、2027** · Base 每股估值约 **111.1542 CNY** · 历史派息率约 **68.9205%** · 基本面 **10 类 / 88 项指标**
+- 适用模型：**`three-statement-dcf-5`**（模型版本不变）
+- 当前版本：**V5.2**（2026-12-21）
+- 交付基线：GitHub 仓库 `FTEC5660-Final`，`main` 分支
+- 固定 Demo：PIT **2025-03-30** · 历史 **2023、2024** · 预测 **2025、2026、2027** · Base 每股估值约 **111.1542 CNY** · 历史派息率约 **68.9205%** · 基本面 **10 类 / 88 项指标**
 
 本指南供朋友从 GitHub 重新 clone 后独立完成实验、生成新版结果并撰写 Report。
 **V5 正式结果只能来自正式代码和正式导出**；旧版本数值（例如 `two-mode-demo-2` 的
-109.8867、旧文档中的 125.99）不能冒充 V5 结果。V5 交付验证状态见
-[`V5_DELIVERY_STATUS.md`](V5_DELIVERY_STATUS.md)，正式产物见
+109.8867、旧文档中的 125.99）不能冒充 V5 或 V5.2 结果。V5.2 当前状态与 V5/V5.1
+历史记录见 [`V5_DELIVERY_STATUS.md`](V5_DELIVERY_STATUS.md)，正式产物见
 [`acceptance_artifacts/revision_5/README.md`](acceptance_artifacts/revision_5/README.md)。
+
+V5.2 最终本地验收（2026-12-21）在待发布业务源码上得到 **531 passed / 5 skipped / 1
+warning / 0 failed**，并完成真实 BYD 002594 三份年报的 Production 全链（225 行
+审核数据、真实 Agent/AI、18 条提案、5 批准/13 拒绝）、BYD 300/300 与 Fixed Demo
+49/49 独立复算、上传模式 Replay 无 Key 复现、8 个本地正式导出和真实浏览器定向证据。
+验收审批通过正式接口执行并标记为 **Agent-Assisted Approval**，不是真实人工审批。
+V5.2 特定验收产物为本地证据，不随本仓库分发；Git 中公开的 7 个正式产物仍是 V5
+revision_5，不能当成 V5.2 的 BYD 输出。当前已知限制（包括 BYD DCF 不可用、Replay
+保守重验、未知单位阻断、全量浏览器烟测超时、无生产身份认证、PIT 不能排除训练数据
+未来信息、第四家公司尚未真实验收）集中在第 16 节；所有数字的实际含义以本指南中明确
+标注的 V5 历史、V5.2 当前和本次运行记录为准。
+
+本指南第 6–8 节的详细操作与命令保留为 **V5 历史流程**，仍适用于固定 Demo 和相同
+金融契约；V5.1/V5.2 新增的审阅范围、AI 预算/Replay、上传模式绑定和新公司条件见
+相应段落与 README。不要把 V5 的 485 项、V5.1 的 506 项、V5.2 的 531 项，或 V5.2
+的 225 行 / 75 字段 / 49 项 / 300 项混为同一个计数。
 
 > **诚实与安全边界（贯穿全部实验）**
 > - 不在 Git、截图、日志或 Report 中写入 API Key、`.env`、私人数据库、上传原文或
@@ -20,8 +37,10 @@
 >   不代表本次新运行。
 > - 涉及 DeepSeek Live API 的实验会产生真实费用，必须自行确认并记录用量；未配置
 >   Key 时只做离线实验。
-> - 本指南记录的交付前离线检查**没有调用真实 API、没有启动浏览器/Playwright、没有
->   生成新的在线实验结果**。下面标为“在线/付费”的步骤需要你亲自执行。
+> - 本指南列出的离线/测试命令不需要真实 API 或浏览器；真实 API、上传和浏览器是否
+>   执行，以本文件开头的 V5.2 状态及 `V5_DELIVERY_STATUS.md` 的历史记录为准，不能
+>   把 V5 历史“未运行”记录当作当前版本结果。下面标为“在线/付费”的步骤需要你亲自
+>   执行并由你记录；V5.2 验收的 Agent-Assisted Approval 也不能冒充真实人工审批。
 
 ## 0. 总体执行顺序
 
@@ -224,10 +243,13 @@ foreach ($p in $rec.formal_exports.PSObject.Properties) {
   服务、不访问网络。
 - `node scripts/frontend_runtime_check.mjs` 用最小 DOM 离线执行真实前端脚本，不启动
   浏览器；它会写出 `.ui-temp/frontend_runtime_report.json`，可复制到 Report 数据目录。
-- `node scripts/ui_browser_smoke.mjs` 会启动服务并驱动 Edge/Chrome；当前交付验证未运行。
-  它属于可选的浏览器验收，不是离线 pytest 的替代品。
-- V5 验收记录中的 485 passed / 2 skipped / 1 warning（487 collected）是历史验收
-  记录，不是你自己机器上必然得到的数字。你的 Report 必须使用本次实际命令输出；
+- `node scripts/ui_browser_smoke.mjs` 会启动服务并驱动 Edge/Chrome。V5 历史验收未运行
+  它；V5.2 当前全量烟测仍未通过（超时），但 Fixed Demo 定向验收为 11/11，BYD 有真实
+  Edge 定向证据；不要把定向证据写成全量烟测通过。它属于可选的浏览器验收，不是离线
+  pytest 的替代品。
+- V5 历史验收记录为 485 passed / 2 skipped / 1 warning（487 collected），V5.1 为
+  506/5/1，V5.2 当前为 **531 passed / 5 skipped / 1 warning / 0 failed**。这些是各自
+  版本的记录，不是你自己机器上必然得到的数字。你的 Report 必须使用本次实际命令输出；
   只要出现 failure，就应调查原因，不要通过删测试、跳过测试或修改断言来“制造通过”。
 - Windows 上如果出现 Python 临时目录/ACL 权限问题，先区分环境问题与业务失败。
   本项目的 `conftest.py` 已在 Windows 下把临时根目录放到仓库内 `.pytest-temp/`；
@@ -291,9 +313,11 @@ python scripts/independent_financial_recalc.py --export report_data\model\fixed_
 - 请通过 `--export` 传入自己的 JSON 导出，不依赖固定运行文件。
 
 成功判定：脚本退出码为 0，输出 `failed: 0`，且 `skipped` 为空（使用完整 JSON bundle
-时）。固定 Demo 为 49 项；上述 2026 组合锚点上传模型为 88 项（30 项实际历史年度
-基本面、15 项组合年度桥接、1 项范围守卫）。把 `independent_recalc.json` 与输入导出的
-SHA-256 一起保存。
+时）。固定 Demo 为 49 项；上述 2026 组合锚点上传模型为 89 项（相对早期 88 项新增
+`cash_roll_2026` 检查）；V5.2 的真实 BYD 独立复算为 **300/300**。**49、89、300 是
+独立复算检查数，不是字段数**；当前 statements 提取器有 **75 个字段**，BYD 审核数据
+225 行来自 3 个年度 × 75 个字段。把 `independent_recalc.json` 与输入导出的 SHA-256
+一起保存。
 
 ### 6.3 可选：本地重生成两个工作簿
 
@@ -450,7 +474,8 @@ report_data/experiments/rag_wiki/
    **Investigate with AI**。等待 proposal 生成；此时只能看到建议，不能进入模型。
 4. 阅读每条 proposal 的证据、驱动项、置信度/验证状态和来源；逐条 **Approve** 或
    **Reject**。只有 APPROVED + VERIFIED 的假设可以进入重算；记录每条决定、时间和
-   reviewer（如界面提供）。
+   reviewer（如界面提供）。若由验收 Agent 在用户明确委托下代行审批，必须记录为
+   **Agent-Assisted Approval**，不得写成真实人工审批。
 5. 点击 **Show AI-assisted model**。检查：
    - 是否仍有未批准/未验证的 proposal 被排除；
    - Traditional vs AI-Assisted 比较是否为同一公司、PIT、数据版本和预测期间；
@@ -516,6 +541,8 @@ report_data/experiments/rag_wiki/
    状态。若没有真实缺失数据集，不要伪造补件流程，记录未触发原因。
 8. 在 Reviewer 填审阅人，勾选两项确认（已查看问题及证据、接受未解决事项），点击
    **Accept Data & Generate Analysis**，检查 `REVIEW_ACCEPTED` 和冻结快照哈希。
+   若由验收 Agent 在用户明确委托下代行，Reviewer/审批记录必须明确写
+   **Agent-Assisted Approval**，不得冒充真实人工审核。
 9. 点击 **Generate Reviewed Model**，等待 `MODEL_GENERATED`；检查模型质量、数据版本、
    快照/来源指纹、三表与 DCF 校验。
 10. 点击 **Open Reviewed Model** 打开上传模式模型；下载完整 JSON/Markdown/Excel。
@@ -529,15 +556,45 @@ report_data/experiments/rag_wiki/
 
 输出：上传响应（含 filing_id/SHA）、检索 chunk、审核会话 JSON/状态转换、审核报告
 Markdown、正式模型 JSON/Markdown/Excel、独立复算 JSON、日志和截图。
-成功判定：上传哈希一致；抽取来源可追溯；离线调查不能绕过正式模型门禁；只有人工
-接受并满足 AI 审查条件后才能生成正式模型；数据版本/快照在审核后不可被静默改变；
+成功判定：上传哈希一致；抽取来源可追溯；离线调查不能绕过正式模型门禁；只有有名称
+的 reviewer 接受并满足 AI 审查条件后才能生成正式模型（Agent 代行时必须标记
+**Agent-Assisted Approval**，不得冒充人工）；数据版本/快照在审核后不可被静默改变；
 补件/拒绝补件都保留原调查结果；不存在直接改库绕过审核的操作。
 
 季度补充/更正：只有拿到真实 Q3 或更正公告时才做。上传后在 Watchlist 搜索、登记人工
 确认数据，检查是否出现新的数据版本；季度 CFF/FX 缺失时按 `ATTENTION_PARTIAL_Q4_CASH_FLOWS`
 和 `quarterly_model_complete=false` 如实记录，不要把季度拼接模型说成完整年度核验。
 
-## 10. Governance、PIT、Evidence 与人工审核验证
+### 9.4 新公司 / Production 上传（V5.2 适用条件）
+
+Production 入口接受任意合法公司标识；内置三家公司仅用于 Fixed Demo/比较和显示，
+不是生产白名单。**这不是对所有公司、所有财报版式或扫描 PDF 的通用成功承诺。**
+
+使用新公司前至少满足：
+
+- 文本型 PDF（无 OCR）、合法上传元数据、披露日期不晚于 PIT；默认取该 PIT 下最近
+  三份可见年报，预测从最新可用 anchor 之后开始。
+- 合并报表的金额单位可唯一识别为元/千元/万元/百万元/亿元；缺失或冲突会阻断。
+- 每个审核年度可提取当前 **75** 个报表字段中的必需字段，且具备 filing/page/source_id
+  来源；缺少关键字段、债务/费用分项或股本时暂停，不能把缺失当零。
+- 股本来自年报股本附注或已确认 `MANUAL_ENTRY`；上传公司不继承 Midea 默认股数。
+- 必需字段无法从披露定位时，不得伪造 filing/source；在审核界面按明确金额、单位、
+  理由和人工确认记录为 `MANUAL_ENTRY`/`MANUAL_CONFIRMED`，不得把它写成财报原始数据。
+- 审核数据达到 `COMPLETE`、0 blocking 并有有名称的 reviewer 接受；默认 AI-review
+  gate 还要求同一 workspace/公司/PIT 的已完成 DeepSeek 调查、已核验 claim 和 reviewer
+  处置。正式模型和 AI 提案的门禁不能被跳过；如由验收 Agent 代行审批，必须明确标记
+  **Agent-Assisted Approval**，不得冒充人工作出。
+- V5.2 只对 BYD 002594 做了真实完整业务验收；第四家真实公司尚未完整验收。`TESTCO`
+  是重标 Midea 数据的契约测试，不是真实公司验收。不同公司可能仍需补件或人工确认。
+
+建议顺序：启动服务 → **Uploaded Financial Analysis**（Production）→ 填公司/年度/PIT
+→ 上传需要的年报 → **Human-Governed Financial Review** → **Start Review Session**
+→ 检查抽取数据和问题 → 必要时补件/人工确认 → 满足审核与 AI Gate 条件后接受数据
+→ **Generate Reviewed Model** → 下载导出、独立复算，再按需导出 Replay。真实 API
+（Agent/AI）和 AI 辅助预测会产生费用并需单独授权；不能把离线调查说成真实 DeepSeek
+调查。V5.2 的 8 个 BYD 导出、300 项复算和截图是本地证据，未随本仓库分发。
+
+## 10. Governance、PIT、Evidence 与审核/审批验证
 
 建议用单独一节记录以下检查（可在同一 workspace 里完成，但要记录 Run/会话 ID）：
 
@@ -546,7 +603,7 @@ Markdown、正式模型 JSON/Markdown/Excel、独立复算 JSON、日志和截�
 | 固定 Demo PIT | 查看固定 Demo 模型和导出 | 历史仅 2023/2024；2025 年报只用于评价，不进入模型输入 |
 | PIT 可见性 | 选早于文件披露日的 PIT 查看调查/上传数据；再选晚于披露日的 PIT | 前者排除该 filing，后者才可见；不得靠 UI 绕过时间 |
 | 离线调查门禁 | 上传/审核会话中以 offline 调查后尝试 Generate Reviewed Model | 409；状态不是 `MODEL_GENERATED`；如出现 AI 错误码，照实记录 |
-| 人工审核 | 未填写 Reviewer 或未确认“已查看问题及证据”时尝试 Accept | 被拒绝；两项确认的实际勾选状态写入审核记录，确认后进入 REVIEW_ACCEPTED |
+| 审核/批准 | 未填写 Reviewer 或未确认“已查看问题及证据”时尝试 Accept | 被拒绝；两项确认的实际勾选状态写入审核记录，确认后进入 REVIEW_ACCEPTED。Agent 代行时必须记录为 Agent-Assisted Approval |
 | 快照保护 | 重跑 freeze 或修改 frozen snapshot | 哈希不一致时拒绝覆盖；离线自动测试覆盖 |
 | AI 假设门禁 | 生成 proposal 后不批准，查看 AI-Assisted/比较 | `NOT_RUN`/`NOT_APPROVED`；未批准假设不进入计算 |
 | Wiki PIT | 批准 Wiki 后用 PIT 早于批准时间运行；再用 PIT 不早于批准运行 | 前次复用为 0；后次在来源匹配时复用；真实批准时间不可改 |
@@ -609,8 +666,10 @@ Company Report 的正式段与模型基础一致，未把 peer/filing audit 混�
 1. 在 Financial Modelling 的 AI 面板生成并审阅 Live API proposals；可批准/拒绝，
    也可以保留 PROPOSED，但归档会如实记录状态。
 2. 点击生成的 **Export current live run to Offline Replay**（仅 Live API 且有 proposal
-   时出现）并在确认框中确认；或调用 `POST /api/model/000333/ai-replay/export`，请求体
-   至少含 `mode: "fixed_demo"`（或 `uploaded`）和 `confirm: true`，必要时传 `run_id`。
+   时出现）并在确认框中确认；或调用 `POST /api/model/<company>/ai-replay/export`
+   （Fixed Demo 的旧 `/api/model/000333/...` 路径仍保留），请求体至少含
+   `mode: "fixed_demo"`（或 `uploaded`）和 `confirm: true`；Uploaded 还必须带已审核
+   的 `session_id` 和对应 `as_of`，必要时传 `run_id`。
 3. 记录返回的 `archive_id`、`path`、`source_sha256`、`archive_complete`、
    `limitation_codes`、`proposal_count`、`run_ids` 和 `manifest_path`。
 4. 默认输出位置（以仓库根为基准）：
@@ -637,6 +696,19 @@ Company Report 的正式段与模型基础一致，未把 peer/filing audit 混�
 成功判定：新归档文件生成且 manifest 指向正确；旧归档仍可读且未被覆盖；无 Key 可回放；
 无新增 API 调用；状态/限制如实显示；重启后数据仍在。历史归档和旧版 replay 不能写成
 本次 Live API 结果。
+
+### 12.4 V5.2 Production/Uploaded Replay 保守重验
+
+- 上传/Production 模式也可以导出和导入 Replay；归档绑定 company、PIT、review
+  session、data version、冻结快照和 basis fingerprint，不匹配时拒绝导入。
+- 导入副本不继承 live 审批；只有在归档原验证和当前重验都为 VERIFIED 时才可重新批准。
+- V5.2 BYD 验收中，live 批准 5 条，Replay 无 Key 重验后只重新批准 2 条 tax_rate
+  副本；3 条 live 已批准的 revenue_growth 副本因既有
+  `EVIDENCE_CONTRADICTORY_REUSE` 被拒。该差异是保守交集限制，不是允许放宽门禁或
+  直接改库的理由。
+- 无 Key 进程可读取归档和副本；`provider_status=API_NOT_CONFIGURED`，不得把
+  Replay 说成新的 Live API 运行。V5.2 的 Replay 归档、审批账本和截图是本地证据，
+  未随本仓库分发。
 
 ## 13. Benchmark 与其他离线实验
 
@@ -743,7 +815,7 @@ report_data/
 | E4 | 独立金融复算 | E1 → 生成新 JSON 导出 → recalc | `independent_recalc.json` | `failed=0`，完整 bundle 时 `skipped=[]`；失败不隐瞒 |
 | E5 | RAG/Wiki 三组 | E1 + Key + PIT ≥ 批准时间 → 每组 3 个全新 workspace | 每组 3 份 Run/指标/截图 | Baseline 无 RAG/Wiki；RAG 有 hint；Wiki 复用真实合法；记录 token/请求/工具/停止原因 |
 | E6 | Traditional vs AI | E1 + Key + 已有 Traditional → Live AI → 审批 → Show AI-assisted | 两套模型导出、比较表、决策记录 | proposal 不自动生效；只批准+验证假设进入；基础一致；token 可追溯 |
-| E7 | PDF 上传与审核 | 真实 PDF → upload → review | 上传响应、Review JSON/MD、模型导出 | SHA 一致；离线调查被门禁；付费调查+人工确认后才生成正式模型 |
+| E7 | PDF 上传与审核 | 真实 PDF → upload → review | 上传响应、Review JSON/MD、模型导出 | SHA 一致；离线调查被门禁；付费调查 + 有名称 reviewer 确认后才生成正式模型；Agent 代行时标记 Agent-Assisted Approval |
 | E8 | 补件/更正 | 真实缺失/更正文件（不可伪造） | 状态转换、补件/审核记录 | 缺失会暂停；真实补件后可恢复；原结果保留；无补件则记录未触发 |
 | E9 | Governance/PIT/Evidence | E2/E7 → 逐项检查 | 截图/JSON/状态码 | 未来 filing 不可见；门禁/确认/快照/Wiki 同源均按规则 |
 | E10 | 基本面与 Company Report | E1/E3 → Financial Modelling / Reports | 88-metric JSON、报告 JSON/CSV/MD | 10 类/88 指标；缺失 N/A；正式段与 reviewed model 一致 |
@@ -753,9 +825,15 @@ report_data/
 
 ## 16. 已知限制与尚未完成的验证
 
-- 本仓库交付前的离线检查**没有**执行真实 DeepSeek 调用、浏览器验收、真实上传/
-  补件/审核或新的在线 RAG/Wiki/AI 实验；这些验证需由使用者独立完成，不能把 V5
-  历史验收记录当成本次结果。
+- V5 历史交付前离线检查没有执行真实 DeepSeek、浏览器、真实上传/审核；V5.2 当前
+  本地验收则已完成真实 BYD Agent/AI、上传审核、Replay 和定向浏览器验证（见文首），
+  但 V5.2 特定产物不随仓库分发，也不能把 V5/V5.1 历史数字当作 V5.2 结果。
+- V5.2 的真实公司验收是 BYD 002594；第四家真实公司尚未完整验收，`TESTCO` 只是
+  重标 Midea 数据的契约测试。任意公司、任意扫描 PDF 或任意版式均不保证成功；
+  缺少单位、必需字段或股本时会暂停。
+- 真实 DeepSeek/Live API、AI 预测和真实浏览器不会由离线测试自动执行；需要使用者
+  自带 Key/浏览器并明确确认费用。V5.2 的验收审核和 AI 提案审批是
+  **Agent-Assisted Approval**，不是真实人工审批；其他实验如代行审批也必须明确标注。
 - 原始年报和季度 PDF 不在 Git 中；请运行 `python scripts/download_source_pdfs.py`
   下载并核对 SHA-256，链接不可用时按第 2.2 节人工补件；未补件时上传实验和部分测试
   无法运行。
@@ -765,8 +843,16 @@ report_data/
 - 季度 CFF/FX 缺失时模型标记部分季度现金流，`other_assets` 是显式 balancing residual。
 - WACC、永续增长、市场倍数的市场输入是示例/使用者输入；没有内置实时市场数据。
 - Offline Replay 归档可能不完整，必须显示并记录 limitation codes；历史 AI 归档不是
-  本次 Live 结果。
+  本次 Live 结果。V5.2 BYD live 批准 5 条，而 Replay 保守重验只重新批准 2 条
+  （3 条 revenue_growth 副本因 `EVIDENCE_CONTRADICTORY_REUSE` 被拒），不能声称完全
+  一致复现。
+- 未知报告单位会安全阻断；当前没有专门的人工确认单位 UI，单位缺失或冲突时不能猜测。
+- 尚无完整生产身份认证/RBAC；workspace 是逻辑隔离标识，不是安全认证边界。
+- BYD V5.2 因真实负 terminal FCFF 导致 DCF 不可用；不得为了得到正估值而改公式、
+  改历史数据或绕过门禁。
 - RAG/Wiki/AI 实验结果受随机性和缓存影响，不是严格因果效果的统计证明；建议 3 次
   重复只是降低偶然性，不等于显著性。
-- V5 浏览器验收在验收记录中为 `NOT_RUN`；当前交付验证也没有运行 Playwright/Edge。
+- V5 历史验收记录中的浏览器状态为 `NOT_RUN`；V5.2 全量 `ui_browser_smoke.mjs`
+  仍超时未通过。当前只有 Fixed Demo 11/11 和 BYD 真实 Edge 定向证据，不能写成全量
+  浏览器烟测通过。
 - 仓库暂无开源许可证；不要假定可以再分发。所有提交/推送必须由仓库所有者明确确认。

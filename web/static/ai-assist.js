@@ -352,7 +352,7 @@
     const archive = state.archive;
     const importButton = q('#ai-import-replay');
     if (importButton) {
-      const canImport = state.execution === 'offline_replay' && mode() === 'fixed_demo'
+      const canImport = state.execution === 'offline_replay'
         && archive && archive.status === 'AVAILABLE'
         && !(state.replayRows && state.replayRows.length);
       importButton.classList.toggle('hidden', !canImport);
@@ -478,18 +478,25 @@
     state.status = null;
     try {
       if (state.execution === 'offline_replay') {
-        if (mode() === 'uploaded') {
+        if (mode() === 'uploaded' && !boundDataset()) {
           state.archive = null;
           state.replayRows = [];
           state.proposals = [];
           state.usage = [];
-          state.status = 'AI_REPLAY_NOT_AVAILABLE';
+          state.status = 'AI_REVIEW_REQUIRED';
           render();
-          setStatus(tr('ai_replay_not_available'), true);
+          setStatus(tr('ai_review_required'), true);
           await loadComparison();
           return;
         }
-        const payload = await request('/api/model/000333/ai-replay?mode=fixed_demo');
+        const replayParams = new URLSearchParams({ mode: mode() });
+        const dataset = boundDataset();
+        if (dataset) {
+          replayParams.set('session_id', dataset.session_id);
+          if (dataset.as_of_date) replayParams.set('as_of', dataset.as_of_date);
+        }
+        const payload = await request(window.alphaModelBase() + '/ai-replay?' +
+          replayParams.toString());
         state.archive = payload;
         state.replayRows = (payload.replay && payload.replay.proposals) || [];
         state.proposals = [];
@@ -510,7 +517,7 @@
           await loadComparison();
           return;
         }
-        const payload = await request('/api/model/000333/ai-proposals?' + apiParams());
+        const payload = await request(window.alphaModelBase()+'/ai-proposals?' + apiParams());
         state.proposals = payload.proposals || [];
         state.usage = payload.usage || [];
         state.status = payload.status && payload.status !== 'OK' ? payload.status : null;
@@ -547,7 +554,7 @@
         body.session_id = dataset.session_id;
         if (dataset.as_of_date) body.as_of = dataset.as_of_date;
       }
-      const payload = await request('/api/model/000333/ai-investigate', {
+      const payload = await request(window.alphaModelBase()+'/ai-investigate', {
         method: 'POST', body: JSON.stringify(body),
       });
       if (payload.status === 'AI_NOT_CONFIGURED') {
@@ -584,7 +591,7 @@
         body.session_id = dataset.session_id;
         if (dataset.as_of_date) body.as_of = dataset.as_of_date;
       }
-      await request('/api/model/000333/ai-decide', {
+      await request(window.alphaModelBase()+'/ai-decide', {
         method: 'POST', body: JSON.stringify(body),
       });
       setStatus(decision === 'APPROVED' ? tr('ai_approved') : tr('ai_rejected'), true);
@@ -596,8 +603,14 @@
 
   async function importReplay() {
     try {
-      const payload = await request('/api/model/000333/ai-replay/import', {
-        method: 'POST', body: JSON.stringify({ mode: 'fixed_demo' }),
+      const dataset = boundDataset();
+      const body = { mode: mode() };
+      if (dataset) {
+        body.session_id = dataset.session_id;
+        if (dataset.as_of_date) body.as_of = dataset.as_of_date;
+      }
+      const payload = await request(window.alphaModelBase()+'/ai-replay/import', {
+        method: 'POST', body: JSON.stringify(body),
       });
       state.archive = payload;
       state.replayRows = (payload.replay && payload.replay.proposals) || [];
@@ -636,7 +649,7 @@
     const current = window.alphaGetModelPayload ? window.alphaGetModelPayload() : null;
     if (current) state.lastTraditionalPayload = current;
     try {
-      const payload = await request('/api/model/000333/ai-model?' + apiParams());
+      const payload = await request(window.alphaModelBase()+'/ai-model?' + apiParams());
       state.assisted = true;
       if (window.alphaRenderModelPayload) window.alphaRenderModelPayload(payload);
       render();
@@ -882,7 +895,7 @@
 
   async function loadActual() {
     try {
-      const payload = await request('/api/model/000333/actual-comparison?' + apiParams());
+      const payload = await request(window.alphaModelBase()+'/actual-comparison?' + apiParams());
       state.actual = payload;
     } catch (error) {
       state.actual = { status: 'ERROR', reason: tr('comparison_failed',
@@ -902,19 +915,9 @@
       await loadActual();
       return;
     }
-    if (state.execution === 'offline_replay' && mode() === 'uploaded') {
-      state.comparison = {
-        status: 'AI_REPLAY_NOT_AVAILABLE',
-        reason: tr('ai_replay_not_available'),
-        basis: { mode: 'uploaded', execution_mode: state.execution },
-      };
-      renderComparison();
-      await loadActual();
-      return;
-    }
     try {
       const params = apiParams();
-      const payload = await request('/api/model/000333/comparison?' + params);
+      const payload = await request(window.alphaModelBase()+'/comparison?' + params);
       state.comparison = payload;
       renderComparison();
     } catch (error) {
@@ -958,7 +961,7 @@
       if (dataset.as_of_date) body.as_of = dataset.as_of_date;
     }
     try {
-      const payload = await request('/api/model/000333/ai-replay/export', {
+      const payload = await request(window.alphaModelBase()+'/ai-replay/export', {
         method: 'POST', body: JSON.stringify(body),
       });
       setStatus(tr('ai_archive_export_done', {

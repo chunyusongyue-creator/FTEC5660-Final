@@ -29,6 +29,7 @@ from src.finance import wacc as financial_wacc
 from src.finance import model_context as financial_model_context
 from src.finance import model_export as financial_model_export
 from src.finance import fundamentals as financial_fundamentals
+from src.finance import statements as financial_statements
 from src.agentic.data_scope import workspace_data_db
 from src.agentic.workflow import Investigation,reject
 
@@ -46,6 +47,24 @@ def workspace(request:Request):
     if identifier!='default' and not re.fullmatch(r'[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}',identifier):
         raise HTTPException(400,'Invalid workspace ID')
     return identifier
+
+def _company_code(value):
+    """Accept any valid company identifier; the three demo codes are not a whitelist."""
+    try:return finance.normalize_company(value)
+    except ValueError as exc:raise HTTPException(422,str(exc))
+
+def _optional_company(value):
+    return _company_code(value) if value else None
+
+def _download_slug(company):
+    return financial_modes.company_slug(company).lower()
+
+def _path_company(request:Request):
+    """Company segment of /api/model/<company>; the legacy Midea route keeps 000333."""
+    parts=[part for part in request.url.path.split('/') if part]
+    if len(parts)>=3 and parts[0]=='api' and parts[1]=='model':
+        return _company_code(parts[2])
+    return financial_modes.DEMO_COMPANY
 
 def require_run(run_id:str,request:Request):
     row=store.load_run(run_id)
@@ -65,8 +84,8 @@ def submit_job(run_id:str,body):
         store.update_status(run_id,'FAILED',error=str(exc)[:500])
 
 class InvestigationInput(BaseModel):
-    company: Literal['000333','000651','002594']
-    year:int=Field(ge=2023,le=2025)
+    company:str=Field(min_length=1,max_length=32)
+    year:int=Field(ge=1900,le=2100)
     as_of_date:date
     mode:Literal['offline','deepseek']='offline'
     max_rounds:int=Field(default=5,ge=1)
@@ -75,8 +94,8 @@ class InvestigationInput(BaseModel):
     #: Consecutive unproductive rounds tolerated before stopping.
     patience:int=Field(default=2,ge=1,le=20)
 class ThresholdInput(BaseModel):
-    company:Literal['000333','000651','002594']
-    year:int=Field(ge=2023,le=2025)
+    company:str=Field(min_length=1,max_length=32)
+    year:int=Field(ge=1900,le=2100)
     as_of_date:date
     threshold:float=Field(default=.2,ge=0,le=1)
 class ChallengeInput(BaseModel):
@@ -85,7 +104,7 @@ class ChallengeInput(BaseModel):
 class ApprovalInput(BaseModel):
     event_id:str|None=Field(default=None,max_length=100)
 class WatchInput(BaseModel):
-    company:Literal['000333','000651','002594']
+    company:str=Field(min_length=1,max_length=32)
     added_at:date
 
 @app.get('/',response_class=HTMLResponse)
@@ -99,7 +118,7 @@ def health():
 @app.get('/api/companies')
 def companies():return {'companies':[{'code':c,'name':n} for c,n in finance.COMPANIES.items()]}
 @app.get('/api/dashboard')
-def dashboard(request:Request,as_of_date:date,year:int=Query(default=2025,ge=2023,le=2025)):
+def dashboard(request:Request,as_of_date:date,year:int=Query(default=2025,ge=1900,le=2100)):
     return {'as_of_date':str(as_of_date),'year':year,'companies':finance.cross_company(str(as_of_date),year,path=workspace_data_db(workspace(request))),
       'notes':['Annual comparisons use one reporting scope per filing.','Values extracted from source PDFs remain subject to independent value audit.',
                'Alerts indicate screening thresholds, not fraud or investment decisions.']}
@@ -118,8 +137,8 @@ def whatif(body:ThresholdInput,request:Request):
                 'warning':'Threshold-only scenario. Original financial facts are not altered.'}
     except ValueError as e:raise HTTPException(422,str(e))
 @app.get('/api/compare')
-def compare(request:Request,company:Literal['000333','000651','002594'],metric:str,financial_year:int,as_of_date:date):
-    try:return finance.compare_versions(company,metric,financial_year,str(as_of_date),path=workspace_data_db(workspace(request)))
+def compare(request:Request,company:str,metric:str,financial_year:int,as_of_date:date):
+    try:return finance.compare_versions(_company_code(company),metric,financial_year,str(as_of_date),path=workspace_data_db(workspace(request)))
     except ValueError as e:raise HTTPException(422,str(e))
 @app.post('/api/investigate')
 def investigate(body:InvestigationInput,request:Request):
@@ -196,7 +215,7 @@ def download_run(run_id:str,request:Request):
 def runs(request:Request):return {'runs':store.list_runs(workspace_id=workspace(request))}
 
 # --------------------------------------------------------------------------- #
-# Human-governed financial review pipeline (Midea 000333 only)
+# Human-governed financial review pipeline (dynamic company and PIT)
 # --------------------------------------------------------------------------- #
 
 class ReviewCreateInput(BaseModel):
@@ -236,14 +255,35 @@ def _review_error(exc:Exception)->HTTPException:
     return HTTPException(500,str(exc)[:300])
 
 @app.get('/api/review/data')
-def review_data(request:Request):
+def review_data(request:Request,company:str='000333',as_of_date:str|None=None,
+                session_id:str|None=None):
     """Stage 1 data review table: every extracted field with its source."""
-    try:return financial_screening.data_review('000333',store.DATA_DB)
+    try:
+        workspace_id=workspace(request)
+        if session_id:
+            session=financial_review.get_session(session_id,workspace_id)
+            company=session['company']
+            years=session['years']
+            as_of=session['as_of_date']
+            data_path=financial_review.session_data_path(session)
+        else:
+            company=_company_code(company)
+            as_of=as_of_date or date.today().isoformat()
+            data_path=str(workspace_data_db(workspace_id))
+            years=tuple(financial_statements.visible_annual_years(
+                company,data_path,as_of)[-3:])
+        return financial_screening.data_review(company,data_path,years,as_of)
     except Exception as exc:raise _review_error(exc)
 
 @app.get('/api/review/sessions')
-def review_sessions(request:Request):
-    return {'sessions':financial_review.list_sessions(workspace(request))}
+def review_sessions(request:Request,company:str|None=None,as_of_date:str|None=None):
+    sessions=financial_review.list_sessions(workspace(request))
+    if company:
+        company=_company_code(company)
+        sessions=[item for item in sessions if item.get('company')==company]
+    if as_of_date:
+        sessions=[item for item in sessions if item.get('as_of_date')==as_of_date]
+    return {'sessions':sessions}
 
 @app.post('/api/review/sessions')
 def review_create(request:Request,body:ReviewCreateInput):
@@ -329,7 +369,7 @@ def review_report(request:Request,session_id:str):
         text=financial_review.report_markdown(session)
     except Exception as exc:raise _review_error(exc)
     return StreamingResponse(iter([text]),media_type='text/markdown',
-        headers={'Content-Disposition':'attachment; filename="midea-review-report.md"'})
+        headers={'Content-Disposition':f'attachment; filename="{_download_slug(session["company"])}-review-report.md"'})
 
 class SupplementUploadInput(BaseModel):
     filing_id:str
@@ -344,6 +384,8 @@ class ManualEntryInput(BaseModel):
     source_page:int|None=None
     source_note:str|None=None
     reviewer:str='analyst'
+    unit:str|None=None
+    manual_confirmed:bool=False
 
 class DeclineInput(BaseModel):
     reviewer:str
@@ -402,15 +444,32 @@ def review_incomplete_report(request:Request,session_id:str):
         text=financial_supplement.stopped_summary(session)
     except Exception as exc:raise _review_error(exc)
     return StreamingResponse(iter([text]),media_type='text/markdown',
-        headers={'Content-Disposition':'attachment; filename="midea-incomplete-review.md"'})
+        headers={'Content-Disposition':f'attachment; filename="{_download_slug(session["company"])}-incomplete-review.md"'})
 
 @app.get('/api/review/filings')
-def review_filings(request:Request):
+def review_filings(request:Request,company:str|None=None,as_of_date:str|None=None,
+                   session_id:str|None=None):
     import sqlite3
-    source=sqlite3.connect('file:'+str(store.DATA_DB.resolve())+'?mode=ro',uri=True)
+    workspace_id=workspace(request)
+    if session_id:
+        session=financial_review.get_session(session_id,workspace_id)
+        company=session['company']
+        as_of_date=session['as_of_date']
+        data_path=financial_review.session_data_path(session)
+    else:
+        company=_company_code(company) if company else None
+        data_path=str(workspace_data_db(workspace_id))
+    source=sqlite3.connect('file:'+str(Path(data_path).resolve())+'?mode=ro',uri=True)
     source.row_factory=sqlite3.Row
     try:
-        rows=source.execute("SELECT id,company,year,kind,published_at,sha256 FROM filings WHERE company='000333' ORDER BY year DESC").fetchall()
+        clauses=[];params=[]
+        if company:
+            clauses.append('company=?');params.append(company)
+        if as_of_date:
+            clauses.append('published_at<=?');params.append(as_of_date)
+        where=(' WHERE '+' AND '.join(clauses)) if clauses else ''
+        rows=source.execute('SELECT id,company,year,kind,published_at,sha256 FROM filings'
+                            +where+' ORDER BY year DESC,published_at DESC',params).fetchall()
     finally:source.close()
     return {'filings':[dict(row) for row in rows]}
 
@@ -436,6 +495,7 @@ class AiDecideInput(BaseModel):
 class AiReplayImportInput(BaseModel):
     mode:Literal['fixed_demo','uploaded']='fixed_demo'
     as_of:str|None=None
+    session_id:str|None=None
 
 class AiArchiveExportInput(BaseModel):
     mode:Literal['fixed_demo','uploaded']='fixed_demo'
@@ -478,10 +538,11 @@ def _ai_context(request:Request,mode:str,as_of:str|None=None,session_id:str|None
     same workspace and pass the frozen snapshot check. The returned context is the
     only source of the model basis, workspace storage and review binding.
     """
+    requested_company=_path_company(request)
     workspace_id=workspace(request)
     execution=execution or financial_ai.EXECUTION_LIVE
     context={
-        'company':MODEL_COMPANY,'data_mode':mode,'execution_mode':execution,
+        'company':requested_company,'data_mode':mode,'execution_mode':execution,
         'workspace_id':workspace_id,'status':'OK','reason':None,
         'is_live_call':execution==financial_ai.EXECUTION_LIVE,
         'review_session_id':None,'data_version':None,'snapshot_hash':None,
@@ -490,10 +551,13 @@ def _ai_context(request:Request,mode:str,as_of:str|None=None,session_id:str|None
         'proposal_base_payload':None,'traditional_payload':None,
         'base_assumptions':{},'overrides':None,'review_basis':None,
         'basis_hash':None,'archive':None,'replay_session_id':None,
-        'legacy_visible':False,'forecast_years':[],'context_hash':None,
-        'data_basis':None,'formal':True,'preview':False,'reviewed':False,
+        'legacy_visible':False,'forecast_years':[],'history_years':[],
+        'context_hash':None,'data_basis':None,'formal':True,'preview':False,
+        'reviewed':False,
     }
     if mode=='fixed_demo':
+        if requested_company!=MODEL_COMPANY:
+            raise HTTPException(422,'Fixed Demo is available for Midea 000333 only')
         pit=financial_modes.DEMO_PIT
         base_payload=finance_model.run(MODEL_COMPANY,store.DATA_DB,mode='fixed_demo')
         storage_db=_ai_storage_db(workspace_id,write=write)
@@ -506,6 +570,7 @@ def _ai_context(request:Request,mode:str,as_of:str|None=None,session_id:str|None
             'base_assumptions':finance_model.assumption_inputs(
                 base_payload.get('assumptions') or {}),
             'forecast_years':list(base_payload.get('forecast_years') or []),
+            'history_years':list(base_payload.get('history_years') or []),
             # Legacy global rows are read-only and deliberately not mixed into the
             # workspace list; the committed archive is the replay surface.
             'legacy_visible':False,
@@ -538,12 +603,13 @@ def _ai_context(request:Request,mode:str,as_of:str|None=None,session_id:str|None
         session=financial_review.get_session(session_id,workspace_id)
     except KeyError:
         raise HTTPException(404,'Review session not found in this workspace')
-    if session.get('company')!=MODEL_COMPANY:
-        raise HTTPException(422,'AI forecast is supported for Midea 000333 only')
+    if session.get('company')!=requested_company:
+        raise HTTPException(422,'Company does not match the review session')
     if as_of and as_of!=session['as_of_date']:
         raise HTTPException(422,'as_of does not match the review session PIT')
     pit=session['as_of_date']
     context.update({
+        'company':session['company'],
         'research_pit':pit,'review_session_status':session['status'],
         'review_session_id':session['session_id'],
         'data_basis':'REVIEWED_SESSION','formal':True,
@@ -568,9 +634,10 @@ def _ai_context(request:Request,mode:str,as_of:str|None=None,session_id:str|None
         has_traditional=True
     else:
         proposal_base=finance_model.run(
-            MODEL_COMPANY,review_basis['data_path'],
+            session['company'],review_basis['data_path'],
             assumptions=review_basis['assumptions'],
-            overrides=review_basis['corrections'],as_of=pit)
+            overrides=review_basis['corrections'],as_of=pit,
+            history_years=session['years'])
         traditional=None
         has_traditional=False
     context.update({
@@ -586,19 +653,41 @@ def _ai_context(request:Request,mode:str,as_of:str|None=None,session_id:str|None
             proposal_base.get('assumptions') or {}),
         'overrides':review_basis.get('corrections'),
         'forecast_years':list(proposal_base.get('forecast_years') or []),
+        'history_years':list(proposal_base.get('history_years') or []),
     })
     context['basis_hash']=financial_ai.basis_fingerprint(
-        proposal_base,company=MODEL_COMPANY,mode=mode,research_pit=pit,
+        proposal_base,company=context['company'],mode=mode,research_pit=pit,
         review_session_id=context['review_session_id'],
         data_version=context['data_version'],snapshot_hash=context['snapshot_hash'],
         evidence_filing_ids=context['evidence_filing_ids'],
         source_fingerprint=context['source_fingerprint'])
     context['context_hash']=_ai_model_context_hash(context)
     if execution==financial_ai.EXECUTION_REPLAY:
-        context.update(status=financial_ai.STATUS_REPLAY_NOT_AVAILABLE,
-                       reason=('Only the fixed historical experiment has a real archived '
-                               'AI run. Uploaded data must use live_api on a reviewed '
-                               'session.'))
+        try:
+            archive=financial_ai.load_replay_archive(
+                company=context['company'],mode='uploaded',as_of=pit,
+                evidence_db_path=context['data_db'],
+                evidence_filing_ids=context.get('evidence_filing_ids'),
+                base_payload=proposal_base)
+        except Exception as exc:
+            archive={'status':financial_ai.STATUS_REPLAY_NOT_AVAILABLE,
+                     'reason':str(exc)[:300]}
+        if (archive.get('status')=='AVAILABLE'
+                and archive.get('basis_hash')==context.get('basis_hash')
+                and archive.get('review_session_id')==context.get('review_session_id')):
+            context['replay_archive']=archive
+            context['archive']={key:archive.get(key) for key in
+                                ('status','source_path','source_sha256','archive_id',
+                                 'archive_label','archive_status','source_environment')}
+            context['replay_session_id']=financial_ai.replay_session_id(
+                workspace_id,'uploaded',pit,archive['source_sha256'],
+                context['basis_hash'])
+        else:
+            context.update(
+                status=financial_ai.STATUS_REPLAY_NOT_AVAILABLE,
+                reason=('No offline Replay archive matches this reviewed session, data '
+                        'version and snapshot. Nothing is substituted from another '
+                        'company or PIT.'))
     return context
 
 def _ai_context_meta(context:dict)->dict:
@@ -617,15 +706,12 @@ def _ai_scope_kwargs(context:dict)->dict:
     if context['data_mode']=='uploaded':
         scope['review_session_id']=context.get('review_session_id')
         scope['data_version']=context.get('data_version')
-    elif context['execution_mode']==financial_ai.EXECUTION_REPLAY:
+    if context['execution_mode']==financial_ai.EXECUTION_REPLAY:
         scope['replay_session_id']=context.get('replay_session_id')
     return scope
 
 def _ai_scope_rows(context:dict,include_legacy:bool=False)->list[dict]:
     if context.get('status')!='OK' or not context.get('basis_hash'):
-        return []
-    if (context['data_mode']=='uploaded'
-            and context['execution_mode']==financial_ai.EXECUTION_REPLAY):
         return []
     # Legacy rows in the old global table are inherently cross-workspace data. They
     # stay on disk untouched and are exposed only through the read-only Offline
@@ -676,9 +762,6 @@ def _ai_scope_rows(context:dict,include_legacy:bool=False)->list[dict]:
 def _ai_scope_approved_rows(context:dict)->list[dict]:
     if context.get('status')!='OK' or not context.get('basis_hash'):
         return []
-    if (context['data_mode']=='uploaded'
-            and context['execution_mode']==financial_ai.EXECUTION_REPLAY):
-        return []
     return financial_ai.approved_proposal_rows(
         context['company'],context['data_mode'],context['research_pit'],
         context['proposal_db'],**_ai_scope_kwargs(context))
@@ -723,14 +806,22 @@ def _ai_apply_overlay(context:dict,approved_rows:list[dict])->tuple[dict,dict]:
     assisted=finance_model.run(
         context['company'],context['data_db'],assumptions=assumptions,
         overrides=context.get('overrides'),as_of=context.get('research_pit'),
-        mode=context['data_mode'])
+        mode=context['data_mode'],history_years=context.get('history_years') or None)
     traditional=context.get('traditional_payload')
-    if context['data_mode']=='uploaded' and traditional:
-        if traditional.get('review') is not None:
-            assisted['review']=json.loads(json.dumps(traditional['review'],default=str))
-        if traditional.get('input_manifest') is not None:
-            assisted['input_manifest']=json.loads(json.dumps(
-                traditional['input_manifest'],default=str))
+    if traditional:
+        # AI may change only approved future assumptions. The reviewed historical
+        # section (including MANUAL_ENTRY provenance and value status) is carried
+        # verbatim from the traditional payload; recomputing it from a numeric
+        # override map would drop source metadata and make the comparison basis
+        # diverge even though the historical values are identical.
+        if traditional.get('historical') is not None:
+            assisted['historical']=copy.deepcopy(traditional['historical'])
+        if context['data_mode']=='uploaded':
+            if traditional.get('review') is not None:
+                assisted['review']=json.loads(json.dumps(traditional['review'],default=str))
+            if traditional.get('input_manifest') is not None:
+                assisted['input_manifest']=json.loads(json.dumps(
+                    traditional['input_manifest'],default=str))
     assisted['assumptions_source']='AI_ASSISTED'
     assisted['approved_assumptions']=overlay
     _copy_review_metadata(assisted,traditional,approved_assumptions=overlay,
@@ -763,17 +854,18 @@ def _ai_replay_view(context:dict)->dict:
         'note':('Offline replay reads the archived real AI run. It is not a new live '
                 'API call.'),
     }
-    if context['data_mode']!='fixed_demo':
-        response['reason']=('Only the fixed historical experiment has a real archived '
-                            'AI run. Uploaded data must use a reviewed live session.')
+    if context.get('status')!='OK':
+        response.update(status=context.get('status') or financial_ai.STATUS_REPLAY_NOT_AVAILABLE,
+                        reason=context.get('reason'))
         return response
-    if context.get('status') not in ('OK',financial_ai.STATUS_REPLAY_NOT_AVAILABLE):
-        response['reason']=context.get('reason')
-        return response
-    archive=financial_ai.load_replay_archive(
-        company=context['company'],mode='fixed_demo',
-        as_of=context['research_pit'],evidence_db_path=store.DATA_DB,
-        base_payload=context.get('proposal_base_payload'))
+    archive=context.get('replay_archive')
+    if not archive:
+        archive=financial_ai.load_replay_archive(
+            company=context['company'],mode=context['data_mode'],
+            as_of=context['research_pit'],
+            evidence_db_path=context.get('data_db') or store.DATA_DB,
+            evidence_filing_ids=context.get('evidence_filing_ids'),
+            base_payload=context.get('proposal_base_payload'))
     response.update({
         'status':archive.get('status'),
         'reason':archive.get('reason'),
@@ -798,14 +890,13 @@ def _ai_replay_view(context:dict)->dict:
         'note':archive.get('note') or response['note'],
     })
     if archive.get('status')=='AVAILABLE' and context.get('basis_hash'):
-        replay_id=financial_ai.replay_session_id(
-            context['workspace_id'],'fixed_demo',context['research_pit'],
+        replay_id=context.get('replay_session_id') or financial_ai.replay_session_id(
+            context['workspace_id'],context['data_mode'],context['research_pit'],
             archive['source_sha256'],context['basis_hash'])
+        context['replay_session_id']=replay_id
         replay_rows=financial_ai.stored(
-            context['company'],'fixed_demo',context['research_pit'],
-            context['proposal_db'],workspace_id=context['workspace_id'],
-            execution_mode=financial_ai.EXECUTION_REPLAY,
-            replay_session_id=replay_id,basis_hash=context['basis_hash'])
+            context['company'],context['data_mode'],context['research_pit'],
+            context['proposal_db'],**_ai_scope_kwargs(context))
         response['replay_session_id']=replay_id
         response['replay']={
             'session_id':replay_id,
@@ -814,7 +905,7 @@ def _ai_replay_view(context:dict)->dict:
             'approved':[row['proposal_id'] for row in replay_rows
                         if row.get('approval_status')==financial_ai.STATUS_APPROVED],
             'exists':bool(replay_rows),
-            'note':('Independent demo session. Original archived proposals and their '
+            'note':('Independent replay session. Original archived proposals and their '
                     'approval records are unchanged.'),
         }
     return response
@@ -987,6 +1078,7 @@ def _actual_comparison_view(request:Request,mode:str,as_of:str|None,
     return result
 
 
+@app.get('/api/model/{company}/actual-comparison')
 @app.get('/api/model/000333/actual-comparison')
 def actual_comparison(request:Request,mode:Literal['fixed_demo','uploaded']='fixed_demo',
                       as_of:str|None=None,session_id:str|None=None,
@@ -994,6 +1086,7 @@ def actual_comparison(request:Request,mode:Literal['fixed_demo','uploaded']='fix
     return _actual_comparison_view(request,mode,as_of,session_id,execution)
 
 
+@app.get('/api/model/{company}/ai-proposals')
 @app.get('/api/model/000333/ai-proposals')
 def ai_proposals(request:Request,mode:Literal['fixed_demo','uploaded']='fixed_demo',
                  as_of:str|None=None,session_id:str|None=None,
@@ -1022,6 +1115,7 @@ def ai_proposals(request:Request,mode:Literal['fixed_demo','uploaded']='fixed_de
             'approved':approved_rows,'legacy_count':legacy_count,'note':note,
             'usage':usage,'latest_usage':usage[0] if usage else None}
 
+@app.post('/api/model/{company}/ai-investigate')
 @app.post('/api/model/000333/ai-investigate')
 def ai_investigate(request:Request,body:AiInvestigateInput):
     if body.execution==financial_ai.EXECUTION_REPLAY:
@@ -1077,6 +1171,7 @@ def ai_investigate(request:Request,body:AiInvestigateInput):
     except Exception as exc:
         raise HTTPException(502,'AI investigation failed: '+str(exc)[:300])
 
+@app.post('/api/model/{company}/ai-decide')
 @app.post('/api/model/000333/ai-decide')
 def ai_decide(request:Request,body:AiDecideInput):
     context=_ai_context(request,body.mode,body.as_of,body.session_id,body.execution,
@@ -1094,48 +1189,41 @@ def ai_decide(request:Request,body:AiDecideInput):
         raise HTTPException(422,str(exc))
     return {**result,**_ai_context_meta(context)}
 
+@app.get('/api/model/{company}/ai-replay')
 @app.get('/api/model/000333/ai-replay')
 def ai_replay(request:Request,mode:Literal['fixed_demo','uploaded']='fixed_demo',
-              as_of:str|None=None):
-    if mode!='fixed_demo':
-        return {**_ai_context_meta({'company':MODEL_COMPANY,'data_mode':mode,
-                                    'research_pit':as_of,'execution_mode':
-                                    financial_ai.EXECUTION_REPLAY,
-                                    'workspace_id':workspace(request),
-                                    'is_live_call':False,'basis_hash':None}),
-                'status':financial_ai.STATUS_REPLAY_NOT_AVAILABLE,
-                'reason':('Only the fixed historical experiment has an archived real AI '
-                          'run. Uploaded data must use live_api on a reviewed session.'),
-                'proposals':[],'count':0}
-    context=_ai_context(request,'fixed_demo',as_of,None,
+              as_of:str|None=None,session_id:str|None=None):
+    context=_ai_context(request,mode,as_of,session_id,
                         financial_ai.EXECUTION_REPLAY,write=False)
     return _ai_replay_view(context)
 
+@app.post('/api/model/{company}/ai-replay/import')
 @app.post('/api/model/000333/ai-replay/import')
 def ai_replay_import(request:Request,body:AiReplayImportInput):
-    if body.mode!='fixed_demo':
-        return {'status':financial_ai.STATUS_REPLAY_NOT_AVAILABLE,
-                'execution_mode':financial_ai.EXECUTION_REPLAY,'is_live_call':False,
-                'proposals':[],'count':0,
-                'reason':('Only the fixed historical experiment has an archived real AI '
-                          'run.')}
-    context=_ai_context(request,'fixed_demo',body.as_of,None,
+    context=_ai_context(request,body.mode,body.as_of,body.session_id,
                         financial_ai.EXECUTION_REPLAY,write=True)
     if context.get('status')!='OK':
         return {**_ai_context_meta(context),'status':context.get('status'),
                 'reason':context.get('reason'),'proposals':[],'count':0}
     try:
         imported=financial_ai.import_replay(
-            context['company'],'fixed_demo',context['research_pit'],
+            context['company'],body.mode,context['research_pit'],
             context['proposal_db'],workspace_id=context['workspace_id'],
-            evidence_db_path=store.DATA_DB,
-            base_payload=context.get('proposal_base_payload'))
+            evidence_db_path=context.get('data_db') or store.DATA_DB,
+            evidence_filing_ids=context.get('evidence_filing_ids'),
+            base_payload=context.get('proposal_base_payload'),
+            review_session_id=context.get('review_session_id'),
+            data_version=context.get('data_version'),
+            snapshot_hash=context.get('snapshot_hash'),
+            source_fingerprint=context.get('source_fingerprint'),
+            basis_hash=context.get('basis_hash'))
     except ValueError as exc:
         raise HTTPException(422,str(exc))
     if imported.get('status')!='OK':
         return imported
     return _ai_replay_view(context)
 
+@app.post('/api/model/{company}/ai-replay/export')
 @app.post('/api/model/000333/ai-replay/export')
 def ai_replay_export(request:Request,body:AiArchiveExportInput):
     """Write a versioned Offline Replay archive from a real live run.
@@ -1167,7 +1255,7 @@ def ai_replay_export(request:Request,body:AiArchiveExportInput):
             run_id=body.run_id,label=body.label)
         result.update({'data_mode':body.mode,'company':context['company'],
                        'research_pit':context['research_pit'],
-                       'replay_supported_mode':body.mode=='fixed_demo',
+                       'replay_supported_mode':True,
                        'note':('New versioned Offline Replay archive written. Previous '
                                'archives remain unchanged as history.')})
         return result
@@ -1177,6 +1265,7 @@ def ai_replay_export(request:Request,body:AiArchiveExportInput):
         raise HTTPException(500,'Archive export failed: '+str(exc)[:300])
 
 
+@app.get('/api/model/{company}/ai-model')
 @app.get('/api/model/000333/ai-model')
 def ai_model(request:Request,mode:Literal['fixed_demo','uploaded']='fixed_demo',
              as_of:str|None=None,session_id:str|None=None,
@@ -1202,6 +1291,7 @@ def ai_model(request:Request,mode:Literal['fixed_demo','uploaded']='fixed_demo',
     assisted['comparison']=comparison
     return assisted
 
+@app.get('/api/model/{company}/comparison')
 @app.get('/api/model/000333/comparison')
 def ai_comparison(request:Request,mode:Literal['fixed_demo','uploaded']='fixed_demo',
                   as_of:str|None=None,session_id:str|None=None,
@@ -1330,7 +1420,7 @@ def external_fetch(request:Request,body:ExternalFetchInput):
                       'verification and human review.'}
 
 # --------------------------------------------------------------------------- #
-# Financial modelling demo (Midea 000333 only)
+# Financial modelling (Fixed Demo stays Midea; uploaded follows the reviewed company)
 # --------------------------------------------------------------------------- #
 
 MODEL_COMPANY = '000333'
@@ -1350,8 +1440,11 @@ def _model_context(request:Request, mode:str, as_of:str|None=None,
     a session is explicitly an unreviewed preview. The context is the only source
     of the model's data path, PIT, corrections, analyst assumptions and data version.
     """
+    requested_company=_path_company(request)
     workspace_id=workspace(request)
     if mode=='fixed_demo':
+        if requested_company!=MODEL_COMPANY:
+            raise HTTPException(422,'Fixed Demo is available for Midea 000333 only')
         payload=_fixed_demo_payload()
         return {
             'status':'OK','data_mode':'fixed_demo','data_basis':'FIXED_DEMO_FROZEN_SEED',
@@ -1364,14 +1457,15 @@ def _model_context(request:Request, mode:str, as_of:str|None=None,
             'snapshot_hash':None,'source_fingerprint':None,'evidence_filing_ids':None,
             'model_version':payload.get('model_version'),
             'forecast_years':list(payload.get('forecast_years') or []),
+            'history_years':list(payload.get('history_years') or []),
         }
     if session_id:
         try:
             session=financial_review.get_session(session_id,workspace_id)
         except KeyError:
             raise HTTPException(404,'Review session not found in this workspace')
-        if session.get('company')!=MODEL_COMPANY:
-            raise HTTPException(422,'Model is supported for Midea 000333 only')
+        if session.get('company')!=requested_company:
+            raise HTTPException(422,'Company does not match the review session')
         if as_of and as_of!=session['as_of_date']:
             raise HTTPException(422,'as_of does not match the review session PIT')
         if session['status'] not in (financial_review.STATUS_ACCEPTED,
@@ -1390,12 +1484,13 @@ def _model_context(request:Request, mode:str, as_of:str|None=None,
                           'page cannot silently use an unreviewed default.')})
         if not payload:
             payload=finance_model.run(
-                MODEL_COMPANY,basis['data_path'],assumptions=basis['assumptions'],
-                overrides=basis['corrections'],as_of=basis['as_of'])
+                session['company'],basis['data_path'],assumptions=basis['assumptions'],
+                overrides=basis['corrections'],as_of=basis['as_of'],
+                history_years=session['years'])
         return {
             'status':'OK','data_mode':'uploaded','data_basis':'REVIEWED_SESSION',
             'formal':True,'preview':False,'reviewed':True,'workspace_id':workspace_id,
-            'company':MODEL_COMPANY,'research_pit':session['as_of_date'],
+            'company':session['company'],'research_pit':session['as_of_date'],
             'data_db':basis['data_path'],'base_payload':payload,
             'traditional_payload':payload,
             'base_assumptions':finance_model.assumption_inputs(payload.get('assumptions') or {}),
@@ -1407,17 +1502,18 @@ def _model_context(request:Request, mode:str, as_of:str|None=None,
             'evidence_filing_ids':basis.get('evidence_filing_ids'),
             'model_version':payload.get('model_version'),
             'forecast_years':list(payload.get('forecast_years') or []),
+            'history_years':list(payload.get('history_years') or []),
         }
     # Uploaded without a review session is a clearly-marked unreviewed preview.
     preview_path=workspace_data_db(workspace_id,create=False)
     bundled=Path(preview_path).resolve()==Path(store.DATA_DB).resolve()
-    payload=finance_model.run(MODEL_COMPANY,preview_path,as_of=as_of,mode='uploaded')
+    payload=finance_model.run(requested_company,preview_path,as_of=as_of,mode='uploaded')
     return {
         'status':'OK','data_mode':'uploaded',
         'data_basis':('PREVIEW_UNREVIEWED_BUNDLED' if bundled
                       else 'PREVIEW_UNREVIEWED_WORKSPACE'),
         'formal':False,'preview':True,'reviewed':False,'workspace_id':workspace_id,
-        'company':MODEL_COMPANY,'research_pit':as_of or date.today().isoformat(),
+        'company':requested_company,'research_pit':as_of or date.today().isoformat(),
         'data_db':preview_path,'base_payload':payload,'traditional_payload':payload,
         'base_assumptions':finance_model.assumption_inputs(payload.get('assumptions') or {}),
         'overrides':None,'analyst_assumptions':{},
@@ -1425,6 +1521,7 @@ def _model_context(request:Request, mode:str, as_of:str|None=None,
         'snapshot_hash':None,'source_fingerprint':None,'evidence_filing_ids':None,
         'model_version':payload.get('model_version'),
         'forecast_years':list(payload.get('forecast_years') or []),
+        'history_years':list(payload.get('history_years') or []),
     }
 
 NUMERIC_ASSUMPTIONS = {
@@ -1483,12 +1580,12 @@ def _annotate_model(payload:dict, context:dict, *, model_source:str='TRADITIONAL
 
 
 def _model_payload(assumptions:dict|None=None,scenarios=MODEL_SCENARIOS,as_of:str|None=None,
-                   mode:str='uploaded') -> dict:
+                   mode:str='uploaded',company:str=MODEL_COMPANY) -> dict:
     """Legacy internal helper retained for review-impact callers that have no request."""
     if mode=='fixed_demo':
         return finance_model.run(MODEL_COMPANY,store.DATA_DB,assumptions=assumptions,
                                  scenarios=scenarios,as_of=financial_modes.DEMO_PIT,mode=mode)
-    return finance_model.run(MODEL_COMPANY,store.DATA_DB,assumptions=assumptions,
+    return finance_model.run(_company_code(company),store.DATA_DB,assumptions=assumptions,
                              scenarios=scenarios,as_of=as_of,mode=mode)
 
 
@@ -1569,9 +1666,9 @@ def _merge_assumption_inputs(base:dict|None,provided:dict|None)->dict:
 
 def _run_context_model(context:dict,assumptions:dict,scenarios=MODEL_SCENARIOS)->dict:
     return finance_model.run(
-        MODEL_COMPANY,context['data_db'],assumptions=assumptions,scenarios=scenarios,
+        context['company'],context['data_db'],assumptions=assumptions,scenarios=scenarios,
         overrides=(context.get('overrides') or None),as_of=context['research_pit'],
-        mode=context['data_mode'])
+        mode=context['data_mode'],history_years=context.get('history_years') or None)
 
 
 def _reviewed_wacc_data(payload:dict,context:dict)->dict:
@@ -1706,7 +1803,7 @@ def _resolve_ai_base(request:Request,context:dict,*,mode:str,as_of:str|None,
         ((context.get('review_session') or {}).get('session_id'))
     uploaded=context['data_mode']=='uploaded'
     expected=financial_ai.basis_fingerprint(
-        context['base_payload'],company=MODEL_COMPANY,mode=context['data_mode'],
+        context['base_payload'],company=context['company'],mode=context['data_mode'],
         research_pit=context['research_pit'],
         review_session_id=review_session_id if uploaded else None,
         data_version=context.get('data_version') if uploaded else None,
@@ -1962,6 +2059,7 @@ def _validate_fundamental_market_inputs(body:ExportInput)->None:
                                      'message':'share_price_date must be an ISO date (YYYY-MM-DD)'})
 
 
+@app.post('/api/model/{company}/fundamentals')
 @app.post('/api/model/000333/fundamentals')
 def model_fundamentals(request:Request,body:FundamentalsInput):
     """Deterministic fundamental analysis on the exact current page state."""
@@ -1987,11 +2085,12 @@ def model_fundamentals(request:Request,body:FundamentalsInput):
         raise HTTPException(500,'Fundamental analysis failed: '+str(exc)[:300])
 
 
+@app.get('/api/model/{company}')
 @app.get('/api/model/000333')
 def model_defaults(request:Request,as_of:str|None=None,
                    mode:Literal['fixed_demo','uploaded']='uploaded',
                    session_id:str|None=None):
-    """Historical three statements, forecast, DCF and checks for Midea 000333."""
+    """Historical statements, forecast, DCF and checks for the resolved company."""
     try:
         context=_model_context(request,mode,as_of,session_id,require_model=True)
         payload=context['base_payload']
@@ -2003,6 +2102,7 @@ def model_defaults(request:Request,as_of:str|None=None,
     except Exception as exc:
         raise HTTPException(500,'Model failed: '+str(exc)[:300])
 
+@app.post('/api/model/{company}')
 @app.post('/api/model/000333')
 def model_recalculate(request:Request,body:ModelAssumptionsInput,mode:str|None=None):
     """Deterministic recalculation on the resolved model basis.
@@ -2029,6 +2129,7 @@ def model_recalculate(request:Request,body:ModelAssumptionsInput,mode:str|None=N
     except Exception as exc:
         raise HTTPException(500,'Model failed: '+str(exc)[:300])
 
+@app.post('/api/model/{company}/wacc/calculate')
 @app.post('/api/model/000333/wacc/calculate')
 def wacc_calculate(request:Request,body:WaccInput,
                    mode:Literal['fixed_demo','uploaded']='uploaded',
@@ -2069,6 +2170,7 @@ def wacc_calculate(request:Request,body:WaccInput,
         raise HTTPException(500,'WACC calculation failed: '+str(exc)[:300])
 
 
+@app.get('/api/model/{company}/wacc/context')
 @app.get('/api/model/000333/wacc/context')
 def wacc_context(request:Request,
                  mode:Literal['fixed_demo','uploaded']='uploaded',
@@ -2081,7 +2183,7 @@ def wacc_context(request:Request,
         basis=((base.get('model_context') or {}).get('wacc_basis')
                or financial_model_context.default_wacc_basis(base))
         return {
-            'company':MODEL_COMPANY,'data_mode':context['data_mode'],
+            'company':context['company'],'data_mode':context['data_mode'],
             'data_basis':context['data_basis'],'formal':context['formal'],
             'reviewed':context['reviewed'],'preview':context['preview'],
             'research_pit':context['research_pit'],
@@ -2135,6 +2237,7 @@ def _export_ai_bundle(request:Request,mode:str,as_of:str|None,session_id:str|Non
     return {'comparison':comparison,'replay':replay,'usage':usage}
 
 
+@app.post('/api/model/{company}/export')
 @app.post('/api/model/000333/export')
 def model_export_current(request:Request,body:ExportInput):
     """Export exactly the page's current model state: Traditional, AI or What-if."""
@@ -2181,6 +2284,7 @@ def model_export_current(request:Request,body:ExportInput):
         raise HTTPException(500,'Export failed: '+str(exc)[:300])
 
 
+@app.get('/api/model/{company}/export')
 @app.get('/api/model/000333/export')
 def model_export(request:Request,format:Literal['json','markdown']='markdown',
                  mode:Literal['fixed_demo','uploaded']='uploaded',
@@ -2198,17 +2302,20 @@ def model_export(request:Request,format:Literal['json','markdown']='markdown',
     if format=='json':
         body=json.dumps(payload,ensure_ascii=False,indent=1,default=str)
         return StreamingResponse(iter([body]),media_type='application/json',
-            headers={'Content-Disposition':'attachment; filename="midea-model.json"'})
+            headers={'Content-Disposition':f'attachment; filename="{_download_slug(context["company"])}-model.json"'})
     text=_model_markdown(payload)
     return StreamingResponse(iter([text]),media_type='text/markdown',
-        headers={'Content-Disposition':'attachment; filename="midea-model.md"'})
+        headers={'Content-Disposition':f'attachment; filename="{_download_slug(context["company"])}-model.md"'})
 
 def _model_markdown(payload:dict)->str:
     bn=lambda v:'n/a' if v is None else f'{v/1e6:,.1f}'
     # The in-process payload keys the history by int year; the JSON API renders
     # them as strings, so normalise before formatting either way.
     statements_by_year={int(k):v for k,v in payload['historical']['statements'].items()}
-    lines=['# 美的集团 000333 — Three-Statement Model & DCF','',
+    company=payload.get('company','')
+    company_name=payload.get('company_name') or financial_modes.company_name(company)
+    heading=company if company_name==company else f'{company_name} {company}'.strip()
+    lines=[f'# {heading} — Three-Statement Model & DCF','',
            f"Unit: {payload['unit']} (amounts shown in CNY bn unless stated)",'']
     checks=payload['checks']
     lines+=['## Model checks',
@@ -2238,7 +2345,10 @@ def _model_markdown(payload:dict)->str:
             f"- Debt (incl. leases): {info['debt']/1e6:,.1f} bn",
             f"- Unclassified (held constant): {info['unclassified']/1e6:,.1f} bn",'',
             info['note'],'']
-    lines+=['','## Forecast (Base)','| Item | 2026 | 2027 | 2028 |','|---|---:|---:|---:|']
+    forecast_years=list(payload.get('forecast_years') or [])
+    lines+=['','## Forecast (Base)',
+            '| Item | '+' | '.join(str(year) for year in forecast_years)+' |',
+            '|---|'+'---:|'*len(forecast_years)]
     for label,key,section in (('Revenue','revenue','income_statement'),
                               ('EBIT (core)','ebit_core','income_statement'),
                               ('Net profit','net_profit','income_statement'),
@@ -2257,13 +2367,35 @@ def _model_markdown(payload:dict)->str:
             value=year[section].get(key)
             cells.append('n/a' if value is None else f'{value/1e6:,.1f}')
         lines.append(f'| {label} | '+' | '.join(cells)+' |')
-    lines+=['','## Valuation (illustrative assumptions)','| Scenario | EV (CNY bn) | Equity (CNY bn) | Per share (CNY) |','|---|---:|---:|---:|']
-    for name in MODEL_SCENARIOS:
-        val=payload['scenario_valuations'][name]
-        lines.append(f"| {name.title()} | {bn(val['enterprise_value'])} | "
-                     f"{bn(val['equity_value'])} | {val['value_per_share_cny']} |")
-    lines+=['',f"WACC {payload['valuation']['wacc']:.4f}, terminal growth "
-               f"{payload['valuation']['terminal_growth']:.4f}.",'']
+    lines+=['','## Valuation (illustrative assumptions)']
+    valuation=payload.get('valuation') or {}
+    if valuation.get('error'):
+        terminal=valuation.get('terminal_fcff')
+        terminal_text='n/a' if terminal is None else f'{terminal:,.0f} CNY thousand'
+        lines.append(f"- DCF unavailable: {valuation['error']} "
+                     f"(terminal FCFF {terminal_text})")
+        for name in MODEL_SCENARIOS:
+            val=(payload.get('scenario_valuations') or {}).get(name) or {}
+            if val.get('error'):
+                item_terminal=val.get('terminal_fcff')
+                item_text=('n/a' if item_terminal is None
+                           else f'{item_terminal:,.0f} CNY thousand')
+                lines.append(f"- {name.title()}: unavailable — {val['error']} "
+                             f"(terminal FCFF {item_text})")
+            else:
+                lines.append(f"- {name.title()}: EV {bn(val.get('enterprise_value'))} CNY bn, "
+                             f"equity {bn(val.get('equity_value'))} CNY bn, per share "
+                             f"{val.get('value_per_share_cny')} CNY")
+        lines.append('- The three-statement forecast remains available; no DCF value is '
+                     'reported when terminal FCFF is non-positive.')
+    else:
+        lines+=['| Scenario | EV (CNY bn) | Equity (CNY bn) | Per share (CNY) |','|---|---:|---:|---:|']
+        for name in MODEL_SCENARIOS:
+            val=(payload.get('scenario_valuations') or {}).get(name) or {}
+            lines.append(f"| {name.title()} | {bn(val.get('enterprise_value'))} | "
+                         f"{bn(val.get('equity_value'))} | {val.get('value_per_share_cny')} |")
+        lines+=['',f"WACC {valuation.get('wacc'):.4f}, terminal growth "
+                   f"{valuation.get('terminal_growth'):.4f}.",'']
     lines+=['## Limitations']
     lines+=[f'- {item}' for item in payload['limitations']]
     lines+=['',
@@ -2343,8 +2475,8 @@ def accept(run_id:str,claim_id:str,body:ApprovalInput,request:Request):
     try:return store.approve(run_id,claim_id,body.event_id)
     except ValueError as e:raise HTTPException(422,str(e))
 @app.get('/api/evidence')
-def evidence(request:Request,source_id:str,company:Literal['000333','000651','002594'],as_of_date:date):
-    r=finance.source_evidence(source_id,company,str(as_of_date),path=workspace_data_db(workspace(request)))
+def evidence(request:Request,source_id:str,company:str,as_of_date:date):
+    r=finance.source_evidence(source_id,_company_code(company),str(as_of_date),path=workspace_data_db(workspace(request)))
     if not r:raise HTTPException(404,'Source missing or not yet visible at cutoff')
     return r
 @app.get('/api/filings/{filing_id}/pdf')
@@ -2418,11 +2550,11 @@ def export_report(run_id:str,request:Request,version:int|None=None,format:Litera
        headers={'Content-Disposition':f'attachment; filename="alpharesearch_{run_id[:8]}_v{r["version"]}.{ext}"'})
 @app.post('/api/watchlist')
 def watch_add(body:WatchInput,request:Request):
-    store.init();scope=workspace(request)
+    store.init();scope=workspace(request);company=_company_code(body.company)
     with store.conn() as db:
         db.execute('INSERT OR IGNORE INTO workspace_watchlist VALUES(?,?,?)',
-                   (scope,body.company,str(body.added_at)))
-    return {'company':body.company,'added_at':str(body.added_at),'status':'WATCHING'}
+                   (scope,company,str(body.added_at)))
+    return {'company':company,'added_at':str(body.added_at),'status':'WATCHING'}
 
 @app.post('/api/watchlist/scan')
 def watch_scan(as_of_date:date,request:Request):
@@ -2449,7 +2581,8 @@ def watch_scan(as_of_date:date,request:Request):
       'note':'Scoped manual scans. Alerts request review rather than automatic reclassification.'}
 
 @app.post('/api/watchlist/events/{company}/{filing_id}/review')
-def watch_review(company:Literal['000333','000651','002594'],filing_id:str,request:Request):
+def watch_review(company:str,filing_id:str,request:Request):
+    company=_company_code(company)
     with store.conn() as db:
         cur=db.execute('''UPDATE workspace_watch_events SET status='REVIEWED'
             WHERE workspace_id=? AND company=? AND filing_id=?''',
@@ -2459,7 +2592,8 @@ def watch_review(company:Literal['000333','000651','002594'],filing_id:str,reque
 @app.post('/api/filings/upload')
 async def upload_filing(file:UploadFile=File(...),company:str=Form(...),report_year:int=Form(...),
                         kind:str=Form(...),published_at:str=Form(...),request:Request=None):
-    if company not in finance.COMPANIES or kind not in ('annual','correction') or not 2020<=report_year<=2030:
+    company=_company_code(company)
+    if kind not in ('annual','correction') or not 1900<=report_year<=2100:
         raise HTTPException(422,'Invalid filing metadata')
     try:date.fromisoformat(published_at)
     except ValueError:raise HTTPException(422,'Invalid publication date')
@@ -2492,14 +2626,15 @@ async def upload_filing(file:UploadFile=File(...),company:str=Form(...),report_y
 class CuratedFactInput(BaseModel):
     source_id:str=Field(min_length=5,max_length=200)
     metric:Literal['revenue','operating_cash_flow','accounts_receivable','inventory','cost_of_sales','net_profit','total_assets']
-    financial_year:int=Field(ge=2020,le=2030)
+    financial_year:int=Field(ge=1900,le=2100)
     raw_value:float
     unit:Literal['元','万元','亿元','千元','CNY','CNY_thousand','CNY_million']
     analyst_confirmed:bool
 
 @app.get('/api/filings/{filing_id}/search-chunks')
-def filing_chunks(filing_id:str,company:Literal['000333','000651','002594'],as_of_date:date,
+def filing_chunks(filing_id:str,company:str,as_of_date:date,
                   query:str=Query(min_length=2,max_length=100),top_k:int=Query(default=8,ge=1,le=20),request:Request=None):
+    company=_company_code(company)
     with finance.dbconn(workspace_data_db(workspace(request))) as db:
         f=db.execute('SELECT id FROM filings WHERE id=? AND company=? AND published_at<=?',
                      (filing_id,company,str(as_of_date))).fetchone()
@@ -2549,10 +2684,11 @@ def memory_health(request:Request):
 
 @app.get('/api/memory/rag')
 def memory_rag_list(request:Request,status:str|None=None,
-                    company:Literal['000333','000651','002594']|None=None,
+                    company:str|None=None,
                     limit:int=Query(default=100,ge=1,le=500)):
     """Untrusted Historical Investigation RAG view (never a fact source)."""
     from src.agentic import hint_rag
+    company=_optional_company(company)
     scope=workspace(request)
     rows=hint_rag.list_hints(workspace_id=scope,status=status,company=company,limit=limit,
                              dedupe=True)
@@ -2571,10 +2707,11 @@ def memory_rag_detail(hint_id:str,request:Request):
             'numeric_verification_allowed':False}
 
 @app.get('/api/memory/facts')
-def memory_facts(request:Request,company:Literal['000333','000651','002594']|None=None,
-                 year:int|None=Query(default=None,ge=2020,le=2035),
+def memory_facts(request:Request,company:str|None=None,
+                 year:int|None=Query(default=None,ge=1900,le=2100),
                  metric:str|None=None,status:str|None=None,q:str|None=Query(default=None,max_length=150),
                  limit:int=Query(default=100,ge=1,le=500)):
+    company=_optional_company(company)
     scope=workspace(request)
     if q:
         found=retrieval.retrieve(
@@ -2630,8 +2767,9 @@ def memory_procedure_approve(procedure_id:str,body:KnowledgeActionInput,request:
     except ValueError as e:raise HTTPException(422,str(e))
 
 @app.get('/api/memory/episodes')
-def memory_episodes(request:Request,company:Literal['000333','000651','002594']|None=None,
+def memory_episodes(request:Request,company:str|None=None,
                     status:str|None=None,limit:int=Query(default=100,ge=1,le=500)):
+    company=_optional_company(company)
     return {'episodes':memory.list_episodes(workspace_id=workspace(request),company=company,
                                             status=status,limit=limit)}
 
@@ -2660,11 +2798,12 @@ def memory_relations(request:Request,node_id:str|None=None,
 
 @app.get('/api/memory/retrieve')
 def memory_retrieve(request:Request,q:str=Query(min_length=2,max_length=150),
-                    company:Literal['000333','000651','002594']|None=None,
-                    year:int|None=Query(default=None,ge=2020,le=2035),
+                    company:str|None=None,
+                    year:int|None=Query(default=None,ge=1900,le=2100),
                     metric:str|None=None,as_of_date:date|None=None,
                     semantic:Literal['auto','off']='auto',
                     top_k:int=Query(default=8,ge=1,le=50)):
+    company=_optional_company(company)
     scope=workspace(request)
     # At most one DeepSeek relevance judgement, and only when the deterministic
     # ranking is ambiguous. No key / timeout / uncertain result degrades safely and
@@ -2685,8 +2824,8 @@ def memory_retrieve(request:Request,q:str=Query(min_length=2,max_length=150),
 
 
 class ConflictScanInput(BaseModel):
-    company:Literal['000333','000651','002594']
-    fiscal_year:int=Field(ge=2020,le=2035)
+    company:str=Field(min_length=1,max_length=32)
+    fiscal_year:int=Field(ge=1900,le=2100)
     metric:Literal['revenue','operating_cash_flow','accounts_receivable','inventory',
                    'cost_of_sales','net_profit','total_assets']
     new_value_cny:float
@@ -2704,7 +2843,7 @@ def memory_conflicts_scan(body:ConflictScanInput,request:Request):
     try:date.fromisoformat(body.source_publication_date)
     except ValueError:raise HTTPException(422,'Invalid publication date')
     conflicts=memory.detect_conflicts(
-        workspace_id=workspace(request),company=body.company,
+        workspace_id=workspace(request),company=_company_code(body.company),
         fiscal_year=body.fiscal_year,metric=body.metric,
         new_value_cny=body.new_value_cny,new_source_ids=body.new_source_ids,
         source_publication_date=body.source_publication_date,

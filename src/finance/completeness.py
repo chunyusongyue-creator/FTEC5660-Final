@@ -142,6 +142,7 @@ def assess(history: dict[int, dict], years=YEARS, overrides: dict | None = None,
     years = tuple(int(year) for year in years)
     missing: list[dict] = []
     checks: list[dict] = []
+    manual_entries = 0
 
     for year in years:
         entry = history.get(year)
@@ -161,9 +162,14 @@ def assess(history: dict[int, dict], years=YEARS, overrides: dict | None = None,
             if _present(values, field):
                 meta = fields.get(field) or {}
                 override_evidence = evidence_by_field.get(field) or {}
-                if override_evidence.get('source_id') or override_evidence.get('filing_id'):
+                manual = (override_evidence.get('source_type') == 'MANUAL_ENTRY'
+                          and override_evidence.get('human_confirmed'))
+                if (manual or override_evidence.get('source_id')
+                        or override_evidence.get('filing_id')):
                     meta = {**meta, **{k: v for k, v in override_evidence.items() if v}}
-                if not meta.get('source_id'):
+                if manual:
+                    manual_entries += 1
+                if not meta.get('source_id') and not manual:
                     # A number with no traceable chunk cannot support a reviewed model.
                     missing.append(_missing_entry(
                         field, year, EVIDENCE_INSUFFICIENT,
@@ -254,6 +260,7 @@ def assess(history: dict[int, dict], years=YEARS, overrides: dict | None = None,
         'blocking_count': len(blocking),
         'missing': missing,
         'blocking_missing': blocking,
+        'manual_entries': manual_entries,
         'checks': checks,
         'evaluated_at': datetime.datetime.now(datetime.timezone.utc).isoformat(),
         'note': ('Missing values are never filled with zero or an estimate. Blocking '

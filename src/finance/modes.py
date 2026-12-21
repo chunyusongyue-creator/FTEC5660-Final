@@ -11,8 +11,44 @@ estimate, which is separate from the three forward years.
 """
 from __future__ import annotations
 
+import re
+
 MODE_FIXED_DEMO = 'fixed_demo'
 MODE_UPLOADED = 'uploaded'
+
+#: Built-in demo companies. This is a display list, never a production whitelist:
+#: uploaded/reviewed production data may use any valid company identifier.
+BUILTIN_COMPANIES = {
+    '000333': '美的集团 Midea Group',
+    '000651': '格力电器 Gree',
+    '002594': '比亚迪 BYD',
+}
+
+_BUILTIN_SLUGS = {'000333': 'Midea', '000651': 'Gree', '002594': 'BYD'}
+_COMPANY_CODE = re.compile(r'^[A-Za-z0-9][A-Za-z0-9._-]{0,31}$')
+
+
+def normalize_company(company) -> str:
+    """Validate an opaque company identifier without restricting it to the demo set."""
+    code = str(company or '').strip()
+    if not code:
+        raise ValueError('company is required')
+    if not _COMPANY_CODE.fullmatch(code):
+        raise ValueError('company must be 1-32 letters, digits, dots, dashes or underscores')
+    return code
+
+
+def company_name(company: str) -> str:
+    """Display name for built-in companies; custom identifiers remain unchanged."""
+    code = str(company or '').strip()
+    return BUILTIN_COMPANIES.get(code, code)
+
+
+def company_slug(company: str) -> str:
+    """Short export label for built-in companies; custom identifiers stay opaque."""
+    code = str(company or '').strip()
+    return _BUILTIN_SLUGS.get(code, code or 'company')
+
 
 #: The fixed research experiment. This is a product decision, not a data default:
 #: adding newer filings to the database must not move these dates.

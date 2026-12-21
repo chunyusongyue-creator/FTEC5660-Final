@@ -54,7 +54,12 @@ def test_uploaded_composed_year_recalc_passes_without_false_2026_metrics(tmp_pat
     result = _run_recalc(export, tmp_path / 'uploaded-recalc.json')
     assert result['failed'] == 0
     assert result['skipped'] == []
-    assert result['passed'] == 88
+    # V5.2 continuation extraction now exposes the composed year's opening cash
+    # (prior cash_end) and Q3 cash-flow fields, adding the cash_roll_2026 check.
+    assert result['passed'] == 89
+    cash_roll = next(item for item in result['checks']
+                     if item['name'] == 'cash_roll_2026')
+    assert cash_roll['status'] == 'PASS'
     names = [item['name'] for item in result['checks']]
     assert not any(name.startswith('fundamental_ratio_2026_') for name in names)
     assert sum(name.startswith('fundamental_ratio_') for name in names) == 30

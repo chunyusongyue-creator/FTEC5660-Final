@@ -93,11 +93,26 @@ const inp=()=>({company:qs('#company').value,year:Number(qs('#year').value),as_o
 const companyName=code=>(state.language==='zh'?{'000333':'美的集团','000651':'格力电器','002594':'比亚迪'}:{'000333':'Midea Group','000651':'Gree Electric','002594':'BYD'})[code]||code;
 const metricName=metric=>{const alias={operating_cash_flow:'cfo',cost_of_sales:'cogs',accounts_receivable:'accounts_receivable',total_assets:'total_assets',net_profit:'net_profit',inventory:'inventory',revenue:'revenue'};const key=alias[metric]||metric;const value=t('metric_'+key);return value==='metric_'+key?t(metric):value};
 const modeLabel=mode=>mode==='deepseek'?t('app_live_tag'):t('app_offline_tag');
-const unitLabel=unit=>{const key=({CNY_thousand:'unit_thousand',CNY_yuan:'unit_yuan',CNY_ten_thousand:'unit_ten_thousand',CNY_hundred_million:'unit_hundred_million'})[unit]||'';if(!key)return String(unit||'—');const value=t(key);return value===key?String(unit):value};
+const unitLabel=unit=>{const key=({CNY_thousand:'unit_thousand',CNY_yuan:'unit_yuan',CNY_ten_thousand:'unit_ten_thousand',CNY_million:'unit_million',CNY_hundred_million:'unit_hundred_million'})[unit]||'';if(!key)return String(unit||'—');const value=t(key);return value===key?String(unit):value};
 // Expose read-only helpers so the knowledge/memory module can render consistently
 // without duplicating escaping or translation logic.
 window.t=t;window.clean=clean;window.qs=qs;window.fmt=fmt;window.metricName=metricName;window.modeLabel=modeLabel;window.unitLabel=unitLabel;
 window.alphaWorkspaceId=workspaceId;
+window.alphaDownload=download;
+// The active review/model scope is server-authoritative in a reviewed session.
+// Fixed Demo always resolves to Midea; Uploaded mode uses the current session or
+// the explicit production company field.
+window.alphaModelCompany=()=>{
+  if((window.alphaModelMode||'uploaded')==='fixed_demo')return '000333';
+  const dataset=window.alphaModelDataset;
+  if(dataset&&dataset.company)return String(dataset.company);
+  return String(qs('#external-company')?.value||qs('#company')?.value||'000333').trim()||'000333';
+};
+window.alphaModelBase=()=>`/api/model/${encodeURIComponent(window.alphaModelCompany())}`;
+window.alphaCompanySlug=code=>{
+  const builtin={'000333':'midea','000651':'gree','002594':'byd'};
+  return builtin[String(code)]||String(code||'company').toLowerCase();
+};
 const statusKey=s=>({SUPPORTED:'supported',CONTRADICTED:'contradicted',INSUFFICIENT:'insufficient',REVIEW_REQUIRED:'review_required',PASS:'pass',MATCH:'pass',PENDING_HUMAN_REVIEW:'pending_review',WAITING_FOR_EVIDENCE:'waiting_evidence',NO_ALERT:'no_alert',QUEUED:'queued',RUNNING:'running',REVIEW_RUNNING:'review_running',REVIEW_FAILED:'review_failed',CANCELLED:'cancelled',FAILED:'failed',SUPPORTED_RISK_SIGNAL:'status_supported_risk_signal',CONFIRMED_RECONCILIATION_ERROR:'status_confirmed_reconciliation_error',EXPLAINED_DIFFERENCE:'status_explained_difference',INSUFFICIENT_EVIDENCE:'status_insufficient_evidence',NOT_TESTABLE:'status_not_testable',EXTRACTION_ERROR:'status_extraction_error',UNRESOLVED_DISCLOSURE_CONFLICT:'status_unresolved_disclosure_conflict',VERIFIED:'status_verified',UNVERIFIED:'status_unverified',PENDING:'status_pending',BLOCKED:'status_blocked',MODEL_READY:'status_model_ready',MODEL_GENERATED:'status_model_generated',APPROVED:'status_approved',REJECTED:'status_rejected',CANDIDATE:'status_candidate',CONTESTED:'status_contested',SUPERSEDED:'status_superseded',REVOKED:'status_revoked',SCREENED:'review_status_screened',AWAITING_FINANCIAL_REVIEW:'review_status_awaiting',CORRECTION_PENDING_VERIFICATION:'review_status_correction',REVIEW_ACCEPTED:'review_status_accepted',STOPPED_INSUFFICIENT_DATA:'review_status_stopped',AWAITING_DOCUMENT_SUPPLEMENT:'review_status_supplement',DATA_READY:'review_status_data_ready',INVESTIGATING:'review_status_investigating'})[s]||null;
 const labelStatus=s=>statusKey(s)?t(statusKey(s)):String(s||'—');
 const tag=s=>`<span class="status-tag ${['INSUFFICIENT','REVIEW_REQUIRED','WAITING_FOR_EVIDENCE'].includes(s)?'warn':['CONTRADICTED','FAILED'].includes(s)?'bad':['NO_ALERT'].includes(s)?'neutral':''}">${clean(labelStatus(s))}</span>`;

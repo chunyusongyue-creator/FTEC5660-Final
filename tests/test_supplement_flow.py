@@ -483,3 +483,119 @@ def test_original_demo_and_memory_endpoints_unaffected(client, workspace):
     assert client.get('/api/model/000333').status_code == 200
     assert client.get('/api/review/filings', headers=headers).status_code == 200
     assert client.get('/api/memory/rag', headers=headers).status_code == 200
+
+
+# --------------------------------------------------------------------------- #
+# Confirmed manual historical data (V5.2 final rule)
+# --------------------------------------------------------------------------- #
+
+def test_confirmed_manual_entry_clears_block_and_freezes_manual_provenance(
+        workspace, monkeypatch):
+    _drop(monkeypatch, 2025, 'capex')
+    session = review.create_session(workspace, COMPANY, AS_OF)
+    assert session['status'] == review.STATUS_AWAITING_SUPPLEMENT
+    updated = supplement.manual_entry(session['session_id'], workspace, {
+        'metric': 'capex', 'fiscal_year': 2025, 'new_value': -11_141_889,
+        'reason': 'confirmed from the disclosed cash-flow statement',
+        'source_page': None, 'source_note': None, 'unit': 'CNY_thousand',
+        'manual_confirmed': True, 'reviewer': 'acceptance-reviewer'})
+    assert updated['status'] == review.STATUS_AWAITING
+    assert updated['completeness']['status'] == completeness.STATUS_COMPLETE
+    assert updated['completeness']['manual_entries'] == 1
+    assert updated['missing'] == []
+    override = next(item for item in updated['overrides']
+                    if item['metric'] == 'capex')
+    assert override['kind'] == review.OVERRIDE_MANUAL
+    assert override['status'] == review.STATUS_MANUAL_CONFIRMED
+    assert override['source_page'] is None
+    accepted = review.decide(session['session_id'], workspace, 'ACCEPT',
+                             'acceptance-reviewer', _confirm(updated['issues']))
+    assert accepted['status'] == review.STATUS_ACCEPTED
+    payload = review.generate_model(session['session_id'], workspace)
+    assert payload['historical']['statements'][2025]['values']['capex'] == \
+        pytest.approx(-11_141_889)
+    correction = next(item for item in payload['review']['corrections']
+                      if item['metric'] == 'capex')
+    assert correction['kind'] == review.OVERRIDE_MANUAL
+    assert correction['status'] == review.STATUS_MANUAL_CONFIRMED
+    assert correction['unit'] == 'CNY_thousand'
+    assert correction['source_page'] is None
+    manual = next(item for item in payload['review']['manual_entries']
+                  if item['metric'] == 'capex')
+    assert manual['source_type'] == review.OVERRIDE_MANUAL
+    assert manual['human_confirmed'] is True
+    row = next(item for item in review.get_session(
+        session['session_id'], workspace)['snapshot']['rows']
+        if item['fiscal_year'] == 2025 and item['metric'] == 'capex')
+    assert row['source_type'] == review.OVERRIDE_MANUAL
+    assert row['source'] == 'manual_entry'
+    assert row['filing_id'] is None and row['source_id'] is None
+    assert row['source_page'] is None
+    assert row['value_status'] == 'MANUAL_ENTERED'
+    assert row['human_confirmed'] is True
+    assert row['unit'] == 'CNY_thousand'
+    report = review.report_markdown(
+        review.get_session(session['session_id'], workspace), payload)
+    assert 'MANUAL_ENTRY capex 2025' in report
+
+
+def test_confirmed_manual_entry_validates_unit_and_period_and_keeps_pause(
+        workspace, monkeypatch):
+    _drop(monkeypatch, 2025, 'capex', 'da')
+    session = review.create_session(workspace, COMPANY, AS_OF)
+    assert session['status'] == review.STATUS_AWAITING_SUPPLEMENT
+    with pytest.raises(ValueError):
+        supplement.manual_entry(session['session_id'], workspace, {
+            'metric': 'capex', 'fiscal_year': 2025, 'new_value': -11_141_889,
+            'reason': 'bad unit', 'source_page': None, 'source_note': None,
+            'unit': 'shares', 'manual_confirmed': True,
+            'reviewer': 'acceptance-reviewer'})
+    with pytest.raises(ValueError):
+        supplement.manual_entry(session['session_id'], workspace, {
+            'metric': 'capex', 'fiscal_year': 2026, 'new_value': -11_141_889,
+            'reason': 'year outside the reviewed window', 'source_page': None,
+            'source_note': None, 'unit': 'CNY_thousand',
+            'manual_confirmed': True, 'reviewer': 'acceptance-reviewer'})
+    first = supplement.manual_entry(session['session_id'], workspace, {
+        'metric': 'capex', 'fiscal_year': 2025, 'new_value': -11_141_889,
+        'reason': 'one of two missing fields', 'source_page': None,
+        'source_note': None, 'unit': 'CNY_thousand', 'manual_confirmed': True,
+        'reviewer': 'acceptance-reviewer'})
+    assert first['status'] == review.STATUS_AWAITING_SUPPLEMENT
+    assert 'da' in {item['field'] for item in first['missing']}
+    second = supplement.manual_entry(session['session_id'], workspace, {
+        'metric': 'da', 'fiscal_year': 2025, 'new_value': 80_525_784,
+        'reason': 'second manually confirmed field', 'source_page': None,
+        'source_note': None, 'unit': 'CNY_thousand', 'manual_confirmed': True,
+        'reviewer': 'acceptance-reviewer'})
+    assert second['status'] == review.STATUS_AWAITING
+    assert second['missing'] == []
+
+
+def test_confirmed_manual_share_count_is_frozen_and_used(workspace, monkeypatch):
+    monkeypatch.setattr(statements, 'share_capital', lambda *args, **kwargs: {
+        'shares': None, 'filing_id': None, 'published_at': None,
+        'page': None, 'source_id': None, 'reason': 'test: share note unparsable'})
+    session = review.create_session(workspace, COMPANY, AS_OF)
+    assert session['status'] == review.STATUS_SCREENED
+    updated = supplement.manual_entry(session['session_id'], workspace, {
+        'metric': 'shares_outstanding', 'fiscal_year': 2025,
+        'new_value': 1_000_000_000, 'reason': 'confirmed share count',
+        'source_page': None, 'source_note': None, 'unit': 'shares',
+        'manual_confirmed': True, 'reviewer': 'acceptance-reviewer'})
+    assert updated['status'] == review.STATUS_AWAITING
+    accepted = review.decide(session['session_id'], workspace, 'ACCEPT',
+                             'acceptance-reviewer', _confirm(updated['issues']))
+    assert accepted['status'] == review.STATUS_ACCEPTED
+    payload = review.generate_model(session['session_id'], workspace)
+    assert payload['assumptions']['shares_outstanding'] == pytest.approx(1_000_000_000)
+    assert payload['valuation_basis']['share_capital']['source_type'] == \
+        review.OVERRIDE_MANUAL
+    assert payload['valuation_basis']['share_capital']['filing_id'] is None
+    assert payload['assumption_provenance']['shares_outstanding']['classification'] == \
+        review.OVERRIDE_MANUAL
+    snapshot = review.get_session(session['session_id'], workspace)['snapshot']
+    assert snapshot['share_capital']['source_type'] == review.OVERRIDE_MANUAL
+    assert snapshot['share_capital']['filing_id'] is None
+    assert snapshot['share_capital']['human_confirmed'] is True
+    assert snapshot['share_capital']['unit'] == 'shares'

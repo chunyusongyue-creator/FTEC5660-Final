@@ -250,12 +250,13 @@ def evidence_index(company: str, as_of: str, db_path, *, filing_ids=None,
     """Real, PIT-filtered evidence keyed by ``filing_id#page``.
 
     ``filing_ids`` restricts the index to the filings frozen by a reviewed session.
-    ``years`` extends the annual/quarterly scan beyond the default 2023 horizon.
+    ``years`` overrides the annual/quarterly scan window; otherwise the annual years
+    visible at the PIT are used.
     """
     allowed = set(str(item) for item in filing_ids) if filing_ids is not None else None
-    scan_years = sorted({int(year) for year in (years or [])} | {int(as_of[:4])})
     if not years:
-        scan_years = list(range(2023, int(as_of[:4]) + 1))
+        years = statements.visible_annual_years(company, db_path, as_of)
+    scan_years = sorted({int(year) for year in years} | {int(as_of[:4])})
     index: dict[str, dict] = {}
     for kind, quarter in (('annual', None), ('q1', 1), ('q2', 2), ('q3', 3)):
         for year in scan_years:
@@ -1066,6 +1067,14 @@ def load_replay_archive(*, company: str, mode: str, as_of: str,
         'data_mode': mode,
         'company': company,
         'research_pit': as_of,
+        'workspace_id': raw.get('workspace_id'),
+        'review_session_id': raw.get('review_session_id'),
+        'data_version': raw.get('data_version'),
+        'snapshot_hash': raw.get('snapshot_hash'),
+        'basis_hash': raw.get('basis_hash'),
+        'source_fingerprint': raw.get('source_fingerprint'),
+        'history_years': raw.get('history_years') or [],
+        'forecast_years': raw.get('forecast_years') or [],
         'source_path': meta.get('source_path'),
         'source_sha256': meta.get('source_sha256'),
         'archive_id': meta.get('archive_id'),
@@ -1420,20 +1429,19 @@ def replay_session_id(workspace_id: str, mode: str, as_of: str, archive_sha256: 
 def import_replay(company: str, mode: str, as_of: str, proposal_db_path, *,
                   workspace_id: str = 'default', evidence_db_path=None,
                   evidence_filing_ids=None, base_payload: dict | None = None,
-                  archive_path=None) -> dict:
-    """Copy the archived real proposals into an independent, workspace-scoped session.
+                  archive_path=None, review_session_id: str | None = None,
+                  data_version=None, snapshot_hash: str | None = None,
+                  source_fingerprint: str | None = None,
+                  basis_hash: str | None = None) -> dict:
+    """Copy archived real proposals into an independent, workspace-scoped session.
 
     The archive file and the legacy table are never modified. Re-approval happens on
-    the copied rows only, and they are recomputed by the same Python model.
+    the copied rows only, and they are recomputed by the same Python model. Uploaded
+    archives are accepted only when their frozen reviewed basis matches the caller.
     """
-    if mode != 'fixed_demo':
-        return {'status': STATUS_REPLAY_NOT_AVAILABLE, 'execution_mode': EXECUTION_REPLAY,
-                'is_live_call': False, 'proposals': [], 'count': 0,
-                'reason': 'Only the fixed historical experiment has a real archived AI '
-                          'run. Uploaded data must use live_api on a reviewed session.'}
     if base_payload is None:
         if evidence_db_path is None:
-            raise ValueError('A fixed-demo base model is required to import the archive')
+            raise ValueError('A base model is required to import the archive')
         base_payload = model.run(company, evidence_db_path, mode=mode, as_of=as_of)
     view = load_replay_archive(company=company, mode=mode, as_of=as_of,
                                evidence_db_path=evidence_db_path,
@@ -1441,12 +1449,22 @@ def import_replay(company: str, mode: str, as_of: str, proposal_db_path, *,
                                base_payload=base_payload, archive_path=archive_path)
     if view.get('status') != 'AVAILABLE':
         return view
-    basis = basis_fingerprint(base_payload, company=company, mode=mode,
-                              research_pit=as_of, evidence_filing_ids=evidence_filing_ids)
+    basis = basis_hash or basis_fingerprint(
+        base_payload, company=company, mode=mode, research_pit=as_of,
+        review_session_id=review_session_id, data_version=data_version,
+        snapshot_hash=snapshot_hash, evidence_filing_ids=evidence_filing_ids,
+        source_fingerprint=source_fingerprint)
+    if mode != 'fixed_demo':
+        if view.get('basis_hash') != basis:
+            return {'status': STATUS_REPLAY_NOT_AVAILABLE,
+                    'execution_mode': EXECUTION_REPLAY, 'is_live_call': False,
+                    'proposals': [], 'count': 0,
+                    'reason': ('The archived AI run belongs to another reviewed data '
+                               'basis or workspace snapshot; nothing was imported.')}
     replay_id = replay_session_id(workspace_id, mode, as_of,
                                   view['source_sha256'], basis)
     scope_key = _scope_key(workspace_id, mode, as_of, EXECUTION_REPLAY,
-                           None, replay_id, None, basis)
+                           review_session_id, replay_id, data_version, basis)
     connection = _connect(proposal_db_path, create=True)
     try:
         with connection:
@@ -1471,8 +1489,9 @@ def import_replay(company: str, mode: str, as_of: str, proposal_db_path, *,
                 }, ensure_ascii=False)
                 values = (
                     uuid.uuid4().hex[:16], company, mode, as_of, workspace_id,
-                    EXECUTION_REPLAY, SOURCE_REPLAY, scope_key, None, None, None,
-                    basis, replay_id, row.get('proposal_id'), row.get('run_id'),
+                    EXECUTION_REPLAY, SOURCE_REPLAY, scope_key, review_session_id,
+                    data_version, snapshot_hash, basis, replay_id,
+                    row.get('proposal_id'), row.get('run_id'),
                     row.get('archived_approval_status'),
                     row.get('archived_validation_status'), int(row['year']),
                     row['driver'], row.get('traditional'), row.get('proposed'),
@@ -1491,12 +1510,14 @@ def import_replay(company: str, mode: str, as_of: str, proposal_db_path, *,
     finally:
         connection.close()
     rows = stored(company, mode, as_of, proposal_db_path, workspace_id=workspace_id,
-                  execution_mode=EXECUTION_REPLAY, replay_session_id=replay_id,
+                  execution_mode=EXECUTION_REPLAY, review_session_id=review_session_id,
+                  replay_session_id=replay_id, data_version=data_version,
                   basis_hash=basis)
     return {'status': 'OK', 'execution_mode': EXECUTION_REPLAY, 'is_live_call': False,
             'data_mode': mode, 'company': company, 'research_pit': as_of,
-            'workspace_id': workspace_id, 'replay_session_id': replay_id,
-            'basis_hash': basis, 'source_sha256': view['source_sha256'],
+            'workspace_id': workspace_id, 'review_session_id': review_session_id,
+            'replay_session_id': replay_id, 'basis_hash': basis,
+            'source_sha256': view['source_sha256'],
             'archive_complete': view.get('archive_complete', False),
             'limitation_codes': view.get('limitation_codes') or [],
             'proposals': rows, 'count': len(rows),

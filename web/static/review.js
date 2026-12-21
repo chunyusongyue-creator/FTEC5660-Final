@@ -10,7 +10,7 @@
   const tr = typeof window.t === 'function' ? window.t : (k, v) => k;
   const metricLabel = key => (window.metricName ? window.metricName(key) : tr('metric_' + key));
   const codeLabel = (prefix, code) => { const value = tr(prefix + String(code || '').toLowerCase()); return value === prefix + String(code || '').toLowerCase() ? String(code || '—') : value; };
-  const unitLabel = unit => { const key = ({ CNY_thousand: 'unit_thousand', CNY_yuan: 'unit_yuan', CNY_ten_thousand: 'unit_ten_thousand', CNY_hundred_million: 'unit_hundred_million' })[unit] || ''; if (!key) return String(unit || '—'); const value = tr(key); return value === key ? String(unit) : value; };
+  const unitLabel = unit => { const key = ({ CNY_thousand: 'unit_thousand', CNY_yuan: 'unit_yuan', CNY_ten_thousand: 'unit_ten_thousand', CNY_million: 'unit_million', CNY_hundred_million: 'unit_hundred_million' })[unit] || ''; if (!key) return String(unit || '—'); const value = tr(key); return value === key ? String(unit) : value; };
   const trimPercent = (value, digits = 2) => {
     if (value == null || !Number.isFinite(Number(value))) return '—';
     let text = (Number(value) * 100).toFixed(digits);
@@ -145,7 +145,15 @@
     return String(issue && issue.trigger || '—');
   };
 
-  const state = { session: null, data: null, busy: false, error: null };
+  const state = { session: null, data: null, busy: false, pendingLoad: false, error: null };
+
+  const fixedDemo = () => (window.alphaModelMode || 'uploaded') === 'fixed_demo';
+  const reviewScope = () => fixedDemo()
+    ? { company: '000333', as_of_date: '2025-03-30' }
+    : {
+      company: String(q('#external-company')?.value || q('#company')?.value || '').trim(),
+      as_of_date: q('#asof')?.value || '',
+    };
 
   const bn = v => v == null ? '—' : (v / 1e6).toLocaleString('en-US',
     { maximumFractionDigits: 1, minimumFractionDigits: 1 });
@@ -175,11 +183,15 @@
   }
 
   async function load() {
-    if (state.busy) return;
+    if (state.busy) { state.pendingLoad = true; return; }
     state.busy = true;
     state.error = null;
+    const scope = reviewScope();
     try {
-      const list = await request('/api/review/sessions');
+      const query = new URLSearchParams();
+      if (scope.company) query.set('company', scope.company);
+      if (scope.as_of_date) query.set('as_of_date', scope.as_of_date);
+      const list = await request('/api/review/sessions' + (query.toString() ? '?' + query : ''));
       const latest = (list.sessions || [])[0];
       state.session = latest
         ? await request(`/api/review/sessions/${latest.session_id}`)
@@ -187,7 +199,15 @@
       state.quality = latest
         ? await request(`/api/review/sessions/${latest.session_id}/quality`)
         : null;
-      state.filings = state.filings || await request('/api/review/filings').then(r => r.filings);
+      const company = state.session?.company || scope.company;
+      const asOf = state.session?.as_of_date || scope.as_of_date;
+      const filingQuery = new URLSearchParams();
+      if (company) filingQuery.set('company', company);
+      if (asOf) filingQuery.set('as_of_date', asOf);
+      state.filings = await request('/api/review/filings' +
+        (filingQuery.toString() ? '?' + filingQuery : '')).then(r => r.filings);
+      const select = q('#review-supp-filing');
+      if (select) select.innerHTML = '';
       state.data = state.session
         ? (state.session.screening && state.session.screening.data_review) || null
         : null;
@@ -197,12 +217,21 @@
       state.busy = false;
     }
     render();
+    if (state.pendingLoad) {
+      state.pendingLoad = false;
+      setTimeout(load, 0);
+    }
   }
 
   function renderStatus() {
     const tag = q('#review-status-tag');
     const host = q('#review-status');
     if (!tag || !host) return;
+    if (!state.session) {
+      const scopeTag = q('#review-range-tag');
+      const scope = reviewScope();
+      if (scopeTag) scopeTag.textContent = [scope.company, scope.as_of_date].filter(Boolean).join(' · ') || '—';
+    }
     if (state.error) {
       tag.textContent = tr('review_error');
       host.innerHTML = esc(tr('review_failed', { error: state.error }));
@@ -214,6 +243,8 @@
       return;
     }
     const s = state.session;
+    const scopeTag = q('#review-range-tag');
+    if (scopeTag) scopeTag.textContent = `${s.company} · ${s.as_of_date}`;
     const displayStatus = statusLabel(s.status);
     tag.textContent = displayStatus;
     tag.dataset.statusCode = s.status;
@@ -381,6 +412,13 @@
       if (list) list.innerHTML = '';
       return;
     }
+    const manYear = q('#review-man-year');
+    if (manYear && Array.isArray(session.years) && session.years.length) {
+      const reviewedYears = session.years.map(Number);
+      if (!manYear.value || !reviewedYears.includes(Number(manYear.value))) {
+        manYear.value = String(Math.max(...reviewedYears));
+      }
+    }
     tag.textContent = statusLabel(session.status);
     tag.dataset.statusCode = session.status;
     const missing = session.missing || [];
@@ -404,7 +442,7 @@
         : `<div class="muted-box">${esc(tr('review_no_missing'))}</div>`;
     }
     const select = q('#review-supp-filing');
-    if (select && !select.options.length && state.filings) {
+    if (select && state.filings) {
       select.innerHTML = state.filings.map(item => {
         const kind = String(item.kind || '').toLowerCase();
         const kindText = tr(kind) === kind ? item.kind : tr(kind);
@@ -484,9 +522,11 @@
   function wire() {
     const start = q('#review-start');
     if (start) start.onclick = () => action(async () => {
+      const scope = reviewScope();
+      if (!scope.company) throw new Error(tr('external_company') + ' is required');
       state.session = await request('/api/review/sessions', {
         method: 'POST',
-        body: JSON.stringify({ company: '000333', as_of_date: q('#asof')?.value || null }),
+        body: JSON.stringify({ company: scope.company, as_of_date: scope.as_of_date || null }),
       });
     });
     const refresh = q('#review-refresh');
@@ -569,12 +609,28 @@
     const report = q('#review-report');
     if (report) report.onclick = () => {
       if (!state.session) return;
-      const link = document.createElement('a');
-      link.href = `/api/review/sessions/${state.session.session_id}/report`;
-      link.download = 'midea-review-report.md';
-      document.body.appendChild(link);
-      link.click();
-      link.remove();
+      const filename = `${typeof window.alphaCompanySlug === 'function'
+        ? window.alphaCompanySlug(state.session.company) : state.session.company}-review-report.md`;
+      if (typeof window.alphaDownload === 'function') {
+        window.alphaDownload(`/api/review/sessions/${state.session.session_id}/report`, filename)
+          .catch(error => window.toast?.(error.message, true));
+        return;
+      }
+      // Fallback keeps the workspace header on the request (a plain <a> would lose it).
+      fetch(`/api/review/sessions/${state.session.session_id}/report`, {
+        headers: window.alphaWorkspaceId ? { 'X-Workspace-ID': window.alphaWorkspaceId } : {},
+      }).then(async response => {
+        if (!response.ok) throw new Error((await response.text()).slice(0, 250));
+        const blob = await response.blob();
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = filename;
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 10000);
+      }).catch(error => window.toast?.(error.message, true));
     };
 
     const suppUpload = q('#review-supp-upload');
@@ -599,6 +655,8 @@
           reason: q('#review-man-reason')?.value || '',
           source_page: Number(q('#review-man-page')?.value) || null,
           source_note: q('#review-man-note')?.value || null,
+          unit: (q('#review-man-unit')?.value || '').trim() || null,
+          manual_confirmed: !!q('#review-man-confirm')?.checked,
           reviewer: reviewerName() || 'analyst',
         }),
       });

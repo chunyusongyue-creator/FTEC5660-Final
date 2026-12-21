@@ -10,7 +10,56 @@
   const esc = typeof window.clean === 'function' ? window.clean : (s => String(s ?? ''));
   const tr = typeof window.t === 'function' ? window.t : (k, v) => k;
 
+  const FIXED_COMPANY = '000333';
+  const FIXED_PIT = '2025-03-30';
   const state = { mode: 'midea', runtime: 'offline', lastRun: null, segments: [], lastMetrics: null, lastLabelKey: null };
+  const externalScope = {
+    company: q('#company')?.value || '000333',
+    pit: q('#asof')?.value || '',
+  };
+
+  function refreshScopeDate() {
+    const input = q('#asof');
+    const display = input?.closest('.date-field')?.querySelector('[data-date-display]');
+    if (input && display) display.textContent = input.value || '—';
+  }
+
+  function syncProductionCompany(company) {
+    if (state.mode === 'midea') return;
+    const input = q('#external-company');
+    const upload = q('#review-upload-form [name="company"]');
+    if (input) input.value = company;
+    if (upload) upload.value = company;
+  }
+
+  function applyScope(mode, previousMode) {
+    const topCompany = q('#company');
+    const topPit = q('#asof');
+    const external = q('#external-company');
+    if (mode === 'midea') {
+      if (previousMode !== 'midea') {
+        if (topCompany?.value) externalScope.company = topCompany.value;
+        if (topPit?.value) externalScope.pit = topPit.value;
+      }
+      if (topCompany) { topCompany.value = FIXED_COMPANY; topCompany.disabled = true; }
+      if (topPit) { topPit.value = FIXED_PIT; topPit.disabled = true; }
+      if (external) external.disabled = false;
+    } else {
+      if (topCompany) {
+        topCompany.disabled = false;
+        if (externalScope.company) topCompany.value = externalScope.company;
+      }
+      if (topPit) {
+        topPit.disabled = false;
+        if (externalScope.pit) topPit.value = externalScope.pit;
+      }
+      if (external) {
+        external.disabled = false;
+        if (!external.value) external.value = topCompany?.value || '000333';
+      }
+    }
+    refreshScopeDate();
+  }
 
   async function request(url, options) {
     const headers = {};
@@ -55,6 +104,7 @@
   function selectMode(mode) {
     const targetDataMode = mode === 'midea' ? 'fixed_demo' : 'uploaded';
     const hadModelMode = typeof window.alphaModelMode === 'string';
+    const previousMode = state.mode;
     const changed = state.mode !== mode
       || (hadModelMode && window.alphaModelMode !== targetDataMode);
     state.mode = mode;
@@ -64,14 +114,20 @@
     q('#mode-external-panel')?.classList.toggle('hidden', mode !== 'external');
     // The modelling page reads this mode so the two entries never share a forecast.
     window.alphaModelMode = targetDataMode;
+    applyScope(mode, previousMode);
     if (changed) {
       // Switching the data mode must drop the old reviewed-session binding. The AI
       // endpoint can then never reuse a review session from the other data scope.
       window.alphaClearModelContext?.();
       window.alphaResetAiState?.();
     }
-    if (window.alphaLoadModel && document.querySelector('#tab-model')?.classList.contains('active')) {
-      window.alphaLoadModel(changed).catch(() => {});
+    if (window.alphaLoadModel) {
+      try { window.alphaLoadModel(changed).catch(() => {}); }
+      catch { /* keep the mode switch usable even if a hidden panel fails */ }
+    }
+    if (changed && window.alphaLoadReview
+        && document.querySelector('#tab-review')?.classList.contains('active')) {
+      try { window.alphaLoadReview().catch(() => {}); } catch { /* ignore */ }
     }
   }
 
@@ -166,12 +222,17 @@
     }
     show('#live-status', esc(tr(live ? 'mode_live_running' : 'mode_offline_running')));
     const rounds = Number(q('#live-max-rounds')?.value) || 2;
+    const company = session?.company || (state.mode === 'midea' ? FIXED_COMPANY
+      : (q('#external-company')?.value || '').trim() || FIXED_COMPANY);
+    const year = session && session.years && session.years.length
+      ? Math.max(...session.years.map(Number))
+      : (state.mode === 'midea' ? 2025 : (Number(q('#external-year')?.value) || 2025));
     try {
       if (live) {
         const result = await request('/api/live/investigations', {
           method: 'POST',
           body: JSON.stringify({
-            company: '000333', year: 2025,
+            company, year,
             as_of_date: q('#asof')?.value || null,
             max_rounds: rounds,
             confirm_paid: true,
@@ -318,6 +379,9 @@
       show('#review-upload-status', `${esc(statusLabel(body.status))} · ${esc(body.filing_id)}
         · sha256 ${esc(String(body.sha256).slice(0, 16))}`);
       form.reset();
+      const companyInput = form.querySelector('[name="company"]');
+      const production = q('#external-company')?.value;
+      if (companyInput && production) companyInput.value = production;
     } catch (error) {
       show('#review-upload-status', esc(tr('external_failed', { error: error.message })));
     }
@@ -337,6 +401,24 @@
     if (fetchButton) fetchButton.onclick = fetchExternal;
     const form = q('#review-upload-form');
     if (form) form.onsubmit = uploadPdf;
+    const topCompany = q('#company');
+    if (topCompany) topCompany.addEventListener('change', () => {
+      if (state.mode !== 'midea') externalScope.company = topCompany.value;
+      syncProductionCompany(topCompany.value);
+    });
+    const topPit = q('#asof');
+    if (topPit) topPit.addEventListener('change', () => {
+      if (state.mode !== 'midea') externalScope.pit = topPit.value;
+      refreshScopeDate();
+    });
+    const externalCompany = q('#external-company');
+    if (externalCompany) externalCompany.addEventListener('input', () => {
+      syncProductionCompany(externalCompany.value);
+    });
+    const uploadCompany = form?.querySelector('[name="company"]');
+    if (uploadCompany) uploadCompany.addEventListener('input', () => {
+      syncProductionCompany(uploadCompany.value);
+    });
 
     selectMode('midea');
     selectRuntime('offline');

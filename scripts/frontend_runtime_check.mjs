@@ -757,8 +757,8 @@ async function main() {
       && !/model_|metric_|\?\?\?\?/.test(modelLanguage.zh.checks + ' ' + modelLanguage.zh.dcf + modelLanguage.zh.history),
     JSON.stringify(modelLanguage));
   check('model range, DCF tax basis and dataset labels are dynamic bilingual',
-    modelLanguage.zh.range === '2023–2025 → 2026–2028'
-      && modelLanguage.en.range === '2023–2025 → 2026–2028'
+    modelLanguage.zh.range === '美的集团 Midea Group (000333) · 2023–2025 → 2026–2028'
+      && modelLanguage.en.range === '美的集团 Midea Group (000333) · 2023–2025 → 2026–2028'
       && /年度预测税率/.test(modelLanguage.zh.dcf)
       && /Annual forecast tax rates/.test(modelLanguage.en.dcf)
       && !/Tax —|所得税 —/.test(modelLanguage.en.dcf + ' ' + modelLanguage.zh.dcf)
@@ -893,10 +893,18 @@ async function main() {
         external: !document.querySelector('#mode-external-panel')?.classList.contains('hidden'),
       };
     };
+    const scope = () => ({
+      company: document.querySelector('#company')?.value || '',
+      companyLocked: !!document.querySelector('#company')?.disabled,
+      pit: document.querySelector('#asof')?.value || '',
+      pitLocked: !!document.querySelector('#asof')?.disabled,
+    });
     const midea = setMode('midea');
+    const mideaScope = scope();
     const external = setMode('external');
+    const externalScope = scope();
     return JSON.stringify({
-      midea, external,
+      midea, external, mideaScope, externalScope,
       radios: document.querySelectorAll('input[name="midea-runtime"]').length,
       liveButton: !!document.querySelector('#live-start'),
       providerButton: !!document.querySelector('#external-search'),
@@ -907,6 +915,11 @@ async function main() {
     modes.midea.midea && !modes.midea.external
       && modes.external.external && !modes.external.midea,
     JSON.stringify({ midea: modes.midea, external: modes.external }));
+  check('Fixed Demo locks company and PIT; Uploaded mode unlocks them',
+    modes.mideaScope.company === '000333' && modes.mideaScope.companyLocked
+      && modes.mideaScope.pit === '2025-03-30' && modes.mideaScope.pitLocked
+      && !modes.externalScope.companyLocked && !modes.externalScope.pitLocked,
+    JSON.stringify({ midea: modes.mideaScope, external: modes.externalScope }));
   check('offline and live runtime controls are rendered',
     modes.radios === 2 && modes.liveButton, JSON.stringify(modes.radios));
   check('external provider and upload controls are rendered',

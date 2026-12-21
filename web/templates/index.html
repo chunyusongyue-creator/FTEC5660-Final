@@ -187,7 +187,7 @@
       <div id="curate-chunks" class="muted-box" data-i18n="find_pages_intro">Upload a correction PDF and search its indexed source pages first.</div>
       <form id="curate-form"><div class="form-inline"><label for="curate-source-id" data-i18n="source_id_label">Source ID</label><input id="curate-source-id" required style="min-width:290px;flex:2" data-placeholder="source_placeholder" placeholder="Choose a source page above"><label for="curate-year" data-i18n="year">Reporting Year</label><input id="curate-year" type="number" value="2025" min="2020" max="2030" required></div>
         <div class="form-inline"><label for="curate-metric" data-i18n="metric">Financial Metric</label><select id="curate-metric"><option value="revenue" data-i18n="metric_revenue">Revenue</option><option value="operating_cash_flow" data-i18n="metric_ocf">Operating Cash Flow</option><option value="accounts_receivable" data-i18n="metric_receivable">Accounts Receivable</option><option value="inventory" data-i18n="metric_inventory">Inventory</option><option value="cost_of_sales" data-i18n="metric_cogs">Cost of Sales</option><option value="net_profit" data-i18n="metric_netprofit">Net Profit</option></select>
-          <label for="curate-value" data-i18n="raw_amount">Reported Amount</label><input id="curate-value" type="number" step="any" required><label for="curate-unit" data-i18n="unit">Unit</label><select id="curate-unit"><option value="CNY_thousand" data-i18n="unit_thousand">CNY thousand</option><option value="元" data-i18n="unit_yuan">CNY</option><option value="万元" data-i18n="unit_ten_thousand">CNY 10 thousand</option><option value="亿元" data-i18n="unit_hundred_million">CNY 100 million</option></select></div>
+          <label for="curate-value" data-i18n="raw_amount">Reported Amount</label><input id="curate-value" type="number" step="any" required><label for="curate-unit" data-i18n="unit">Unit</label><select id="curate-unit"><option value="CNY_thousand" data-i18n="unit_thousand">CNY thousand</option><option value="CNY_million" data-i18n="unit_million">CNY million</option><option value="元" data-i18n="unit_yuan">CNY</option><option value="万元" data-i18n="unit_ten_thousand">CNY 10 thousand</option><option value="亿元" data-i18n="unit_hundred_million">CNY 100 million</option></select></div>
         <div class="form-inline"><label><input type="checkbox" id="curate-confirm" required> <span data-i18n="attestation">I checked the metric, column, accounting scope, and original PDF page.</span></label><button class="primary" type="submit" data-i18n="save_fact">Save Attested Fact</button></div></form>
       <p class="tiny" data-i18n="curation_disclaimer">This is an analyst attestation for uploaded correction files, not an external audit.</p>
     </article>
@@ -241,6 +241,7 @@
         <label class="tiny" data-i18n="live_run_b">Run B</label><input id="live-run-b" data-placeholder="run_id_placeholder" placeholder="run id"></div>
       <div id="live-compare-result" class="table-scroll"></div>
     </article>
+  </div>
   <div class="section-heading"><div><h2><span data-i18n="review_heading">Human-Governed Financial Review</span> <span class="mini-tag" id="review-range-tag">000333</span></h2><p data-i18n="review_note">Extract ? screen ? investigate ? human decision ? model. Modelling is only unlocked after an explicit human review decision.</p></div>
     <div class="row-actions"><button class="outline" id="review-start" data-i18n="review_start">Start Review Session</button><button class="outline" id="review-refresh" data-i18n="review_refresh">Refresh</button></div></div>
   <article class="panel"><div class="panel-head"><h3 data-i18n="review_status_heading">Session status</h3><span class="mini-tag" id="review-status-tag">?</span></div><div id="review-status" class="muted-box" data-i18n="review_idle">No review session in this workspace yet. Start one to extract and screen the filings.</div></article>
@@ -283,19 +284,19 @@
     <details class="panel"><summary data-i18n="review_manual_heading">Enter / Correct Data</summary>
       <div class="two-col tight">
         <div class="form-inline"><label class="tiny" data-i18n="review_metric">Metric</label><input id="review-man-metric" data-placeholder="review_manual_metric_placeholder" placeholder="capex"></div>
-        <div class="form-inline"><label class="tiny" data-i18n="review_year">Fiscal year</label><input id="review-man-year" type="number" value="2025"></div>
-        <div class="form-inline"><label class="tiny" data-i18n="review_new_value">New value (CNY thousand)</label><input id="review-man-value" type="number"></div>
+        <div class="form-inline"><label class="tiny" data-i18n="review_year">Fiscal year</label><input id="review-man-year" type="number" min="2000" max="2100"></div>
+        <div class="form-inline"><label class="tiny" data-i18n="review_new_value">New value</label><input id="review-man-value" type="number"></div>
+        <div class="form-inline"><label class="tiny" data-i18n="review_unit">Unit</label><input id="review-man-unit" data-placeholder="review_manual_unit_placeholder" placeholder="CNY_thousand / shares"></div>
         <div class="form-inline"><label class="tiny" data-i18n="review_page">Source page</label><input id="review-man-page" type="number"></div>
         <div class="form-inline"><label class="tiny" data-i18n="review_reason">Reason</label><input id="review-man-reason"></div>
-        <div class="form-inline"><label class="tiny" data-i18n="review_supp_source_note">Source note</label><input id="review-man-note" data-placeholder="review_manual_note_placeholder" placeholder="leave empty for an unsupported manual value"></div>
+        <div class="form-inline"><label class="tiny" data-i18n="review_supp_source_note">Source note</label><input id="review-man-note" data-placeholder="review_manual_note_placeholder" placeholder="leave empty for a confirmed manual value"></div>
       </div>
       <div class="row-actions"><button class="outline" id="review-man-submit" data-i18n="review_manual_submit">Submit Manual Entry</button></div>
+      <label class="tiny"><input type="checkbox" id="review-man-confirm"> <span data-i18n="review_manual_confirm">I confirm this manual entry is not filing-derived data</span></label>
       <div id="review-man-status" class="muted-box hidden"></div></details>
     <div class="row-actions"><button class="outline" id="review-decline" data-i18n="review_decline">Decline Supplement &amp; Stop</button>
       <label class="tiny"><input type="checkbox" id="review-decline-confirm"> <span data-i18n="review_decline_confirm">I understand formal modelling will stop</span></label></div>
   </article>
-
-  </div>
 
   <div id="mode-external-panel" class="hidden">
     <article class="panel"><div class="panel-head"><h3><span data-i18n="mode_upload_title">Uploaded Financial Analysis</span></h3><span class="mini-tag" id="external-provider-tag">—</span></div>
@@ -328,7 +329,7 @@
 
   <article class="panel"><div class="panel-head"><h3><span data-i18n="review_impact_heading">Investigation-to-Valuation Impact</span></h3><span class="mini-tag" data-i18n="ui_what_if">WHAT-IF</span></div>
     <div class="form-inline"><label class="tiny" data-i18n="review_impact_issue">Issue</label><select id="review-impact-issue"></select>
-      <label class="tiny" data-i18n="review_impact_growth">2026 revenue growth (%)</label><input id="review-impact-growth" type="number" step="0.5" data-placeholder="review_impact_growth_placeholder" placeholder="e.g. 12">
+      <label class="tiny" data-i18n="review_impact_growth">Q4 revenue growth (%)</label><input id="review-impact-growth" type="number" step="0.5" data-placeholder="review_impact_growth_placeholder" placeholder="e.g. 12">
       <button class="outline" id="review-impact-run" data-i18n="review_impact_run">Simulate Valuation Impact</button></div>
     <div id="review-impact-result" class="muted-box hidden"></div></article>
 
@@ -339,7 +340,7 @@
     <div id="review-model-summary" class="table-scroll"></div></article>
 </section>
 <section class="tab" id="tab-model">
-  <div class="section-heading"><div><h2><span data-i18n="model_heading">Midea Three-Statement Model &amp; DCF</span> <span class="mini-tag" id="model-range-tag">000333 · —</span> <span class="status-tag" id="model-mode-badge">—</span> <span class="status-tag" id="model-demo-badge">Demo / Ungated Preview</span> <span class="status-tag" id="model-source-badge">TRADITIONAL</span> <span class="status-tag" id="model-formal-badge">—</span> <span class="mini-tag" id="model-context-tag">—</span></h2>
+  <div class="section-heading"><div><h2><span data-i18n="model_heading">Three-Statement Model &amp; DCF</span> <span class="mini-tag" id="model-range-tag">000333 · —</span> <span class="status-tag" id="model-mode-badge">—</span> <span class="status-tag" id="model-demo-badge">Demo / Ungated Preview</span> <span class="status-tag" id="model-source-badge">TRADITIONAL</span> <span class="status-tag" id="model-formal-badge">—</span> <span class="mini-tag" id="model-context-tag">—</span></h2>
     <p class="tiny hidden" id="model-session-hint"></p><p data-i18n="model_note">Historical statements are extracted from the original annual reports with page-level provenance. Forecast and valuation are deterministic Python calculations on editable assumptions — no model writes them to the Verified Wiki.</p></div>
     <div class="row-actions"><button class="outline small" id="model-download-md" data-i18n="model_download_md">Download model (.md)</button><button class="outline small" id="model-download-json">JSON</button><button class="outline small" id="model-download-xlsx" data-i18n="model_download_xlsx">Excel</button></div></div>
   <article class="panel" id="dataset-bar"></article>

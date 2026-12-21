@@ -1,6 +1,6 @@
 /* Financial Modelling demo: historical three statements, forecast, DCF.
  *
- * Presentation only. Every number comes from GET/POST /api/model/000333; this
+ * Presentation only. Every number comes from GET/POST /api/model/<company>; this
  * module never computes or adjusts a financial figure, it only formats it.
  * Decimals/percent conversion happens on the way in and out of the form.
  */
@@ -20,8 +20,8 @@
   };
 
   const state = {
-    data: null, scenario: 'base', loading: false, error: null,
-    session: null,
+    data: null, scenario: 'base', loading: false, pendingLoad: false, mode: null,
+    error: null, session: null,
     wacc: {
       context: null, draft: null, calc: null, applied: null,
       stale: false, loading: false, error: null, requestId: 0,
@@ -110,9 +110,14 @@ async function request(url, options) {
   }
 
   async function load(force) {
-    if (state.loading) return;
-    if (state.data && !force) { render(); return; }
+    const requestedMode = currentMode();
+    if (state.loading) {
+      if (force || state.mode !== requestedMode) state.pendingLoad = true;
+      return;
+    }
+    if (state.data && !force && state.mode === requestedMode) { render(); return; }
     state.loading = true;
+    state.mode = requestedMode;
     state.error = null;
     // A standalone preview is not the reviewed dataset. Clear the old binding so
     // the AI panel can never reuse a review session from another data scope.
@@ -121,11 +126,15 @@ async function request(url, options) {
     const sessionHint = q('#model-session-hint');
     if (sessionHint) sessionHint.classList.add('hidden');
     try {
-      state.data = await request('/api/model/000333?mode=' + currentMode());
+      state.data = await request(window.alphaModelBase() + '?mode=' + requestedMode);
     } catch (error) {
       state.error = error.message;
     } finally {
       state.loading = false;
+      if (state.pendingLoad) {
+        state.pendingLoad = false;
+        setTimeout(() => load(true), 0);
+      }
     }
     render();
     resetWaccForNewPage();
@@ -392,7 +401,11 @@ async function request(url, options) {
         ? `${historyYears[0]}–${historyYears[historyYears.length - 1]}` : '';
       const forecast = forecastYears.length
         ? `${forecastYears[0]}–${forecastYears[forecastYears.length - 1]}` : '';
-      rangeTag.textContent = [history, forecast].filter(Boolean).join(' → ');
+      const company = data.company
+        ? (data.company_name && data.company_name !== data.company
+          ? `${data.company_name} (${data.company})` : data.company) : '';
+      const years = [history, forecast].filter(Boolean).join(' → ');
+      rangeTag.textContent = [company, years].filter(Boolean).join(' · ');
     }
     if (!data.anchor) return;
     const anchor = data.anchor;
@@ -1031,7 +1044,7 @@ async function request(url, options) {
     if (currentAsOf()) params.set('as_of', currentAsOf());
     if (currentSessionId()) params.set('session_id', currentSessionId());
     try {
-      const context = await request('/api/model/000333/wacc/context?' + params.toString());
+      const context = await request(window.alphaModelBase()+'/wacc/context?' + params.toString());
       if (requestId !== state.wacc.requestId) return;
       state.wacc.context = context;
       state.wacc.error = null;
@@ -1068,7 +1081,7 @@ async function request(url, options) {
     if (currentSessionId()) params.set('session_id', currentSessionId());
     setWaccStatus(tr('wacc_calculating'), false);
     try {
-      const result = await request('/api/model/000333/wacc/calculate?' + params.toString(), {
+      const result = await request(window.alphaModelBase()+'/wacc/calculate?' + params.toString(), {
         method: 'POST', body: JSON.stringify(payload),
       });
       state.wacc.calc = result;
@@ -1094,7 +1107,7 @@ async function request(url, options) {
     const baseSource = modelBaseSource();
     setWaccStatus(tr('wacc_applying'), false);
     try {
-      const result = await request('/api/model/000333?mode=' + currentMode(), {
+      const result = await request(window.alphaModelBase()+'?mode=' + currentMode(), {
         method: 'POST',
         body: JSON.stringify({
           mode: currentMode(), as_of_date: currentAsOf(), session_id: currentSessionId(),
@@ -1321,7 +1334,7 @@ async function request(url, options) {
       wacc_basis: currentWaccBasisForRecalc(assumptions),
     };
     try {
-      state.data = await request('/api/model/000333?mode=' + currentMode(), {
+      state.data = await request(window.alphaModelBase()+'?mode=' + currentMode(), {
         method: 'POST', body: JSON.stringify(body),
       });
       render();
@@ -1345,9 +1358,9 @@ async function request(url, options) {
     try {
       if (baseSource === 'AI_ASSISTED') {
         params.set('execution', currentExecution());
-        state.data = await request('/api/model/000333/ai-model?' + params.toString());
+        state.data = await request(window.alphaModelBase()+'/ai-model?' + params.toString());
       } else {
-        state.data = await request('/api/model/000333?' + params.toString());
+        state.data = await request(window.alphaModelBase()+'?' + params.toString());
       }
       render();
       resetWaccForNewPage();
@@ -1390,7 +1403,7 @@ async function request(url, options) {
   async function downloadExport(format) {
     const status = q('#model-status');
     try {
-      const response = await fetch('/api/model/000333/export', {
+      const response = await fetch(window.alphaModelBase()+'/export', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -1411,7 +1424,9 @@ async function request(url, options) {
       const disposition = response.headers.get('Content-Disposition') || '';
       const match = disposition.match(/filename="?([^";]+)"?/i);
       const extension = format === 'markdown' ? 'md' : format;
-      const filename = match ? match[1] : `midea-model.${extension}`;
+      const company = window.alphaModelCompany();
+      const filename = match ? match[1]
+        : `${window.alphaCompanySlug ? window.alphaCompanySlug(company) : company}-model.${extension}`;
       const url = URL.createObjectURL(blob);
       const link = document.createElement('a');
       link.href = url;
@@ -1709,7 +1724,7 @@ async function request(url, options) {
     state.fundamentals.error = null;
     renderFundamentals();
     try {
-      const data = await request('/api/model/000333/fundamentals', {
+      const data = await request(window.alphaModelBase()+'/fundamentals', {
         method: 'POST', body: JSON.stringify(exportRequest('json')),
       });
       if (requestId !== state.fundamentals.requestId) return;
@@ -1858,6 +1873,7 @@ async function request(url, options) {
     }
     state.data = session.model_payload;
     state.session = session;
+    state.mode = 'uploaded';
     state.scenario = 'base';
     window.alphaModelMode = 'uploaded';
     window.alphaModelDataset = {

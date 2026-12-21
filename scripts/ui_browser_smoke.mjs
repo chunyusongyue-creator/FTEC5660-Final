@@ -436,6 +436,8 @@ async function main() {
   const filters = await cdp.evaluate(`(() => {
     const c = document.querySelector('#company'), y = document.querySelector('#year'),
           a = document.querySelector('#asof'), m = document.querySelector('#mode');
+    // Company/PIT are locked in the Fixed Demo; production mode unlocks them.
+    document.querySelector('#review-mode-tabs [data-mode="external"]')?.click();
     c.value = '000651'; c.dispatchEvent(new Event('change', { bubbles: true }));
     y.value = '2024'; y.dispatchEvent(new Event('change', { bubbles: true }));
     a.value = '2026-12-03'; a.dispatchEvent(new Event('change', { bubbles: true }));

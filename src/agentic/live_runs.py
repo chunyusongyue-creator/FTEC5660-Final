@@ -160,7 +160,8 @@ def run_metrics(run_id: str, workspace_id: str) -> dict:
         'wiki_partial_coverage': len(metadata.get('wiki_partial_coverage_claim_ids') or []),
         'rag_hints': metadata.get('rag_hints_retrieved', 0),
         'rag_trust_level': metadata.get('rag_trust_level'),
-        'llm_calls': metadata.get('llm_calls', 0),
+        'llm_calls': metadata.get('llm_calls',
+                                  metadata.get('api_requests', 0)),
         'api_tokens': run.get('api_tokens') or metadata.get('api_tokens') or 0,
         'api_tokens_status': metadata.get('api_tokens_status') or (
             'UNKNOWN' if run.get('mode') == 'deepseek' else 'NOT_APPLICABLE'),

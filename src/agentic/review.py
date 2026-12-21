@@ -17,6 +17,7 @@ from __future__ import annotations
 
 import datetime
 import json
+import math
 import re
 import sqlite3
 import threading
@@ -24,8 +25,9 @@ import uuid
 from pathlib import Path
 
 from src.agentic import store
-from src.finance import completeness, model, model_context, screening, statements
+from src.finance import completeness, model, model_context, modes, screening, statements
 
+#: Backwards-compatible default; this is not a production company whitelist.
 SUPPORTED_COMPANY = '000333'
 
 STATUS_SCREENED = 'SCREENED'
@@ -44,6 +46,17 @@ DECISION_FURTHER = 'FURTHER'
 
 OVERRIDE_SOURCE = 'SOURCE_BACKED'
 OVERRIDE_ANALYST = 'ANALYST_ASSUMPTION'
+#: Manually entered historical/valuation data. It is a distinct provenance class:
+#: it never claims to be a filing disclosure or an Agent-verified extraction.
+OVERRIDE_MANUAL = 'MANUAL_ENTRY'
+STATUS_MANUAL_CONFIRMED = 'MANUAL_CONFIRMED'
+
+
+def override_unit(metric: str) -> str:
+    """Unit recorded for a reviewed override, including the manual share count."""
+    if metric == 'shares_outstanding':
+        return 'shares'
+    return statements.unit_for(metric)
 
 BLOCKING_STATUSES = (screening.STATUS_EXTRACTION_ERROR,
                      screening.STATUS_RECONCILIATION_ERROR)
@@ -203,25 +216,15 @@ def _ensure_columns() -> None:
 def create_session(workspace_id: str, company: str = SUPPORTED_COMPANY,
                    as_of_date: str | None = None, years=None,
                    data_path=None, run_id: str | None = None) -> dict:
-    if company != SUPPORTED_COMPANY:
-        raise ValueError('This review pipeline supports Midea (000333) only')
+    company = modes.normalize_company(company)
     init()
     _ensure_columns()
     as_of = as_of_date or datetime.date.today().isoformat()
     data_path = str(data_path or resolve_data_path(workspace_id))
     if not years:
         # Only fiscal years whose annual report is already public can be reviewed.
-        # A fixed demo anchored on 2025-03-30 therefore reviews 2023-2024, not 2025.
-        import sqlite3 as _sqlite
-        from pathlib import Path as _Path
-        probe = _sqlite.connect('file:' + str(_Path(data_path).resolve()) + '?mode=ro',
-                                uri=True)
-        try:
-            visible_years = [row[0] for row in probe.execute(
-                "SELECT DISTINCT year FROM filings WHERE company=? AND kind='annual' "
-                "AND published_at<=? ORDER BY year", (company, as_of))]
-        finally:
-            probe.close()
+        # The window follows the company and PIT instead of a fixed demo year.
+        visible_years = statements.visible_annual_years(company, data_path, as_of)
         years = tuple(visible_years[-3:]) if visible_years else (2023, 2024, 2025)
     import sqlite3
     source = sqlite3.connect('file:' + str(Path(data_path).resolve()) + '?mode=ro', uri=True)
@@ -277,8 +280,9 @@ def get_session(session_id: str, workspace_id: str) -> dict:
                          (session_id, workspace_id)).fetchone()
         if not row:
             raise KeyError('review session not found in this workspace')
-        overrides = db.execute('SELECT * FROM financial_overrides WHERE session_id=? '
-                               'ORDER BY created_at', (session_id,)).fetchall()
+        overrides = [dict(row) for row in db.execute(
+            'SELECT * FROM financial_overrides WHERE session_id=? '
+            'ORDER BY created_at', (session_id,)).fetchall()]
         events = db.execute('SELECT * FROM review_events WHERE session_id=? '
                             'ORDER BY created_at', (session_id,)).fetchall()
     session = _row_to_session(row, overrides)
@@ -298,7 +302,11 @@ def get_session(session_id: str, workspace_id: str) -> dict:
 
 def _issue_resolved(issue: dict, overrides) -> bool:
     for override in overrides:
-        if override['status'] != 'VERIFIED':
+        usable = ((override['kind'] == OVERRIDE_SOURCE
+                   and override['status'] == 'VERIFIED')
+                  or (override['kind'] == OVERRIDE_MANUAL
+                      and override['status'] == STATUS_MANUAL_CONFIRMED))
+        if not usable:
             continue
         if override['metric'] == issue.get('metric') and \
                 (override['fiscal_year'] in (None, issue.get('fiscal_year'))):
@@ -377,12 +385,22 @@ def _update(session_id: str, workspace_id: str, **fields) -> None:
 
 def _verified_corrections(session_id: str, workspace_id: str) -> dict[str, dict[int, float]]:
     with store.conn() as db:
-        rows = db.execute('SELECT metric,fiscal_year,new_value FROM financial_overrides '
-                          'WHERE session_id=? AND workspace_id=? AND kind=? AND status=?',
-                          (session_id, workspace_id, OVERRIDE_SOURCE, 'VERIFIED')).fetchall()
+        rows = db.execute(
+            'SELECT metric,fiscal_year,new_value FROM financial_overrides '
+            'WHERE session_id=? AND workspace_id=? AND ('
+            '(kind=? AND status=?) OR (kind=? AND status=?)) '
+            'ORDER BY created_at, override_id',
+            (session_id, workspace_id, OVERRIDE_SOURCE, 'VERIFIED',
+             OVERRIDE_MANUAL, STATUS_MANUAL_CONFIRMED)).fetchall()
     corrections: dict[str, dict[int, float]] = {}
     for row in rows:
-        corrections.setdefault(row['metric'], {})[int(row['fiscal_year'])] = float(row['new_value'])
+        # A manually entered share count is a separate valuation input, not a
+        # statement line; it is applied by session_model_basis, never through the
+        # historical statement overlay.
+        if row['metric'] not in statements.FIELDS:
+            continue
+        corrections.setdefault(row['metric'], {})[int(row['fiscal_year'])] = \
+            float(row['new_value'])
     return corrections
 
 
@@ -391,19 +409,42 @@ def _verified_correction_evidence(session_id: str, workspace_id: str) -> dict:
 
     The source id is resolved to the real chunk that contains the corrected value;
     a page-only match is returned as PAGE_LOCATED instead of a fabricated
-    ``filing#page`` id.
+    ``filing#page`` id. Confirmed manual entries are returned with their explicit
+    manual provenance and never claim a filing chunk.
     """
     session = get_session(session_id, workspace_id)
     data_path = str(Path(session_data_path(session)).resolve())
     with store.conn() as db:
-        rows = db.execute('SELECT metric,fiscal_year,source_note,source_page,new_value,'
-                          'reviewer FROM financial_overrides '
-                          'WHERE session_id=? AND workspace_id=? '
-                          'AND kind=? AND status=?',
-                          (session_id, workspace_id, OVERRIDE_SOURCE, 'VERIFIED')).fetchall()
+        rows = db.execute(
+            'SELECT metric,fiscal_year,source_note,source_page,new_value,'
+            'reviewer,kind FROM financial_overrides '
+            'WHERE session_id=? AND workspace_id=? AND ('
+            '(kind=? AND status=?) OR (kind=? AND status=?)) '
+            'ORDER BY created_at, override_id',
+            (session_id, workspace_id, OVERRIDE_SOURCE, 'VERIFIED',
+             OVERRIDE_MANUAL, STATUS_MANUAL_CONFIRMED)).fetchall()
     evidence: dict = {}
     for row in rows:
+        if row['metric'] not in statements.FIELDS:
+            continue
         year = int(row['fiscal_year'])
+        if row['kind'] == OVERRIDE_MANUAL:
+            evidence.setdefault(year, {})[row['metric']] = {
+                'filing_id': None,
+                'source_id': None,
+                'page': None,
+                'published_at': None,
+                'value': row['new_value'],
+                'unit': override_unit(row['metric']),
+                'source_type': OVERRIDE_MANUAL,
+                'evidence_level': 'MANUAL_ENTRY',
+                'human_confirmed': True,
+                'manual_confirmed': True,
+                'reviewer': row['reviewer'],
+                'note': ('Manually entered and confirmed by the reviewer; no filing '
+                         'source is claimed and this is not extracted financial data.'),
+            }
+            continue
         filing_id = None
         note = row['source_note']
         if note:
@@ -431,7 +472,8 @@ def _verified_correction_evidence(session_id: str, workspace_id: str) -> dict:
             'page': page,
             'published_at': published_at,
             'value': row['new_value'],
-            'unit': statements.unit_for(row['metric']),
+            'unit': override_unit(row['metric']),
+            'source_type': 'FILING_CORRECTION',
             'evidence_level': ('CHUNK_LOCATED' if source_id else 'PAGE_LOCATED'),
             'human_confirmed': bool(row['reviewer']),
             'note': ('Resolved to a real text chunk containing the corrected value.'
@@ -629,18 +671,25 @@ def _verify_source_backed(session: dict, metric: str, fiscal_year: int, new_valu
     # Require the value to sit in the current-year consolidated column of a matching
     # row. A number that only appears in the comparative column, or anywhere else on
     # the page, does not verify: that is the mis-extraction this check must catch.
+    note_column = statements._has_note_column(page_text)
+    unit_info = statements.report_unit_info(filing_id, data_path)
+    unit_scale = (unit_info.get('scale', 1.0)
+                  if unit_info.get('status') == 'FOUND' else 1.0)
     for row, mode in statements._candidate_rows(page_text.splitlines()):
-        matched = statements._match(row, labels)
+        matched = statements._match(row, labels, skip_note_ref=note_column)
         if not matched:
             continue
-        if abs(matched[1][0] - float(new_value)) < 0.5:
+        expected_value, _ = statements._sign_normalize(metric, matched[1][0])
+        if statements.unit_for(metric) == statements.UNIT:
+            expected_value *= unit_scale
+        if abs(expected_value - float(new_value)) < 0.5:
             source_id = statements._source_for(filing_id, int(source_page), row,
                                                data_path, mode)
             return {'status': 'VERIFIED', 'verified': True,
                     'page': int(source_page), 'filing_id': filing_id,
                     'source_id': source_id,
                     'evidence_level': ('CHUNK_LOCATED' if source_id else 'PAGE_LOCATED'),
-                    'detail': (f'Value {matched[1][0]:,.0f} is the current-year column of '
+                    'detail': (f'Value {expected_value:,.0f} is the current-year column of '
                                f'{metric} on page {source_page}')}
     return {'status': 'PENDING_VERIFICATION', 'verified': False,
             'detail': (f'No {metric} row on page {source_page} reports {new_value:,.0f} in '
@@ -652,39 +701,99 @@ def add_override(session_id: str, workspace_id: str, payload: dict,
     reviewer = reviewer or (payload.get('reviewer') if payload else None) or 'unknown'
     session = get_session(session_id, workspace_id)
     kind = payload.get('kind')
-    if kind not in (OVERRIDE_SOURCE, OVERRIDE_ANALYST):
-        raise ValueError('kind must be SOURCE_BACKED or ANALYST_ASSUMPTION')
+    if kind not in (OVERRIDE_SOURCE, OVERRIDE_ANALYST, OVERRIDE_MANUAL):
+        raise ValueError('kind must be SOURCE_BACKED, ANALYST_ASSUMPTION or MANUAL_ENTRY')
     metric = payload.get('metric')
     allowed = set(statements.FIELDS) | set(MODEL_ASSUMPTION_KEYS)
+    if kind == OVERRIDE_MANUAL:
+        allowed |= {'shares_outstanding'}
     if not metric or metric not in allowed:
         raise ValueError('Unknown metric')
     if kind == OVERRIDE_ANALYST and metric not in MODEL_ASSUMPTION_KEYS:
         raise ValueError('An analyst assumption must target a model assumption key')
+    if kind == OVERRIDE_MANUAL and metric not in set(statements.FIELDS) | {
+            'shares_outstanding'}:
+        raise ValueError('A manual entry must target a historical statement field '
+                         'or shares_outstanding')
     reason = (payload.get('reason') or '').strip()
     if not reason:
         raise ValueError('A reason is required for every correction')
     new_value = payload.get('new_value')
-    if not isinstance(new_value, (int, float)):
+    if not isinstance(new_value, (int, float)) or isinstance(new_value, bool):
         raise ValueError('new_value must be numeric')
+    if not math.isfinite(float(new_value)):
+        raise ValueError('new_value must be finite')
     fiscal_year = payload.get('fiscal_year')
     original = None
+    source_page = payload.get('source_page')
+    source_note = payload.get('source_note')
+    reviewed_years = [int(year) for year in session['years']]
     if kind == OVERRIDE_SOURCE:
         if not fiscal_year:
             raise ValueError('fiscal_year is required for a source-backed correction')
         entry = statements.load_year(session['company'], int(fiscal_year),
-                                     session_data_path(session))
+                                     session_data_path(session),
+                                     session['as_of_date'])
         original = entry['values'].get(metric)
         # A field that was never extracted may still be supplied from a verified
         # source (its absence is exactly what a supplement is for). The source page
         # check below decides whether the value is admissible.
-        source_page = payload.get('source_page')
         if not source_page:
             raise ValueError('source_page is required for a source-backed correction')
+        if metric in statements.FIELDS and payload.get('unit'):
+            expected_unit = statements.unit_for(metric)
+            if str(payload.get('unit')) != expected_unit:
+                raise ValueError(f'unit must be {expected_unit} for {metric}')
         verification = _verify_source_backed(session, metric, int(fiscal_year), float(new_value),
                                              int(source_page), workspace_id,
-                                             payload.get('source_note'))
+                                             source_note)
         if verification['status'] in ('INVALID_CITATION', 'INVALID_PAGE'):
             raise ValueError(verification['detail'])
+    elif kind == OVERRIDE_MANUAL:
+        if payload.get('manual_confirmed') is not True:
+            raise ValueError('Manual historical data requires explicit manual confirmation')
+        if not str(reviewer).strip() or str(reviewer).strip() == 'unknown':
+            raise ValueError('A named reviewer is required for a manual entry')
+        if metric == 'shares_outstanding':
+            if fiscal_year is not None:
+                fiscal_year = int(fiscal_year)
+                if fiscal_year not in reviewed_years:
+                    raise ValueError('fiscal_year must be one of the reviewed years: '
+                                     + ', '.join(str(year) for year in reviewed_years))
+            else:
+                fiscal_year = None
+            original = statements.share_capital(session['company'],
+                                                session_data_path(session),
+                                                session['as_of_date']).get('shares')
+            if float(new_value) <= 0:
+                raise ValueError('shares_outstanding must be positive')
+            expected_unit = 'shares'
+        else:
+            if not fiscal_year:
+                raise ValueError('fiscal_year is required for a manual historical entry')
+            fiscal_year = int(fiscal_year)
+            if fiscal_year not in reviewed_years:
+                raise ValueError('fiscal_year must be one of the reviewed years: '
+                                 + ', '.join(str(year) for year in reviewed_years))
+            entry = statements.load_year(session['company'], fiscal_year,
+                                         session_data_path(session),
+                                         session['as_of_date'])
+            original = (entry.get('values') or {}).get(metric)
+            expected_unit = statements.unit_for(metric)
+        supplied_unit = payload.get('unit')
+        if supplied_unit and str(supplied_unit) != expected_unit:
+            raise ValueError(f'unit must be {expected_unit} for {metric}')
+        verification = {
+            'status': STATUS_MANUAL_CONFIRMED, 'manual_confirmed': True,
+            'human_confirmed': True, 'filing_verified': False,
+            'source_type': OVERRIDE_MANUAL, 'unit': expected_unit,
+            'period': (fiscal_year if fiscal_year is not None else session['as_of_date']),
+            'as_of_date': session['as_of_date'], 'reviewer': reviewer,
+            'detail': ('Manually entered and confirmed by the reviewer; no filing '
+                       'evidence is claimed and this is not extracted financial data.'),
+        }
+        # A manual entry must never be presented as a filing citation.
+        source_page = None
     else:
         verification = {'status': 'ANALYST_ASSUMPTION', 'verified': False,
                         'detail': 'No source claim; scenario use only'}
@@ -693,8 +802,8 @@ def add_override(session_id: str, workspace_id: str, payload: dict,
     with store.conn() as db:
         db.execute('''INSERT INTO financial_overrides VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)''',
                    (override_id, session_id, workspace_id, metric, fiscal_year, original,
-                    float(new_value), kind, reason, payload.get('source_note'),
-                    payload.get('source_page'), verification['status'],
+                    float(new_value), kind, reason, source_note,
+                    source_page, verification['status'],
                     verification.get('detail'), reviewer, _now()))
     _invalidate_decision(session_id, workspace_id, 'a correction was added after the decision')
     if kind == OVERRIDE_SOURCE and verification['verified']:
@@ -708,6 +817,16 @@ def add_override(session_id: str, workspace_id: str, payload: dict,
         _update(session_id, workspace_id, status=STATUS_CORRECTION)
         _event(session_id, workspace_id, 'CORRECTION_PENDING', STATUS_CORRECTION, reviewer,
                {'override_id': override_id, 'detail': verification.get('detail')})
+    elif kind == OVERRIDE_MANUAL:
+        _update(session_id, workspace_id, status=STATUS_AWAITING,
+                data_version=session['data_version'] + 1)
+        _rescreen(session_id, workspace_id)
+        _event(session_id, workspace_id, 'MANUAL_ENTRY_CONFIRMED', STATUS_AWAITING, reviewer,
+               {'override_id': override_id, 'metric': metric,
+                'fiscal_year': fiscal_year, 'new_value': float(new_value),
+                'unit': verification['unit'], 'source_type': OVERRIDE_MANUAL,
+                'manual_confirmed': True,
+                'detail': verification.get('detail')})
     else:
         _update(session_id, workspace_id, status=STATUS_AWAITING,
                 data_version=session['data_version'] + 1)
@@ -853,18 +972,52 @@ def session_model_basis(session: dict, extra_assumptions: dict | None = None, *,
                          'reviewed again')
     corrections: dict[str, dict[int, float]] = {}
     analyst: dict[str, dict[int, float]] = {}
+    manual_shares = None
     for override in session['overrides']:
         if override['kind'] == OVERRIDE_SOURCE:
             if override['status'] != 'VERIFIED':
                 raise ValueError('A source-backed correction is still unverified')
             corrections.setdefault(override['metric'], {})[int(override['fiscal_year'])] = \
                 float(override['new_value'])
-        elif override['metric'] in MODEL_ASSUMPTION_KEYS and override['fiscal_year']:
+        elif override['kind'] == OVERRIDE_MANUAL:
+            if override['status'] != STATUS_MANUAL_CONFIRMED:
+                raise ValueError('A manual entry is not confirmed')
+            if override['metric'] == 'shares_outstanding':
+                manual_shares = override
+            elif override['metric'] in statements.FIELDS and override['fiscal_year']:
+                corrections.setdefault(override['metric'], {})[
+                    int(override['fiscal_year'])] = float(override['new_value'])
+            else:
+                raise ValueError('A manual entry targets an unsupported field')
+        elif (override['kind'] == OVERRIDE_ANALYST
+              and override['status'] == 'ANALYST_ASSUMPTION'
+              and override['metric'] in MODEL_ASSUMPTION_KEYS
+              and override['fiscal_year']):
             analyst.setdefault(override['metric'], {})[int(override['fiscal_year'])] = \
                 float(override['new_value'])
     merged_assumptions = json.loads(json.dumps(extra_assumptions or {}))
     for key, series in analyst.items():
         merged_assumptions.setdefault(key, {}).update(series)
+    # A reviewed manual share count is a frozen valuation input; it is not a
+    # forecast assumption and the AI layer can never replace it.
+    if manual_shares is not None:
+        merged_assumptions['shares_outstanding'] = float(manual_shares['new_value'])
+        merged_assumptions['shares_outstanding_source'] = {
+            'shares': float(manual_shares['new_value']),
+            'filing_id': None,
+            'published_at': None,
+            'page': None,
+            'source_id': None,
+            'source_type': OVERRIDE_MANUAL,
+            'human_confirmed': True,
+            'manual_confirmed': True,
+            'unit': 'shares',
+            'reviewer': manual_shares['reviewer'],
+            'fiscal_year': manual_shares['fiscal_year'],
+            'as_of_date': session['as_of_date'],
+            'reason': ('manually entered and confirmed by the reviewer; no filing '
+                       'source is claimed'),
+        }
     snapshot = session.get('snapshot') or {}
     return {
         'data_path': session_data_path(session),
@@ -900,7 +1053,53 @@ def generate_model(session_id: str, workspace_id: str,
     analyst = basis['analyst_assumptions']
     payload = model.run(session['company'], basis['data_path'],
                         assumptions=basis['assumptions'],
-                        overrides=basis['corrections'], as_of=basis['as_of'])
+                        overrides=basis['corrections'], as_of=basis['as_of'],
+                        history_years=session['years'])
+    overrides = [dict(row) if not isinstance(row, dict) else row
+                 for row in (session.get('overrides') or [])]
+    manual_overrides = [item for item in overrides
+                        if item.get('kind') == OVERRIDE_MANUAL
+                        and item.get('status') == STATUS_MANUAL_CONFIRMED]
+    manual_statement = {(int(item['fiscal_year']), item['metric']): item
+                        for item in manual_overrides
+                        if item.get('metric') in statements.FIELDS
+                        and item.get('fiscal_year') is not None}
+    statements_by_year = (payload.get('historical') or {}).get('statements') or {}
+    for (year, metric), override in manual_statement.items():
+        entry = statements_by_year.get(year) or statements_by_year.get(str(year))
+        if not entry:
+            continue
+        value = float(override['new_value'])
+        entry.setdefault('values', {})[metric] = value
+        entry.setdefault('fields', {})[metric] = {
+            **(entry.get('fields', {}).get(metric) or {}),
+            'source_id': None, 'page': None, 'published_at': None, 'filing_id': None,
+            'source_type': OVERRIDE_MANUAL, 'human_confirmed': True,
+            'unit': override_unit(metric), 'reviewer': override.get('reviewer'),
+            'reason': override.get('reason'), 'row': 'manually entered and confirmed',
+            'match_mode': OVERRIDE_MANUAL,
+        }
+        override_row = entry.setdefault('overrides', {}).setdefault(metric, {
+            'original': override.get('original_value'), 'applied': value,
+            'unit': override_unit(metric)})
+        override_row.update({
+            'source_type': OVERRIDE_MANUAL, 'human_confirmed': True,
+            'reviewer': override.get('reviewer'), 'reason': override.get('reason'),
+            'source_page': None, 'source_note': override.get('source_note'),
+        })
+        entry.setdefault('value_status', {})[metric] = 'MANUAL_ENTERED'
+    manual_lookup = {(int(item['fiscal_year']), item['metric']): item
+                     for item in manual_overrides
+                     if item.get('fiscal_year') is not None}
+    for item in payload.get('review_overrides') or []:
+        override = manual_lookup.get((int(item.get('fiscal_year')), item.get('field')))
+        if override:
+            item.update({
+                'source_type': OVERRIDE_MANUAL, 'human_confirmed': True,
+                'reviewer': override.get('reviewer'),
+                'reason': override.get('reason'),
+                'source_page': None, 'source_note': override.get('source_note'),
+            })
     payload['review'] = {
         'session_id': session_id,
         'workspace_id': workspace_id,
@@ -913,14 +1112,20 @@ def generate_model(session_id: str, workspace_id: str,
                          'metric': o['metric'], 'fiscal_year': o['fiscal_year'],
                          'original_value': o['original_value'], 'new_value': o['new_value'],
                          'kind': o['kind'], 'status': o['status'], 'reason': o['reason'],
-                         'unit': statements.unit_for(o['metric']),
+                         'unit': override_unit(o['metric']),
                          'source_page': o.get('source_page'),
                          'source_note': o.get('source_note'),
                          'verification': o.get('verification'),
                          'reviewer': o.get('reviewer'),
                          'created_at': o.get('created_at')}
-                        for o in (dict(row) if not isinstance(row, dict) else row
-                                  for row in (session.get('overrides') or []))],
+                        for o in overrides],
+        'manual_entries': [{'override_id': o.get('override_id'),
+                            'metric': o['metric'], 'fiscal_year': o['fiscal_year'],
+                            'value': o['new_value'], 'unit': override_unit(o['metric']),
+                            'source_type': OVERRIDE_MANUAL, 'human_confirmed': True,
+                            'reviewer': o.get('reviewer'), 'reason': o.get('reason'),
+                            'verification': o.get('verification')}
+                           for o in manual_overrides],
         'analyst_assumptions': analyst,
         'as_of_date': session['as_of_date'],
         'model_version': f"review-{session['data_version']}",
@@ -965,7 +1170,10 @@ def report_markdown(session: dict, payload: dict | None = None) -> str:
         raise ValueError('No generated model to report')
     review = payload.get('review') or {}
     bn = lambda value: 'n/a' if value is None else f'{value / 1e6:,.1f}'
-    lines = [f"# 美的集团 000333 — Financial Investigation Review", '',
+    company = payload.get('company') or session.get('company') or ''
+    company_name = payload.get('company_name') or modes.company_name(company)
+    heading = company if company_name == company else f'{company_name} {company}'.strip()
+    lines = [f"# {heading} — Financial Investigation Review", '',
              f"Session {review.get('session_id')} · data version {review.get('data_version')} "
              f"· reviewer {review.get('reviewer')}", '']
     lines += ['## 1. Executive Summary',
@@ -1011,8 +1219,14 @@ def report_markdown(session: dict, payload: dict | None = None) -> str:
                 'capex_ratio', 'wacc', 'terminal_growth'):
         value = payload['assumptions'].get(key)
         lines.append(f"- {key}: {value}")
-    lines += ['', '## 8. Three-Statement Forecast', '| Item | 2026 | 2027 | 2028 |',
-              '|---|---:|---:|---:|']
+    forecast_years = [int(year) for year in (payload.get('forecast_years') or [])]
+    if not forecast_years:
+        forecast_years = [int(year.get('year')) for year in
+                          ((payload.get('scenarios') or {}).get('base') or {}).get('years') or []
+                          if year.get('year') is not None]
+    lines += ['', '## 8. Three-Statement Forecast',
+              '| Item | ' + ' | '.join(str(year) for year in forecast_years) + ' |',
+              '|---|' + '---:|' * len(forecast_years)]
     for label, section, key in (('Revenue', 'income_statement', 'revenue'),
                                 ('Net profit', 'income_statement', 'net_profit'),
                                 ('CFO', 'cash_flow', 'cfo'),
@@ -1021,12 +1235,32 @@ def report_markdown(session: dict, payload: dict | None = None) -> str:
                                 ('Equity', 'balance_sheet', 'equity')):
         cells = [bn(year[section][key]) for year in payload['scenarios']['base']['years']]
         lines.append(f'| {label} | ' + ' | '.join(cells) + ' |')
-    lines += ['', '## 9. DCF Valuation',
-              '| Scenario | EV (CNY bn) | Equity (CNY bn) | Per share (CNY) |',
-              '|---|---:|---:|---:|']
-    for name, valuation in payload['scenario_valuations'].items():
-        lines.append(f"| {name.title()} | {bn(valuation['enterprise_value'])} | "
-                     f"{bn(valuation['equity_value'])} | {valuation['value_per_share_cny']} |")
+    lines += ['', '## 9. DCF Valuation']
+    if (payload.get('valuation') or {}).get('error'):
+        valuation = payload['valuation']
+        terminal = valuation.get('terminal_fcff')
+        terminal_text = 'n/a' if terminal is None else f'{terminal:,.0f} CNY thousand'
+        lines.append(f"- DCF unavailable: {valuation['error']} "
+                     f"(terminal FCFF {terminal_text})")
+        for name, scenario in (payload.get('scenario_valuations') or {}).items():
+            if scenario.get('error'):
+                scenario_terminal = scenario.get('terminal_fcff')
+                scenario_text = ('n/a' if scenario_terminal is None
+                                 else f'{scenario_terminal:,.0f} CNY thousand')
+                lines.append(f"- {name.title()}: unavailable — {scenario['error']} "
+                             f"(terminal FCFF {scenario_text})")
+            else:
+                lines.append(f"- {name.title()}: EV {bn(scenario.get('enterprise_value'))} "
+                             f"CNY bn, equity {bn(scenario.get('equity_value'))} CNY bn, "
+                             f"per share {scenario.get('value_per_share_cny')} CNY")
+        lines.append('- The three-statement forecast remains available; no positive '
+                     'DCF value is fabricated when terminal FCFF is non-positive.')
+    else:
+        lines += ['| Scenario | EV (CNY bn) | Equity (CNY bn) | Per share (CNY) |',
+                  '|---|---:|---:|---:|']
+        for name, valuation in (payload.get('scenario_valuations') or {}).items():
+            lines.append(f"| {name.title()} | {bn(valuation['enterprise_value'])} | "
+                         f"{bn(valuation['equity_value'])} | {valuation['value_per_share_cny']} |")
     lines += ['', '## 10. Sensitivity Analysis']
     grid = payload['sensitivity']
     lines.append('| WACC \\ g | ' + ' | '.join(f'{g:.1%}' for g in grid['growth_axis']) + ' |')

@@ -245,12 +245,12 @@ class ToolRegistry:
                                   args.get('threshold', .2), p)
         if name == 'compare_disclosures':
             y = args['financial_year']
-            if type(y) is not int or not 2022 <= y <= 2025:
+            if type(y) is not int or not 1900 <= y <= 2100:
                 raise ValueError('Invalid financial_year')
             return finance.compare_versions(c.company, args['metric'], y, c.as_of_date, p)
         if name == 'investigate_restatement':
             y = args['financial_year']
-            if type(y) is not int or not 2022 <= y <= 2025:
+            if type(y) is not int or not 1900 <= y <= 2100:
                 raise ValueError('Invalid financial_year')
             return reconciliation.investigate_restatement(
                 c.company, args['metric'], y, c.as_of_date, p)

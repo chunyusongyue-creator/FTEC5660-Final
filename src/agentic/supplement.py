@@ -234,14 +234,21 @@ def _verify_in_filing(filing_id: str, data_path: str, metric: str, value: float,
         return {'status': 'PENDING_VERIFICATION', 'verified': False,
                 'detail': 'Cited page is not part of this filing'}
     labels = statements.FIELDS.get(metric, (None, ()))[1]
+    unit_info = statements.report_unit_info(filing_id, str(Path(data_path).resolve()))
+    unit_scale = (unit_info.get('scale', 1.0)
+                  if unit_info.get('status') == 'FOUND' else 1.0)
+    note_column = statements._has_note_column(text)
     for row, _mode in statements._candidate_rows(text.splitlines()):
-        matched = statements._match(row, labels)
+        matched = statements._match(row, labels, skip_note_ref=note_column)
         if not matched:
             continue
-        if abs(matched[1][0] - float(value)) < 0.5:
+        expected, _flipped = statements._sign_normalize(metric, matched[1][0])
+        if statements.unit_for(metric) == statements.UNIT:
+            expected *= unit_scale
+        if abs(expected - float(value)) < 0.5:
             return {'status': 'VERIFIED', 'verified': True, 'page': int(page),
                     'detail': ('Value %s is the current-year column of %s on page %s of '
-                               'the supplement' % ('{:,}'.format(matched[1][0]), metric, page))}
+                               'the supplement' % ('{:,}'.format(expected), metric, page))}
     return {'status': 'PENDING_VERIFICATION', 'verified': False,
             'detail': 'No %s row on page %s reports %s' % (metric, page, '{:,}'.format(value))}
 
@@ -301,31 +308,62 @@ def ingest_supplement_fields(session_id: str, workspace_id: str, filing_id: str,
             'extracted_total': len(extracted)}
 
 
+def _sync_completeness_status(session_id: str, workspace_id: str, assessed: dict,
+                              reviewer: str | None = None, reason: str = '') -> None:
+    """Resume only when every required field is complete; otherwise stay paused."""
+    states = (STATUS_AWAITING_SUPPLEMENT, STATUS_DATA_READY,
+              review.STATUS_CORRECTION, review.STATUS_SCREENED, review.STATUS_AWAITING)
+    if assessed['status'] == completeness.STATUS_COMPLETE:
+        _guarded_update(session_id, workspace_id, states,
+                        status=review.STATUS_AWAITING, stage='AWAITING_FINANCIAL_REVIEW')
+        review._event(session_id, workspace_id, 'RESUMED', review.STATUS_AWAITING,
+                      reviewer or 'system', {'reason': reason or 'required data complete'})
+    else:
+        _guarded_update(session_id, workspace_id, states,
+                        status=STATUS_AWAITING_SUPPLEMENT,
+                        stage='AWAITING_DOCUMENT_SUPPLEMENT')
+
+
 def manual_entry(session_id: str, workspace_id: str, payload: dict,
                  reviewer: str | None = None) -> dict:
-    """Source-backed entry (can unblock) versus unsupported value (cannot)."""
+    """Confirmed manual historical data, source-backed correction, or scenario input.
+
+    A historical field that cannot be extracted may be supplied manually once the
+    reviewer explicitly confirms it. It is stored as MANUAL_ENTRY with its own
+    provenance and never becomes a filing disclosure or an Agent-verified value.
+    Future forecast assumptions remain ANALYST_ASSUMPTION and never touch history.
+    """
     init()
     session = review.get_session(session_id, workspace_id)
     if session['status'] == STATUS_STOPPED:
         raise ValueError('This review was stopped')
     reviewer = reviewer or payload.get('reviewer') or 'analyst'
-    supported = bool(payload.get('source_page')) and bool(payload.get('source_note'))
-    if supported:
-        updated = review.add_override(session_id, workspace_id,
-                                      {**payload, 'kind': review.OVERRIDE_SOURCE}, reviewer)
-        result = refresh_completeness(session_id, workspace_id)
-        if result['status'] == completeness.STATUS_COMPLETE:
-            _guarded_update(session_id, workspace_id,
-                            (STATUS_AWAITING_SUPPLEMENT, STATUS_DATA_READY,
-                             review.STATUS_CORRECTION),
-                            status=review.STATUS_AWAITING, stage='AWAITING_FINANCIAL_REVIEW')
-            review._event(session_id, workspace_id, 'RESUMED', review.STATUS_AWAITING,
-                          reviewer, {'reason': 'source-backed manual entry completed the data'})
-        return review.get_session(session_id, workspace_id)
     metric = payload.get('metric')
+    if not metric:
+        raise ValueError('metric is required')
     if metric in review.MODEL_ASSUMPTION_KEYS:
+        # Future forecast assumptions are always a separate provenance class.
         return review.add_override(session_id, workspace_id,
                                    {**payload, 'kind': review.OVERRIDE_ANALYST}, reviewer)
+    if metric not in set(statements.FIELDS) | {'shares_outstanding'}:
+        raise ValueError('Unknown metric')
+    if payload.get('manual_confirmed') is True:
+        review.add_override(session_id, workspace_id,
+                            {**payload, 'kind': review.OVERRIDE_MANUAL,
+                             'manual_confirmed': True}, reviewer)
+        result = refresh_completeness(session_id, workspace_id)
+        _sync_completeness_status(session_id, workspace_id, result, reviewer,
+                                  'confirmed manual entry')
+        return review.get_session(session_id, workspace_id)
+    supported = bool(payload.get('source_page')) and bool(payload.get('source_note'))
+    if supported:
+        review.add_override(session_id, workspace_id,
+                            {**payload, 'kind': review.OVERRIDE_SOURCE}, reviewer)
+        result = refresh_completeness(session_id, workspace_id)
+        _sync_completeness_status(session_id, workspace_id, result, reviewer,
+                                  'source-backed manual entry')
+        return review.get_session(session_id, workspace_id)
+    # Unconfirmed historical values remain a candidate and cannot unblock.
     with store.conn() as db:
         db.execute('''INSERT INTO financial_overrides VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)''',
                    (_new_id('ov'), session_id, workspace_id, metric,
@@ -445,7 +483,7 @@ def model_quality(session: dict) -> dict:
                                 if o.get('status') == 'UNVERIFIED_CANDIDATE')
     pending = sum(1 for o in session.get('overrides') or []
                   if o.get('status') not in ('VERIFIED', 'ANALYST_ASSUMPTION',
-                                             'UNVERIFIED_CANDIDATE'))
+                                             'MANUAL_CONFIRMED', 'UNVERIFIED_CANDIDATE'))
     evidence_dimension = {
         'dimension': 'EVIDENCE_VERIFICATION',
         # Unresolved unsourced findings are an attention state, never a clean pass.
@@ -457,9 +495,12 @@ def model_quality(session: dict) -> dict:
                                 if i.get('confidence') == 'UNSOURCED'),
         'verified_corrections': sum(1 for o in session.get('overrides') or []
                                     if o.get('status') == 'VERIFIED'),
+        'manual_entries': sum(1 for o in session.get('overrides') or []
+                              if o.get('kind') == review.OVERRIDE_MANUAL
+                              and o.get('status') == review.STATUS_MANUAL_CONFIRMED),
         'pending_corrections': sum(1 for o in session.get('overrides') or []
                                    if o.get('status') not in ('VERIFIED', 'ANALYST_ASSUMPTION',
-                                                              'UNVERIFIED_CANDIDATE')),
+                                                              'MANUAL_CONFIRMED', 'UNVERIFIED_CANDIDATE')),
         'analyst_assumptions': sum(1 for o in session.get('overrides') or []
                                    if o.get('kind') == review.OVERRIDE_ANALYST),
         'unverified_candidates': sum(1 for o in session.get('overrides') or []
@@ -525,7 +566,10 @@ def valuation_impact(session: dict, assumptions: dict | None = None,
         raise ValueError('Valuation impact is unavailable while data is incomplete')
     corrections = {o['metric']: {int(o['fiscal_year']): float(o['new_value'])}
                    for o in session['overrides']
-                   if o['kind'] == review.OVERRIDE_SOURCE and o['status'] == 'VERIFIED'}
+                   if ((o['kind'] == review.OVERRIDE_SOURCE and o['status'] == 'VERIFIED')
+                       or (o['kind'] == review.OVERRIDE_MANUAL
+                           and o['status'] == review.STATUS_MANUAL_CONFIRMED
+                           and o['metric'] in statements.FIELDS))}
     # Deep-merge by metric -> year: editing 2026 and 2027 for the same metric must
     # keep both years, not just the last one written.
     baseline_assumptions: dict[str, dict[int, float]] = {}
@@ -534,6 +578,23 @@ def valuation_impact(session: dict, assumptions: dict | None = None,
             continue
         baseline_assumptions.setdefault(override['metric'], {})[
             int(override['fiscal_year'])] = float(override['new_value'])
+    manual_shares = next((
+        override for override in session['overrides']
+        if override['kind'] == review.OVERRIDE_MANUAL
+        and override['status'] == review.STATUS_MANUAL_CONFIRMED
+        and override['metric'] == 'shares_outstanding'), None)
+    if manual_shares:
+        baseline_assumptions['shares_outstanding'] = float(manual_shares['new_value'])
+        baseline_assumptions['shares_outstanding_source'] = {
+            'shares': float(manual_shares['new_value']), 'filing_id': None,
+            'published_at': None, 'page': None, 'source_id': None,
+            'source_type': review.OVERRIDE_MANUAL, 'human_confirmed': True,
+            'manual_confirmed': True, 'unit': 'shares',
+            'reviewer': manual_shares['reviewer'],
+            'fiscal_year': manual_shares['fiscal_year'],
+            'as_of_date': session['as_of_date'],
+            'reason': 'manually entered and confirmed by the reviewer; no filing source is claimed',
+        }
     data_path = review.session_data_path(session)
     baseline = model.run(session['company'], data_path,
                          assumptions=baseline_assumptions or None,

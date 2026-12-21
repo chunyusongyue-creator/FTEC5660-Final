@@ -5,10 +5,15 @@ from collections import Counter
 from datetime import date
 from pathlib import Path
 from .store import DATA_DB
+from src.finance import modes, statements
 
-COMPANIES={'000333':'美的集团 Midea','000651':'格力电器 Gree','002594':'比亚迪 BYD'}
+COMPANIES=modes.BUILTIN_COMPANIES
 METRICS=['revenue','operating_cash_flow','accounts_receivable','inventory','cost_of_sales','net_profit','total_assets']
 LABELS={'revenue':'营业收入','operating_cash_flow':'经营活动现金流量净额','accounts_receivable':'应收账款','inventory':'存货','cost_of_sales':'营业成本','net_profit':'净利润','total_assets':'资产总计'}
+#: The seven legacy fact metrics exist in the full statement extractor under these names.
+_STATEMENT_FIELDS={'revenue':'revenue','operating_cash_flow':'cfo',
+    'accounts_receivable':'accounts_receivable','inventory':'inventory',
+    'cost_of_sales':'cogs','net_profit':'net_profit','total_assets':'total_assets'}
 RULES={'revenue_cashflow':'营业收入与经营现金流增长背离','receivables_revenue':'应收账款增长超过营收','inventory_revenue':'存货增长超过营收'}
 
 def dbconn(path=DATA_DB):
@@ -20,7 +25,8 @@ def dbconn(path=DATA_DB):
     return db
 
 def check_date(d):return date.fromisoformat(d).isoformat()
-def company_name(company):return COMPANIES.get(company,company)
+def company_name(company):return modes.company_name(company)
+def normalize_company(company):return modes.normalize_company(company)
 
 def visible_filings(company,as_of,year=None,kind=None,path=DATA_DB):
     check_date(as_of)
@@ -29,9 +35,98 @@ def visible_filings(company,as_of,year=None,kind=None,path=DATA_DB):
          WHERE company=? AND published_at<=? AND (? IS NULL OR year=?) AND (? IS NULL OR kind=?)
          ORDER BY published_at DESC,id DESC''',(company,as_of,year,year,kind,kind))]
 
+def _statement_facts_for_year(company,year,as_of,path):
+    """Read-only fallback view over the same statement extractor used by review/model.
+
+    This is not a second authoritative store: it only fills the legacy seven-metric
+    read interface when an uploaded filing has chunks but no old ``facts`` rows. Values
+    use the legacy facts unit contract (raw in CNY thousand, value in CNY) and keep
+    the statement extractor's filing, page and source ids.
+    """
+    entry=statements.load_year(company,int(year),path,as_of=as_of)
+    filing=entry.get('filing') or {}
+    if not filing.get('filing_id'):return {},None
+    normalized={'id':filing.get('filing_id'),'company':company,'year':int(year),
+        'kind':filing.get('kind') or 'annual','published_at':filing.get('published_at'),
+        'sha256':filing.get('sha256')}
+    facts={}
+    for metric,field in _STATEMENT_FIELDS.items():
+        value=entry['values'].get(field)
+        if value is None:continue
+        meta=(entry.get('fields') or {}).get(field) or {}
+        facts[(int(year),metric)]={
+            'id':None,'filing_id':filing.get('filing_id'),'metric':metric,
+            'year':int(year),'scope':'consolidated','raw_value':float(value),
+            'unit':'CNY_thousand','value':float(value)*1000.0,
+            'page':meta.get('page'),'published_at':meta.get('published_at') or filing.get('published_at'),
+            'source_id':meta.get('source_id'),'report_year':int(year)}
+        if meta.get('reported_unit'):
+            facts[(int(year),metric)]['reported_unit']=meta['reported_unit']
+        if meta.get('reported_value') is not None:
+            facts[(int(year),metric)]['reported_value']=meta['reported_value']
+        if meta.get('unit_scale_to_cny_thousand') is not None:
+            facts[(int(year),metric)]['unit_scale_to_cny_thousand']=meta['unit_scale_to_cny_thousand']
+        # Keep the comparative column from the same filing as a prior-year
+        # fact. It is a real disclosed figure from this filing, not a mix with
+        # the prior year's own annual report.
+        prior=meta.get('prior_value')
+        if prior is not None and meta.get('source_id'):
+            facts[(int(year)-1,metric)]={
+                'id':None,'filing_id':filing.get('filing_id'),'metric':metric,
+                'year':int(year)-1,'scope':'consolidated','raw_value':float(prior),
+                'unit':'CNY_thousand','value':float(prior)*1000.0,
+                'page':meta.get('page'),
+                'published_at':meta.get('published_at') or filing.get('published_at'),
+                'source_id':meta.get('source_id'),'report_year':int(year)}
+    return facts,normalized
+
+LEGACY_UNIT_TO_CNY_THOUSAND = {
+    'CNY': 0.001,
+    'CNY_yuan': 0.001,
+    'CNY_thousand': 1.0,
+    'CNY_ten_thousand': 10.0,
+    'CNY_million': 1000.0,
+    'CNY_hundred_million': 100000.0,
+}
+
+
+def _normalise_legacy_fact_units(rows, path):
+    """Standardise legacy facts rows to CNY-thousand while keeping CNY values.
+
+    The legacy contract stores ``raw_value`` in the row's unit (for example CNY
+    for Gree) and ``value`` in CNY. Some rows say CNY_thousand while others say
+    CNY. Normalise raw_value to CNY-thousand, preserve the original value/unit,
+    and leave the CNY ``value`` unchanged. The database is never modified.
+    """
+    for row in rows:
+        original_unit = row.get('unit')
+        if original_unit in LEGACY_UNIT_TO_CNY_THOUSAND:
+            scale = LEGACY_UNIT_TO_CNY_THOUSAND[original_unit]
+        else:
+            info = statements.report_unit_info(row.get('filing_id'), str(path)) \
+                if row.get('filing_id') else {}
+            if info.get('status') == 'FOUND':
+                original_unit = info.get('unit')
+                scale = float(info.get('scale', 1.0))
+            else:
+                row['unit_status'] = info.get('status') or 'UNKNOWN'
+                continue
+        if original_unit == 'CNY_thousand':
+            continue
+        row['reported_value'] = row.get('raw_value')
+        row['reported_unit'] = original_unit
+        row['unit_scale_to_cny_thousand'] = scale
+        if row.get('raw_value') is not None:
+            row['raw_value'] = float(row['raw_value']) * scale
+        row['unit'] = 'CNY_thousand'
+    return rows
+
+
 def period_facts(company,report_year,as_of,path=DATA_DB):
     """Use ONE original annual report's current and comparative figures, consistent reporting scope.
     An explicit later correction for the same report year overrides the annual filing only if it has facts.
+    When an uploaded company has no old facts rows for a year, the same statement
+    extractor used by the review pipeline supplies a read-only compatibility view.
     """
     filings=visible_filings(company,as_of,year=report_year,path=path)
     # An uploaded correction PDF may be indexed with zero or just one manually attested
@@ -50,21 +145,52 @@ def period_facts(company,report_year,as_of,path=DATA_DB):
               WHERE a.filing_id=? AND a.scope='consolidated' AND a.year IN (?,?)
               ORDER BY a.year DESC,a.metric''',
               (candidate['id'],report_year,report_year-1))]
+            _normalise_legacy_fact_units(selected, path)
             present={(r['year'],r['metric']) for r in selected}
             current=sum((report_year,m) in present for m in METRICS)
             comparative=sum((report_year-1,m) in present for m in METRICS)
-            # A year-on-year full statement requires both sides. Equal completeness
-            # favors later corrected disclosures, but not a text-only correction.
-            options.append(((current+comparative,current,comparative,candidate['published_at']),candidate,selected))
-    if not options:return {'filing':None,'facts':{},'missing':METRICS}
-    _,f,rows=max(options,key=lambda x:x[0])
-    if not rows:return {'filing':None,'facts':{},'missing':METRICS}
-    facts={}
-    for r in rows:
-        key=(r['year'],r['metric'])
-        if key in facts:raise ValueError(f'Ambiguous fact: {key}')
-        facts[key]=r
-    return {'filing':f,'facts':facts,'missing':[m for m in METRICS if (report_year,m) not in facts]}
+            # Prefer the newest filing with at least the same current-year
+            # coverage. A text-only/partial correction loses to a complete older
+            # statement; a newer full annual statement beats old facts even when
+            # the legacy facts table has no rows for it.
+            options.append(((current,candidate['published_at'],comparative,
+                             current+comparative),candidate,selected))
+    # The statement extractor is the authoritative reader for uploaded filings.
+    # Add it as a candidate version so a newer annual report with chunks but no
+    # legacy facts rows can supersede stale facts for the same fiscal year.
+    statement_facts,statement_filing=_statement_facts_for_year(
+        company,int(report_year),as_of,path)
+    if statement_filing and statement_facts:
+        present={(int(r['year']),r['metric']) for r in statement_facts.values()}
+        current=sum((int(report_year),m) in present for m in METRICS)
+        comparative=sum((int(report_year)-1,m) in present for m in METRICS)
+        if current:
+            options.append(((current,statement_filing.get('published_at'),
+                             comparative,current+comparative),
+                            statement_filing,list(statement_facts.values())))
+    facts={};f=None
+    if options:
+        _,f,rows=max(options,key=lambda x:x[0])
+        for r in rows:
+            key=(r['year'],r['metric'])
+            if key in facts:raise ValueError(f'Ambiguous fact: {key}')
+            facts[key]=r
+    # Fill missing metrics only when the year has no facts yet, or when the existing
+    # facts for that year come from the same annual filing. Never mix disclosure
+    # versions and never replace an existing correction/facts choice.
+    for year in (int(report_year)-1,int(report_year)):
+        present={metric for (fy,metric) in facts if fy==year}
+        if all(metric in present for metric in METRICS):continue
+        found,filing=_statement_facts_for_year(company,year,as_of,path)
+        if not found:continue
+        if present:
+            existing={facts[(year,metric)].get('filing_id') for metric in present}
+            if existing!={filing.get('id')}:continue
+        for key,row in found.items():
+            facts.setdefault(key,row)
+        if f is None and int(year)==int(report_year):f=filing
+    return {'filing':f,'facts':facts,
+        'missing':[m for m in METRICS if (int(report_year),m) not in facts]}
 
 def safe_growth(a,b):
     if a is None or b is None or a<=0:return None
@@ -75,11 +201,15 @@ def round_num(x):
 
 def _fact_summary(r):
     if r is None:return None
-    return {k:r.get(k) for k in ('id','filing_id','source_id','metric','year','scope','raw_value','unit','value','page','published_at','report_year')}
+    summary={k:r.get(k) for k in ('id','filing_id','source_id','metric','year','scope','raw_value','unit','value','page','published_at','report_year')}
+    for key in ('reported_value','reported_unit','unit_scale_to_cny_thousand','unit_status'):
+        if key in r:
+            summary[key]=r.get(key)
+    return summary
 
 def screen(company,year,as_of,threshold=.2,path=DATA_DB):
-    if company not in COMPANIES:raise ValueError('Unsupported company')
-    if not 2023<=int(year)<=2025:raise ValueError('Year must be 2023–2025 in current benchmark')
+    company=normalize_company(company)
+    if not 1900<=int(year)<=2100:raise ValueError('Year is outside the supported range')
     if not 0<=float(threshold)<=1:raise ValueError('threshold must be 0–1')
     p=period_facts(company,year,as_of,path)
     def rec(metric,y):return p['facts'].get((y,metric))
@@ -116,10 +246,19 @@ def fact_series(company,metric,as_of,path=DATA_DB):
     check_date(as_of)
     if metric not in METRICS:raise ValueError('Unsupported metric')
     with dbconn(path) as db:
-        return [dict(r) for r in db.execute('''SELECT a.*,c.page,f.published_at,f.year as report_year
+        rows=[dict(r) for r in db.execute('''SELECT a.*,c.page,f.published_at,f.year as report_year
          FROM facts a JOIN chunks c ON c.source_id=a.source_id JOIN filings f ON f.id=a.filing_id
          WHERE f.company=? AND a.metric=? AND a.scope='consolidated' AND f.published_at<=?
          ORDER BY a.year,f.published_at''',(company,metric,as_of))]
+    _normalise_legacy_fact_units(rows, path)
+    present={int(row['year']) for row in rows}
+    for year in statements.visible_annual_years(company,path,as_of):
+        if year in present:continue
+        found,_=_statement_facts_for_year(company,year,as_of,path)
+        row=found.get((year,metric))
+        if row:rows.append(row)
+    rows.sort(key=lambda row:(int(row['year']),str(row.get('published_at') or '')))
+    return rows
 
 def source_evidence(source_id,company,as_of,path=DATA_DB):
     if not isinstance(source_id,str) or len(source_id)>200:return None

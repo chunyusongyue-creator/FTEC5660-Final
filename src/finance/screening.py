@@ -35,7 +35,7 @@ from pathlib import Path
 
 from src.agentic import finance as legacy_finance
 
-from . import model, statements
+from . import model, modes, statements
 
 ANNUAL_KIND = 'annual'
 DEFAULT_YEARS = (2023, 2024, 2025)
@@ -106,6 +106,14 @@ def data_review(company: str, db_path, years=DEFAULT_YEARS,
             warning = None
             if value is None:
                 warning = 'MISSING_VALUE'
+            elif meta and meta.get('match_mode') == 'component_sum':
+                warning = 'DERIVED_COMPONENT_SUM'
+            elif meta and meta.get('unit_scaled') and meta.get('sign_normalized'):
+                warning = 'UNIT_CONVERTED_SIGN_NORMALIZED'
+            elif meta and meta.get('unit_scaled'):
+                warning = 'UNIT_CONVERTED'
+            elif meta and meta.get('sign_normalized'):
+                warning = 'SIGN_NORMALIZED'
             elif meta and meta.get('alternatives'):
                 warning = 'ALTERNATIVE_VALUES_ON_OTHER_TABLES'
             elif meta and meta.get('prior_value') is None:
@@ -503,12 +511,21 @@ def model_issues(payload: dict, company: str) -> list[dict]:
 def screen(company: str, db_path, as_of_date: str | None = None,
            years=DEFAULT_YEARS, overrides: dict | None = None) -> dict:
     """Run every check. ``overrides`` are the reviewed corrections to apply."""
+    company = modes.normalize_company(company)
     as_of = as_of_date or datetime.date.today().isoformat()
     review = data_review(company, db_path, years, as_of)
     history = statements.load_history(company, years, db_path, as_of)
     applied = model._apply_overrides(history, overrides)
     review['overrides'] = applied
-    payload = model.run(company, db_path, overrides=overrides)
+    model_error = None
+    try:
+        payload = model.run(company, db_path, overrides=overrides, as_of=as_of,
+                            history_years=years, mode='uploaded')
+    except ValueError as exc:
+        # Incomplete extracted data must pause the review, not crash session
+        # creation. Completeness reports the missing fields and blocks modelling.
+        payload = {}
+        model_error = str(exc)
 
     issues: list[dict] = []
     issues += growth_issues(company, as_of, db_path, years)
@@ -541,6 +558,7 @@ def screen(company: str, db_path, as_of_date: str | None = None,
         'reconciliation': reconciliation_results,
         'model_checks': payload.get('checks'),
         'model_validation': payload.get('model_validation'),
+        'model_error': model_error,
         'source_fingerprint': _fingerprint(review),
         'applied_overrides': applied,
         'alternative_matches': alternatives,

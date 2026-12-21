@@ -482,9 +482,17 @@ def test_api_export_markdown_contains_sections(client):
     assert 'Verified Wiki' in text
 
 
-def test_scope_is_limited_to_midea():
+def test_model_routes_are_company_generic_and_keep_the_midea_alias(client):
     from app import app
     paths = {getattr(route, 'path', '') for route in app.routes}
     assert '/api/model/000333' in paths
-    assert not any(path.startswith('/api/model/') and '000333' not in path
-                   for path in paths)
+    assert '/api/model/{company}' in paths
+    assert '/api/model/{company}/ai-proposals' in paths
+    # Legacy Midea aliases still resolve; Fixed Demo remains scoped to Midea.
+    legacy = client.get('/api/model/000333?mode=fixed_demo')
+    assert legacy.status_code == 200
+    assert legacy.json()['company'] == '000333'
+    assert legacy.json()['valuation']['value_per_share_cny'] == pytest.approx(111.1542)
+    refused = client.get('/api/model/000651?mode=fixed_demo')
+    assert refused.status_code == 422
+    assert 'Fixed Demo' in refused.json()['detail']

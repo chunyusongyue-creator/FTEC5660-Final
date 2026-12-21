@@ -140,7 +140,10 @@ def test_t5_valuation_and_net_debt_dates_match():
     assert reported['total_assets'] == 629_110_812
     assert reported['total_assets'] == pytest.approx(
         reported['total_liabilities'] + reported['total_equity'], abs=1)
-    assert estimated['total_assets'] == pytest.approx(633_725_951.94, abs=1)
+    # Q3 2026 now exposes cash_end (98,134,557) and cff/fx (V5.2 statement
+    # continuation extraction), so the composed Q4 estimate is based on the actual
+    # Q3 cash-equivalent balance rather than the prior-gap fallback.
+    assert estimated['total_assets'] == pytest.approx(640_241_353.32, abs=1)
     assert adjustment == pytest.approx(
         estimated['total_liabilities'] + estimated['total_equity']
         - estimated['total_assets'], abs=1)

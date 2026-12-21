@@ -61,7 +61,10 @@ def _candidates(summary, path):
     # Every fiscal year visible in the filings is scanned, not only the two most
     # recent ones: a prior year's comparative re-presented in a later annual report
     # is exactly the cross-report difference that needs investigating.
-    visible_years = sorted({int(y) for y in range(2023, int(summary['year']) + 1)})
+    visible_years = sorted({int(f['year']) for f in finance.visible_filings(
+        summary['company'], summary['as_of_date'], path=path)})
+    if int(summary['year']) not in visible_years and visible_years:
+        visible_years = sorted(set(visible_years) | {int(summary['year'])})
     for metric in finance.METRICS:
         for fy in visible_years:
             comp = finance.compare_versions(summary['company'], metric, fy,
@@ -207,10 +210,9 @@ class Investigation:
             rag_hint_limit=5, rag_enabled=True, overrides=None):
         date.fromisoformat(as_of_date)
         data_path = self.path if self.explicit_data_path else workspace_data_db(workspace_id)
-        if company not in finance.COMPANIES:
-            raise ValueError('Unsupported A-share benchmark company')
-        if int(year) not in (2023, 2024, 2025):
-            raise ValueError('Only 2023–2025 supported')
+        company = finance.normalize_company(company)
+        if not 1900 <= int(year) <= 2100:
+            raise ValueError('Reporting year is outside the supported range')
         if isinstance(max_rounds, bool) or int(max_rounds) < 1:
             raise ValueError('Reflection cycles must be a positive integer')
         max_rounds = int(max_rounds)

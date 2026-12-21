@@ -138,7 +138,8 @@ def _audit(company: str, years: list[dict], cutoff: str, path, full_facts=None):
                 'assessment': 'Investigate business conditions; do not classify as accounting error.'})
     # Compare ALL visible versions of each available metric and fiscal year,
     # not just ratios that happened to trigger an alert.
-    for financial_year in range(2023, max(x['year'] for x in years)+1):
+    for financial_year in range(min(x['year'] for x in years),
+                                max(x['year'] for x in years) + 1):
         for metric in finance.METRICS:
             comp = finance.compare_versions(company, metric, financial_year, cutoff, path)
             for index, item in enumerate(comp['comparisons']):
@@ -418,10 +419,10 @@ def _fundamental_headline(analysis: dict) -> str:
 def build(company: str, year: int, as_of_date: str, path=finance.DATA_DB,
           overrides: dict | None = None, include_fundamentals: bool = True,
           base_payload: dict | None = None, market_inputs: dict | None = None):
-    if company not in finance.COMPANIES:
-        raise ValueError('Unsupported company')
-    if year not in (2023, 2024, 2025):
-        raise ValueError('Unsupported reporting year')
+    company = finance.normalize_company(company)
+    year = int(year)
+    if not 1900 <= year <= 2100:
+        raise ValueError('Reporting year is outside the supported range')
     finance.check_date(as_of_date)
     fundamental_analysis = None
     fundamental_basis = None
@@ -451,7 +452,11 @@ def build(company: str, year: int, as_of_date: str, path=finance.DATA_DB,
                                  'overrides': sorted(overrides or {})}
     reviewed = bool(review_payload and fundamental_analysis
                     and fundamental_analysis.get('status') == 'OK')
-    raw_years = [_year_data(company, y, as_of_date, path) for y in range(2023, year+1)]
+    visible_annual = [int(item['year']) for item in finance.visible_filings(
+        company, as_of_date, path=path) if int(item['year']) <= year]
+    start_year = min(visible_annual) if visible_annual else year
+    raw_years = [_year_data(company, y, as_of_date, path)
+                 for y in range(start_year, year + 1)]
     years = ([_reviewed_year_data(company, row['year'], review_payload, row)
               for row in raw_years] if reviewed else raw_years)
     current = years[-1]

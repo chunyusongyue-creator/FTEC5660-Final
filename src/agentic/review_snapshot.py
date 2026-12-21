@@ -68,7 +68,7 @@ def _add_filing(filings: dict, data_path: str, filing: dict | None,
 def _row(year, field, value, entry, filing, *, period_type: str,
          period_end: str | None, source: str | None = None) -> dict:
     meta = (entry.get('fields') or {}).get(field) or {}
-    return {
+    row = {
         'fiscal_year': int(year) if year is not None else None,
         'period_type': period_type,
         'period_end': period_end,
@@ -85,6 +85,15 @@ def _row(year, field, value, entry, filing, *, period_type: str,
         'overridden': field in (entry.get('overrides') or {}),
         'source': source or 'annual_report',
     }
+    for key in ('reported_value', 'reported_prior_value', 'reported_unit',
+                'unit_scale_to_cny_thousand'):
+        if key in meta:
+            row[key] = meta[key]
+    if meta.get('sign_normalized'):
+        row['sign_normalized'] = True
+    if meta.get('unit_scaled'):
+        row['unit_scaled'] = True
+    return row
 
 
 def build_snapshot(session: dict) -> dict:
@@ -97,6 +106,20 @@ def build_snapshot(session: dict) -> dict:
     corrections = review._verified_corrections(session['session_id'],
                                                session['workspace_id'])
     applied = model._apply_overrides(history, corrections)
+    overrides = [dict(row) if not isinstance(row, dict) else row
+                 for row in (session.get('overrides') or [])]
+    manual_statement = {
+        (int(item['fiscal_year']), item['metric']): item
+        for item in overrides
+        if item.get('kind') == review.OVERRIDE_MANUAL
+        and item.get('status') == review.STATUS_MANUAL_CONFIRMED
+        and item.get('fiscal_year') is not None
+        and item.get('metric') in statements.FIELDS}
+    manual_share = next((
+        item for item in overrides
+        if item.get('kind') == review.OVERRIDE_MANUAL
+        and item.get('status') == review.STATUS_MANUAL_CONFIRMED
+        and item.get('metric') == 'shares_outstanding'), None)
 
     rows, filings = [], {}
     for year in sorted(history):
@@ -107,9 +130,22 @@ def build_snapshot(session: dict) -> dict:
                         fiscal_year=year)
         period_end = f'{year}-12-31'
         for field, value in (entry.get('values') or {}).items():
-            rows.append(_row(year, field, value, entry, filing,
-                             period_type='annual', period_end=period_end,
-                             source='annual_report'))
+            row = _row(year, field, value, entry, filing,
+                       period_type='annual', period_end=period_end,
+                       source='annual_report')
+            manual = manual_statement.get((int(year), field))
+            if manual:
+                # A confirmed manual value is not a filing extraction. Remove the
+                # filing/source linkage so no report can present it as raw data.
+                row.update({
+                    'filing_id': None, 'source_id': None, 'source_page': None,
+                    'published_at': None, 'source': 'manual_entry',
+                    'source_type': review.OVERRIDE_MANUAL,
+                    'human_confirmed': True, 'reviewer': manual.get('reviewer'),
+                    'value_status': 'MANUAL_ENTERED',
+                    'unit': review.override_unit(field),
+                })
+            rows.append(row)
 
     # The model's live quarterly anchor can be newer than the annual review years.
     # Freeze the actual Q3/YTD values, the prior-year Q3 comparative and the share
@@ -136,20 +172,34 @@ def build_snapshot(session: dict) -> dict:
         _add_filing(filings, data_path, bridge['anchor'], role='anchor')
 
     share_source = statements.share_capital(session['company'], data_path, as_of)
-    if share_source.get('filing_id'):
-        _add_filing(filings, data_path,
-                    {'filing_id': share_source['filing_id'],
-                     'published_at': share_source.get('published_at'),
-                     'kind': 'annual'},
-                    role='share_capital')
-    share_key = {
-        'shares': share_source.get('shares'),
-        'filing_id': share_source.get('filing_id'),
-        'published_at': share_source.get('published_at'),
-        'page': share_source.get('page'),
-        'source_id': share_source.get('source_id'),
-        'reason': share_source.get('reason'),
-    }
+    if manual_share is not None:
+        share_key = {
+            'shares': float(manual_share['new_value']),
+            'filing_id': None, 'published_at': None, 'page': None,
+            'source_id': None,
+            'source_type': review.OVERRIDE_MANUAL,
+            'human_confirmed': True, 'manual_confirmed': True,
+            'unit': 'shares', 'reviewer': manual_share.get('reviewer'),
+            'fiscal_year': manual_share.get('fiscal_year'),
+            'as_of_date': as_of,
+            'reason': ('manually entered and confirmed by the reviewer; no filing '
+                       'source is claimed'),
+        }
+    else:
+        if share_source.get('filing_id'):
+            _add_filing(filings, data_path,
+                        {'filing_id': share_source['filing_id'],
+                         'published_at': share_source.get('published_at'),
+                         'kind': 'annual'},
+                        role='share_capital')
+        share_key = {
+            'shares': share_source.get('shares'),
+            'filing_id': share_source.get('filing_id'),
+            'published_at': share_source.get('published_at'),
+            'page': share_source.get('page'),
+            'source_id': share_source.get('source_id'),
+            'reason': share_source.get('reason'),
+        }
 
     manifest = sorted(filings.values(), key=lambda item: (
         item.get('fiscal_year') or 0, item.get('role') or '', item['filing_id']))
@@ -183,7 +233,7 @@ def build_snapshot(session: dict) -> dict:
              'metric': item['metric'], 'fiscal_year': item['fiscal_year'],
              'original_value': item['original_value'], 'new_value': item['new_value'],
              'kind': item['kind'], 'status': item['status'], 'reason': item['reason'],
-             'unit': statements.unit_for(item['metric']),
+             'unit': review.override_unit(item['metric']),
              'source_page': item.get('source_page'),
              'source_note': item.get('source_note'),
              'verification': item.get('verification'),

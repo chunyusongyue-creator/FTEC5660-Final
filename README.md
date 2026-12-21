@@ -6,6 +6,11 @@ human-governed financial review and deterministic three-statement/DCF modelling.
 > **Status:** executable course/research prototype. It is **not** a commercial audit
 > product, a fraud-determination system, an investment recommendation or an automated
 > trading system. A screening alert is a review candidate, not a confirmed error.
+>
+> **Current release documentation:** V5.2 (2026-12-21). The formal model version
+> remains `three-statement-dcf-5`. V5.2 current acceptance is in §11.4; V5 results are
+> retained in §11.1–§11.3, and V5/V5.1 historical records are summarized in
+> [`docs/V5_DELIVERY_STATUS.md`](docs/V5_DELIVERY_STATUS.md).
 
 ## 1. Project Overview
 
@@ -21,7 +26,7 @@ not evidence. The project combines:
 - an evidence registry with source filing, page and text provenance;
 - historical RAG as untrusted investigation guidance;
 - a human-approved Verified Wiki;
-- human review and an AI-review gate before formal modelling;
+- reviewer-governed review and an AI-review gate before formal modelling;
 - deterministic three-statement forecasts, DCF and scenario/sensitivity analysis;
 - reviewed-basis fundamental analysis (profitability, DuPont, liquidity, solvency,
   operating efficiency, cash-flow quality, growth, shareholder returns, ROIC/WACC
@@ -41,7 +46,11 @@ Implemented and covered by tests:
   executable investigation path remains.
 - Tool calling with argument/context allowlists, source-signature-aware deduplication
   and cache-hit accounting that never counts a cache hit as new evidence.
-- PIT financial facts and a full 49-field statement extraction layer.
+- PIT financial facts and a full 75-field statement extraction layer.
+- Legacy seven-metric/Agent tools use a read-only compatibility view over the same
+  statement extractor when an uploaded workspace has chunks but no old `facts` rows;
+  this never writes a second facts store, and formal models still read only the
+  reviewed/frozen snapshot and verified corrections.
 - Original vs restated values preserved separately; no silent overwrite.
 - Balance-sheet, cash-roll-forward and reported-CFO checks with PASS/FAIL/NOT_TESTABLE.
 - Financial ratios: ROA, ROE (parent basis), margins, leverage, current/quick ratio,
@@ -59,11 +68,14 @@ Implemented and covered by tests:
 - Human review state machine with reviewer, data version, source fingerprint, PIT and
   snapshot binding; AI Gate blocks offline runs from formal modelling.
 - Deterministic forecasts, DCF, Base/Bull/Bear, sensitivity and editable assumptions.
-- AI-assisted forecast **proposals** that require human approval and never replace the
-  Python calculation engine.
+- AI-assisted forecast **proposals** that require reviewer approval through the formal
+  interfaces and never replace the Python calculation engine. If an acceptance Agent
+  acts under explicit delegation, the decision must be labelled **Agent-Assisted
+  Approval**, not human approval.
 - **Offline Replay** of the committed real AI run: no key and no provider call; the
   original run id, PIT, model version, evidence, confidence, validation and approval
-  status are preserved.
+  status are preserved. Native archives may be complete or carry explicit limitation
+  codes; uploaded/Production archives are supported and bound to their reviewed basis.
 - Workspace- and review-session-scoped AI proposals: uploaded AI Assist is bound to the
   frozen reviewed snapshot, data version and a basis fingerprint; legacy global rows
   remain read-only history and are exposed only through the replay archive.
@@ -78,7 +90,8 @@ Implemented and covered by tests:
 
 Not implemented or not claimed:
 - OCR for arbitrary scanned PDFs;
-- arbitrary listed-company support beyond the configured companies;
+- automatic company-name/security-code discovery from an unknown PDF (the user supplies a
+  validated company identifier, and built-in names are display labels only);
 - row/column-level PDF bounding boxes;
 - LLM weight training or automatic fine-tuning.
 
@@ -141,9 +154,10 @@ The actual order is:
 8. Reflection compares evidence/status/hypothesis changes and decides whether another
    round can add value; otherwise it stops with a recorded reason.
 9. Evidence Gate records promotion/decision checks.
-10. Results are saved as an immutable report version and enter human review.
-11. Human review can accept, correct, request further investigation, upload a
-    supplement or stop. Only accepted data can enter the formal model.
+10. Results are saved as an immutable report version and enter the review gate.
+11. The reviewer can accept, correct, request further investigation, upload a
+    supplement or stop. Only accepted data can enter the formal model. A delegated
+    Agent acceptance must be labelled **Agent-Assisted Approval**, not human review.
 12. A deterministic three-statement model, DCF and scenarios are generated.
 13. Eligible claims can be approved into the Verified Wiki; other investigation
     results remain untrusted RAG hints.
@@ -165,7 +179,7 @@ The actual order is:
   source signature match;
 - full coverage can reduce redundant investigation; partial coverage must continue
   investigating the remaining gaps;
-- never bypasses formal-model human review.
+- never bypasses the formal-model review gate.
 
 This is **knowledge/planning-level self-improvement**, not DeepSeek weight training.
 
@@ -175,10 +189,13 @@ This is **knowledge/planning-level self-improvement**, not DeepSeek weight train
   2023–2024 actuals at PIT `2025-03-30` and forecasts 2025–2027. The 2025 actual report
   is evaluation-only and never an input. The fixed demo PIT and forecast boundary are
   server-owned and cannot be moved by a browser parameter.
-- Uploaded/current mode uses the PIT-selected actuals (for `2026-12-03`, 2023–2025
-  actuals and 2026–2028 forecast, subject to the real anchor). The formal uploaded
-  model is generated only from a `REVIEW_ACCEPTED`/`MODEL_GENERATED` session whose
-  frozen snapshot still verifies.
+- Uploaded/Production mode follows the reviewed company and PIT: historical years come
+  from annual reports visible at that PIT (for `2026-12-03`, 2023–2025), and the
+  forecast years come from the actual anchor (2026–2028 for a 2025 annual anchor,
+  2027–2029 for a 2026 Q3 anchor). The formal uploaded model is generated only from a
+  `REVIEW_ACCEPTED`/`MODEL_GENERATED` session whose frozen snapshot still verifies.
+  Company identifiers are not limited to the three built-in demo codes; missing required
+  data pauses modelling instead of being filled with another company's values.
 - Drivers include revenue growth, gross margin, opex ratio, CapEx ratio, tax rate,
   working-capital days, WACC and terminal growth.
 - Forecast identities: assets = liabilities + equity;
@@ -317,9 +334,46 @@ channel listed in `DATA_MANIFEST.md`, place it at the listed path (`data/raw/` o
 8. Only with your own `.env` key and explicit paid confirmation can you select Live API
    and run DeepSeek. No paid call runs automatically.
 9. Features that were not executed (for example Live API without a key, or browser
-   acceptance not run for this revision) are reported as `NOT_RUN`,
+   acceptance not run or not passing for this revision) are reported as `NOT_RUN`,
    `NOT_APPROVED`, `AI_NOT_CONFIGURED`, `AI_REVIEW_REQUIRED` or
    `AI_REPLAY_NOT_AVAILABLE`; the UI never substitutes a fabricated result.
+
+### New-company / Production upload (V5.2)
+
+The Production/Uploaded path accepts any validated company identifier; the three built-in
+companies are display/demo labels, not a company whitelist. This does **not** mean every
+PDF or every listed company will parse or model successfully.
+
+Before expecting a formal model for an upload:
+
+- Use a text-based PDF (no OCR for scanned reports), within the upload limits, with
+  valid annual/correction metadata and a publication date no later than the chosen PIT.
+- Upload the annual report(s) needed for the case. The review session uses the latest
+  three annual reports visible at that PIT by default; the forecast starts after the
+  latest usable anchor.
+- Ensure the consolidated statements have a uniquely detectable monetary unit
+  (yuan/thousand/ten-thousand/million/100-million). Missing or conflicting units are
+  blocked, not guessed.
+- Ensure the extracted 75-field statement set includes the required fields for every
+  reviewed year, the required debt/opex group components, and source IDs/page-level
+  provenance. Missing data pauses the review.
+- Supply a share count parsed from the annual report's share-capital note or a confirmed
+  manual entry. Uploaded companies never inherit Midea's default share count.
+- A required field that cannot be sourced from the filing may be supplied only through
+  the review UI's confirmed `MANUAL_ENTRY` path with a unit, reason and reviewer; it
+  must never be labelled as filing-derived data.
+- Accept the reviewed data, resolve blocking issues and generate the formal model.
+  With the default AI-review gate, the formal model also needs a completed DeepSeek
+  investigation for the same workspace/company/PIT with verified claims and reviewer
+  disposition; see §8. Live API and AI proposal calls are optional and paid. AI proposal
+  approval/rejection is separate and only `APPROVED + VERIFIED` proposals affect the
+  AI-Assisted model.
+- The V5.2 acceptance established this workflow with BYD 002594. A fourth real company
+  has not been fully accepted; `TESTCO` in the contract tests is a relabelled Midea
+  fixture, not a real-company acceptance. Non-financial A-share layouts may still need
+  supplement documents or confirmed manual entries.
+
+### Optional dependencies and local helpers
 
 Optional:
 - `python -m pip install -r requirements-optional.txt` — semantic retrieval
@@ -364,7 +418,9 @@ The app reads `.env` at startup and never sends the key to the browser.
   remains a limitation code (for example, a fixed-demo original snapshot hash).
   Imported review copies can be VERIFIED only when both the archived validation and
   current revalidation are VERIFIED; replay never promotes an originally rejected
-  proposal.
+  proposal. Uploaded/Production archives can also be exported and imported, but are
+  accepted only for the same company, PIT, reviewed session, data version, frozen
+  snapshot and basis fingerprint.
 - Live API (AI assumptions): a **real, paid DeepSeek call**. It needs explicit paid
   confirmation. In uploaded mode it is additionally bound to a `REVIEW_ACCEPTED` /
   `MODEL_GENERATED` session and its frozen snapshot; only APPROVED + VERIFIED
@@ -436,9 +492,9 @@ not executed in this acceptance.
 > **Historical acceptance notice.** The table below records the 2026-12-06/07 UI
 > acceptance against an earlier V5 acceptance build. It is retained as provenance and
 > was **not re-run** for the current revision. Row 10 therefore remains the historical
-> PARTIAL result. The current revision adds independent Offline Replay
-> approval/recomputation and the comparison panel, covered by the automated tests in
-> §13; new browser acceptance for this revision is `NOT_RUN`.
+> PARTIAL result. V5.2 current acceptance is in §11.4: the Fixed Demo browser check is
+> 11/11 and BYD has targeted real-Edge evidence; the full `ui_browser_smoke.mjs` run
+> still timed out and is not counted as passed.
 
 | ID | Experiment | Data | PIT | API | UI steps | Expected outcome | Status | Saved result |
 |---|---|---|---|---|---:|---|---|---|
@@ -459,14 +515,16 @@ The RAG/Wiki comparison is a real business comparison, not a strict single-varia
 causal experiment: LLM sampling, cache state, PIT and the growing history all affect
 the numbers. Do not attribute all token changes to RAG/Wiki.
 
-## 11. Validation for this revision (three-statement-dcf-5 + fundamental analysis)
+## 11. Validation and acceptance (three-statement-dcf-5 + fundamental analysis)
 
-This section records checks executed for the V5 acceptance build (2026-12-19). The
-historical matrix in §10 and earlier model-validation notes are provenance and are not
-the current model baseline. Current delivery status and open validation items are in
-[`docs/V5_DELIVERY_STATUS.md`](docs/V5_DELIVERY_STATUS.md).
+Sections 11.1–11.3 preserve the V5 acceptance build (2026-12-19) and its published
+artifacts. They are not the current V5.2 result. V5.2 current acceptance is in §11.4;
+V5 and V5.1 historical records are summarized in
+[`docs/V5_DELIVERY_STATUS.md`](docs/V5_DELIVERY_STATUS.md). V5.2-specific local
+acceptance outputs are not redistributed in this repository; the committed formal
+exports remain the V5 set in §11.3.
 
-### 11.1 V5 acceptance automated checks
+### 11.1 V5 historical acceptance automated checks
 
 - **Full offline/free backend suite:** `python -m pytest tests -q` →
   **485 passed, 2 skipped, 1 warning** (487 collected).
@@ -489,13 +547,16 @@ the current model baseline. Current delivery status and open validation items ar
   `tests/test_frontend_runtime.py`.
 - **Offline Replay:** automated tests assert that no provider call is made; the
   historical real archive is retained and labelled.
-- **Live API / real DeepSeek for this revision:** **NOT_RUN**.
+- **Live API / real DeepSeek for the V5 acceptance build:** **NOT_RUN**. Later V5.1
+  and V5.2 acceptance runs did call the real API; see §11.4 and
+  [`docs/V5_DELIVERY_STATUS.md`](docs/V5_DELIVERY_STATUS.md).
 - **Independent financial recalculation:** covered in tests for the DCF/equity bridge
   and fundamental ratios (including the DCF test recomputing FCFF, terminal value,
   NCI and financial-asset bridge rows). `scripts/independent_financial_recalc.py`
   rebuilds the checks from a V5 export (see §13).
-- **Clean-copy reproducibility / new browser acceptance:** not re-run for this
-  revision. The earlier clean-copy check is historical.
+- **Clean-copy reproducibility / browser acceptance for the V5 build:** not re-run for
+  this V5 acceptance build. The earlier clean-copy check is historical. Current V5.2
+  target evidence is in §11.4.
 
 The machine-readable versioned acceptance record is
 [`docs/acceptance_artifacts/revision_5/acceptance_summary.json`](docs/acceptance_artifacts/revision_5/acceptance_summary.json).
@@ -549,8 +610,9 @@ copies for review and reproduction.
 | `Midea_000333_Traditional_FixedDemo_three-statement-dcf-5_2025-03-30.md` | Formal Markdown report. | 41,533 | `f6956071ff9087182cc040f211cb767ce8cae4568a60f203d9113da8a49cabeb` |
 | `Midea_000333_Fundamental_FixedDemo_2025-03-30.json` | Reviewed-basis fundamental analysis (10 categories, 88 metrics). | 210,864 | `ed5c398ca3e70ef3e6a4d0b6fb3b4b5596b9be12ae0aca57d3c0f22c3634548a` |
 
-The formal exports in this directory are the authoritative current V5 set. Legacy
-model versions and their 109.8867 CNY/share value are not current V5 results.
+The formal exports in this directory are the authoritative published V5 set. They are
+not the V5.2 BYD acceptance outputs described in §11.4. Legacy model versions and their
+109.8867 CNY/share value are not current V5/V5.2 results.
 
 Local regeneration and verification commands are in
 [`docs/V5_REPRODUCTION_GUIDE.md`](docs/V5_REPRODUCTION_GUIDE.md). The committed formal
@@ -558,6 +620,62 @@ exports cover the fixed-demo model; an uploaded-mode reproduction must generate 
 own export from a `REVIEW_ACCEPTED` session before running independent recalculation.
 The payload scripts read the real filings/model; the workbook writer only formats
 rows and does not calculate financial figures.
+
+### 11.4 V5.2 final acceptance (2026-12-21, current)
+
+The final local V5.2 run was performed on the pending business source; the
+documentation-only corrections that followed did not change the code or test results.
+It does not replace the historical V5 results in §11.1–§11.3, the V5.1 record, or the
+published V5 artifact hashes.
+
+- **Automated checks:** `python -m pytest -q tests` → **531 passed, 5 skipped,
+  1 warning, 0 failed**. The five skips are the previously recorded three
+  workbook-not-generated checks and two optional semantic-stack parameterisations;
+  the warning is the Starlette/httpx deprecation notice. `docs/V5_DELIVERY_STATUS.md`
+  preserves the V5 (485/2/1) and V5.1 (506/5/1) historical records separately.
+- **Real BYD 002594 Production workflow:** three official annual reports
+  (2023–2025) were uploaded through the real upload endpoint into an independent
+  workspace; PIT was 2026-03-31, with history 2023–2025 and forecast 2026–2028.
+  The reviewed data had **225 rows** (three years × the
+  current **75 fields**), 7 non-blocking issues, 2 user-confirmed `MANUAL_ENTRY` items
+  (`bonds_payable` = 0 for 2023/2024), 0 blocking issues, `COMPLETE` completeness and
+  data version 3. The **225 rows, 75 fields, 49 Fixed-Demo checks and 300 BYD checks
+  are different counts**; 49/300 are independent-recalculation checks, not field counts.
+- **Real Agent and AI API use:** the real Agent run made 3 requests, used 4,430
+  tokens, 9 tool calls and produced one supported claim (causal explanation remained
+  `INSUFFICIENT`); it was not saved to Wiki. The real AI forecast made 1 request
+  (3,335 input + 3,174 output = 6,509 tokens), produced 18 proposals and resulted in
+  **5 approved / 13 rejected**. Total recorded paid usage was **10,939 tokens**.
+  Acceptance review and AI proposal decisions were executed through the formal
+  interfaces and recorded as **Agent-Assisted Approval**, not as human review.
+- **Models, exports and recalculation:** Traditional three-statement checks passed;
+  the AI-Assisted comparison is `OK`, historical inputs including manual provenance
+  are preserved, and only approved + verified proposals affected the AI-Assisted
+  model. Both models correctly report **DCF unavailable** because terminal FCFF is
+  negative (`-37,500,257.894917` Traditional; `-34,912,059.363057` AI-Assisted);
+  no per-share valuation is fabricated. Eight BYD formal exports (Traditional and
+  AI-Assisted × JSON, English Markdown, Chinese Markdown and Excel) were generated
+  and hash-verified locally. Independent recalculation passed **BYD 300/300** and
+  **Fixed Demo 49/49**. Fixed Demo remains **111.1542 CNY**, history 2023–2024,
+  forecast 2025–2027, with payload SHA-256
+  `c409d4c49b3ed0599ae86a273d32e04a0faa2a6e8b63038ed66ca91086442460`.
+- **Production Replay:** the uploaded BYD Replay archive contains 18 proposals; with
+  no API key the archive and proposals remain readable. Live approved 5 proposals,
+  but conservative revalidation re-approved only 2 (tax rate), while 3 live-approved
+  revenue-growth copies were rejected under the existing
+  `EVIDENCE_CONTRADICTORY_REUSE` rule. Replay does not reproduce the full live
+  approval set; this is a documented limitation, not a gate to bypass.
+- **Browser:** current-code Fixed Demo targeted browser acceptance is **11/11 PASS**;
+  BYD has targeted real-Edge evidence for review, Agent claims, evidence ledger,
+  AI proposal decisions, AI-Assisted comparison and DCF unavailable (English and
+  Chinese). The full `ui_browser_smoke.mjs` suite still timed out and is **not**
+  counted as passed.
+- **Boundary:** the V5.2 acceptance did not run a fourth real company; `TESTCO` is a
+  relabelled Midea contract test. Unknown units block safely, no production identity
+  authentication is implemented, and PIT cannot exclude future information from LLM
+  training data. V5.2-specific local acceptance outputs (including the eight BYD
+  exports, screenshots and review ledgers) are not redistributed in this repository;
+  the committed formal artifacts remain the V5 set in §11.3.
 
 ## 12. Repository Structure
 
@@ -573,7 +691,7 @@ src/agentic/
   evidence.py              evidence registry and evidence statistics
   reconciliation.py        restatement/reconciliation engine
   company_report.py        full company report + reconcile + narrative
-  fact_resolver.py         unified PIT fact layer (49 fields, restatements)
+  fact_resolver.py         unified PIT fact layer (75 fields, restatements)
   review.py                review state machine, corrections, formal model gate
   supplement.py            supplement upload, pause/resume, manual attestation
   knowledge.py             Verified Wiki eligibility/reuse
@@ -581,7 +699,7 @@ src/agentic/
   store.py                 SQLite schema/migrations, runs, reports, audit
   ai_gate.py, live_runs.py AI review gate and live-run metrics
 src/finance/
-  statements.py            PDF chunk extraction, 49 statement fields, share capital
+  statements.py            PDF chunk extraction, 75 statement fields, share capital
   model.py                 three-statement forecast, DCF, scenarios, validation
   screening.py             deterministic anomaly/screening rules
   anchor.py, quarterly.py  PIT anchor and quarterly bridge
@@ -690,14 +808,36 @@ bridge without importing `src.finance` formula helpers.
   marked rather than fabricated.
 - The 2026-12-06/07 acceptance runs and screenshots are historical and were not
   re-executed for this revision. The committed V5 Excel workbooks are formal Revision 5
-  exports, not fresh browser acceptance. New browser acceptance is `NOT_RUN`; see §11
-  and `docs/V5_DELIVERY_STATUS.md` for the actual validation records.
+  exports, not fresh browser acceptance. V5.2 current evidence is the Fixed Demo
+  11/11 check and targeted BYD real-Edge runs; the full browser smoke still timed out
+  and is not counted as passed. See §11.4 and
+  [`docs/V5_DELIVERY_STATUS.md`](docs/V5_DELIVERY_STATUS.md).
+- Replay revalidation is deliberately conservative. The V5.2 BYD live run approved 5
+  proposals while Replay re-approved only 2; the three revenue-growth copies were
+  rejected by the existing evidence-reuse rule. Do not claim exact live/Replay
+  approval equality or bypass the revalidation gate.
+- Unknown report units are a safe-blocking condition. The system has no dedicated
+  manual "confirm unit" UI; missing or conflicting units pause modelling rather than
+  guessing. The same applies to missing required fields and unparseable share counts.
+- There is no production identity authentication/RBAC. Workspaces and review sessions
+  are logical isolation scopes, not a security boundary.
+- The V5.2 review acceptance and AI proposal decisions were performed under
+  **Agent-Assisted Approval** through the existing formal interfaces. They are not
+  human approvals and must not be presented as such.
+- The V5.2 acceptance established the Production path with BYD 002594; it did not
+  establish a fourth real company. `TESTCO` is a relabelled Midea contract test, not a
+  real-company acceptance. Non-financial A-share statement layouts can still require
+  supplements or confirmed manual entries.
+- The BYD V5.2 base case has a genuine negative terminal FCFF, so DCF is unavailable;
+  this is an economic/model result, not permission to force a positive valuation.
 - Online LLM output is stochastic; RAG/Wiki comparisons are not strict causal
   experiments.
 - No DeepSeek weight training; no claim of automatic model self-improvement.
-- Supported companies/formats are those in the seed/manifest (Midea 000333 primarily;
-  Gree 000651 and BYD 002594 for comparison). Arbitrary listed companies or arbitrary
-  scanned PDFs are not claimed.
+- Production accepts any validated company identifier without a built-in-code whitelist;
+  the three seed companies remain the demo/comparison data. The system does not discover
+  a legal company name or security code from an unknown PDF, and arbitrary scanned PDFs
+  are not claimed. Missing required fields or incompatible statement layouts pause the
+  formal model rather than forcing an estimate.
 - The project has **no license file**. Technical ability to clone/modify is not a legal
   grant to use, modify or redistribute. Add a license only after the owner decides.
 
@@ -706,7 +846,7 @@ bridge without importing `src.finance` formula helpers.
 - [README_CN.md](README_CN.md) — Chinese quick start and links.
 - [DATA_MANIFEST.md](DATA_MANIFEST.md) — seed, PDF hashes, official sources and V5 artifact hashes.
 - [docs/V5_REPRODUCTION_GUIDE.md](docs/V5_REPRODUCTION_GUIDE.md) — independent reproduction and Report-data generation guide.
-- [docs/V5_DELIVERY_STATUS.md](docs/V5_DELIVERY_STATUS.md) — V5 verification status and open validation items.
+- [docs/V5_DELIVERY_STATUS.md](docs/V5_DELIVERY_STATUS.md) — V5.2 current status plus preserved V5/V5.1 historical records.
 - [docs/acceptance_artifacts/revision_5/README.md](docs/acceptance_artifacts/revision_5/README.md) — V5 acceptance record and formal artifact links.
 - [docs/FUNDAMENTAL_ANALYSIS.md](docs/FUNDAMENTAL_ANALYSIS.md) — reviewed-basis fundamental analysis.
 - `docs/` — architecture, contracts and curated acceptance evidence, including the
@@ -723,6 +863,7 @@ the applicable course and data-use rules before publishing.
 
 - **Course:** FTEC5660
 - **Repository:** `FTEC5660-Final`
+- **Release version:** V5.2 (2026-12-21)
 - **Model version:** `three-statement-dcf-5`
-- **Delivery validation:** V5 formal artifacts in `docs/acceptance_artifacts/revision_5/`; current status in `docs/V5_DELIVERY_STATUS.md`. New live API validation remains pending.
-- **Public history:** this repository is the V5 delivery snapshot; its public commit is a delivery baseline, not the project's original development history.
+- **Current validation:** V5.2 final local acceptance: 531 passed / 5 skipped / 1 warning / 0 failed, real BYD 002594 Production workflow, 10,939 real API tokens, 5/13 AI proposals approved/rejected under Agent-Assisted Approval, 300/300 BYD and 49/49 Fixed-Demo independent checks, 8 local BYD formal exports, Replay and targeted browser evidence; see §11.4 for scope and limitations. V5.2-specific acceptance artifacts are local-only; the committed formal artifacts remain the V5 set in `docs/acceptance_artifacts/revision_5/`.
+- **Public history:** this is a curated delivery baseline for V5/V5.1/V5.2; it is not the project's original development history.

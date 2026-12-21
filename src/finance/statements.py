@@ -1,4 +1,4 @@
-"""Deterministic extraction of Midea's three primary statements from the source PDFs.
+"""Deterministic extraction of three primary statements from source PDFs.
 
 The research database stores only seven financial fields.  A three-statement model
 needs the full balance sheet, income statement and cash-flow statement, which exist
@@ -115,7 +115,8 @@ FIELDS: dict[str, tuple[str, tuple[str, ...]]] = {
     'cff': ('cashflow', ('筹资活动使用的现金流量净额',
                          '筹资活动产生的现金流量净额',
                          '筹资活动产生/(使用)的现金流量净额',
-                         '筹资活动(使用)/产生的现金流量净额')),
+                         '筹资活动(使用)/产生的现金流量净额',
+                         '筹资活动产生/（使用）的现金流量净额')),
     'capex': ('cashflow', ('购建固定资产、无形资产和其他长期资产支付的现金',)),
     'fx_effect': ('cashflow', ('汇率变动对现金及现金等价物的影响',)),
     'cash_begin': ('cashflow', ('年初现金及现金等价物余额',
@@ -159,6 +160,19 @@ FIELD_UNITS = {
 def unit_for(field: str) -> str:
     return FIELD_UNITS.get(field, UNIT)
 
+
+#: Fields the model stores as negative outflows/expenses. Many filers print them
+#: as positive amounts; the extractor normalises the sign while preserving the
+#: reported value in the field metadata. Values already negative are unchanged.
+NEGATIVE_SIGN_FIELDS = ('cogs', 'selling_expense', 'admin_expense', 'rd_expense',
+                        'taxes_surcharges', 'income_tax', 'capex')
+
+
+def _sign_normalize(field: str, value):
+    if value is not None and field in NEGATIVE_SIGN_FIELDS and value > 0:
+        return -value, True
+    return value, False
+
 STATEMENT_LABELS = {
     'balance_sheet': '合并资产负债表',
     'income': '合并利润表',
@@ -168,20 +182,28 @@ STATEMENT_LABELS = {
 #: unit recorded for every extracted value (the filings state 千元 explicitly).
 UNIT = 'CNY_thousand'
 
-_NUM = re.compile(r'[（(]?-?\d[\d,]*(?:\.\d+)?[)）]?')
+_NUM = re.compile(r'[（(]\s*-?\d[\d,]*(?:\.\d+)?\s*[)）]|-?\d[\d,]*(?:\.\d+)?')
 _NOTE_REF = re.compile(r'[\u4e00-\u9fff]{1,3}[（(]\d+[)）](?:[（(][a-z][)）])?'
                        r'|[（(][a-z][)）]')
 _PREFIX = re.compile(r'^(?:[一二三四五六七八九十]+[、.．]\s*|其中[：:]\s*|减[：:]\s*|加[：:]\s*|'
                      r'[（(][一二三四五六七八九十]+[)）]\s*|[a-z][.、]\s*)+')
 
 
-def _numbers(text: str) -> list[float]:
-    """Numeric columns of a row, after removing note references."""
+def _numbers(text: str, *, skip_note_ref: bool = False) -> list[float]:
+    """Numeric columns of a row, after removing note references.
+
+    Some filers print a numeric note-reference column (``附注七``) before the
+    current and prior-year columns, for example ``营业收入 45 803,964,958``.
+    Chinese note references were always removed by ``_NOTE_REF``; a bare numeric
+    reference must only be dropped when the page actually has that note column,
+    otherwise a genuine small value could be lost.  The caller passes
+    ``skip_note_ref`` only for pages/rows with that column.
+    """
     cleaned = _NOTE_REF.sub(' ', text)
-    values: list[float] = []
+    parsed: list[tuple[str, float]] = []
     for token in _NUM.findall(cleaned):
         negative = token[0] in '(（' and token[-1] in ')）'
-        body = token.strip('()（）')
+        body = token.strip('()（）').strip()
         if ',' in body and '.' not in body:
             groups = body.split(',')
             if len(groups) > 1 and len(groups[-1]) != 3:
@@ -193,8 +215,21 @@ def _numbers(text: str) -> list[float]:
             value = float(raw)
         except ValueError:
             continue
-        values.append(-value if negative else value)
-    return values
+        parsed.append((token, -value if negative else value))
+    if skip_note_ref and len(parsed) >= 2:
+        first = parsed[0][0].strip('()（）')
+        if (first.isdigit() and ',' not in first and '.' not in first
+                and 0 < int(first) <= 999
+                and any(',' in token or abs(value) >= 1000
+                        for token, value in parsed[1:])):
+            parsed = parsed[1:]
+    return [value for _, value in parsed]
+
+
+def _has_note_column(page_text: str) -> bool:
+    """True when the statement header carries a note-reference column."""
+    lines = [line.strip() for line in page_text.splitlines() if line.strip()][:18]
+    return any('附注' in line for line in lines)
 
 
 def _candidate_rows(lines: list[str]) -> list[tuple[str, str]]:
@@ -223,11 +258,12 @@ def _body(line: str) -> str:
     return _PREFIX.sub('', line.strip())
 
 
-def _match(line: str, labels: tuple[str, ...]) -> tuple[str, list[float]] | None:
+def _match(line: str, labels: tuple[str, ...], *,
+           skip_note_ref: bool = False) -> tuple[str, list[float]] | None:
     body = _body(line)
     for label in labels:
         if body.startswith(label):
-            values = _numbers(body[len(label):])
+            values = _numbers(body[len(label):], skip_note_ref=skip_note_ref)
             if values:
                 return label, values
     return None
@@ -255,19 +291,157 @@ def _page_texts(filing_id: str, db_path: str) -> tuple[tuple[int, str], ...]:
 
 
 def statement_pages(filing_id: str, db_path) -> dict[str, list[int]]:
-    """Locate the consolidated statements by their page headings."""
+    """Locate the consolidated statements, including their continuation pages.
+
+    A statement frequently spans several PDF pages: the balance sheet continues
+    on pages that only repeat the year columns (``附注七``) or a section heading
+    such as ``股东权益``. The old detector only saw the first page, which made
+    liabilities/equity/payables appear missing for multi-page filings. Walk the
+    pages in order, carry the current consolidated role onto continuation pages
+    that still carry the note/year table header, and stop at any new statement
+    heading (including standalone/parent-company statements) or the start of the
+    notes.
+    """
     roles: dict[str, list[int]] = {'balance_sheet': [], 'income': [], 'cashflow': []}
+    current = None
+    stem_roles = (
+        ('资产负债表', 'balance_sheet'),
+        ('利润表', 'income'),
+        ('现金流量表', 'cashflow'),
+    )
+    boundaries = ('财务报表附注', '财务报表项目注释', '项目注释')
     for page, text in _page_texts(filing_id, str(db_path)):
-        head = '\n'.join([ln.strip() for ln in text.splitlines() if ln.strip()][:6])
-        if '财务报表附注' in head:
+        lines = [ln.strip() for ln in text.splitlines() if ln.strip()]
+        head = '\n'.join(lines[:8])
+        if any(marker in head for marker in boundaries):
+            current = None
             continue
-        if '资产负债表' in head and '合并' in head:
-            roles['balance_sheet'].append(page)
-        elif '利润表' in head and '合并' in head:
-            roles['income'].append(page)
-        elif '现金流量表' in head and '合并' in head:
-            roles['cashflow'].append(page)
+        # A real statement heading is a SHORT line near the top of the page.
+        # Narrative pages may mention "合并资产负债表" inside a long sentence in
+        # their first lines; treating that as a heading used to pull note pages
+        # into the statement window and made extraction very slow.
+        has_heading = False
+        heading_role = None
+        for line in lines[:4]:
+            if len(line) > 40:
+                continue
+            if any(stem in line for stem in
+                   ('所有者权益变动表', '股东权益变动表')):
+                has_heading = True
+                heading_role = None
+                break
+            for stem, role in stem_roles:
+                if stem in line:
+                    has_heading = True
+                    # Only the consolidated statements are model inputs; a
+                    # standalone/parent-company heading ends the block.
+                    heading_role = role if '合并' in line else None
+                    break
+            if has_heading:
+                break
+        if has_heading:
+            current = heading_role
+            if current:
+                roles[current].append(page)
+            continue
+        # Continuation page: accept it only when the table header is still
+        # visible (note reference / reporting dates), never a narrative page.
+        if current and ('附注' in head or re.search(r'20\d{2}\s*年', head)):
+            roles[current].append(page)
     return roles
+
+
+REPORT_UNIT_SCALE = {
+    'CNY_yuan': 0.001,
+    'CNY_thousand': 1.0,
+    'CNY_ten_thousand': 10.0,
+    'CNY_million': 1000.0,
+    'CNY_hundred_million': 100000.0,
+}
+_REPORT_UNIT_WORDS = {
+    '百万元': 'CNY_million',
+    '千元': 'CNY_thousand',
+    '万元': 'CNY_ten_thousand',
+    '亿元': 'CNY_hundred_million',
+    '元': 'CNY_yuan',
+}
+_REPORT_UNIT_RE = re.compile(
+    r'(?:金额单位|报表的?单位|单位)(?:为)?\s*[:：]?\s*(?:人民币)?\s*'
+    r'(百万元|千元|万元|亿元|元)(?!\s*[／/]|每|股|%|％)')
+_OVERALL_UNIT_RE = re.compile(
+    r'(?:以|按)\s*(?:人民币)?\s*(百万元|千元|万元|亿元|元)\s*为单位'
+    r'(?!\s*[／/]|每|股|%|％)')
+
+
+def _unit_markers(text: str) -> list[tuple[str, float, str]]:
+    markers = []
+    for match in _REPORT_UNIT_RE.finditer(text or ''):
+        unit = _REPORT_UNIT_WORDS[match.group(1)]
+        markers.append((unit, REPORT_UNIT_SCALE[unit], match.group(0)))
+    return markers
+
+
+def _overall_unit_markers(text: str) -> list[tuple[str, float, str]]:
+    """Unit declarations in the accounting-policy note, e.g. 均以人民币千元为单位."""
+    text = text or ''
+    if not any(term in text for term in (
+            '记账本位币', '列报货币', '本财务报表', '财务报表所',
+            '金额均以', '金额以', '金额单位')):
+        return []
+    markers = []
+    for match in _OVERALL_UNIT_RE.finditer(text):
+        unit = _REPORT_UNIT_WORDS[match.group(1)]
+        markers.append((unit, REPORT_UNIT_SCALE[unit], match.group(0)))
+    return markers
+
+
+def _detect_report_unit(pages: dict[int, str], roles: dict[str, list[int]]) -> dict:
+    """Detect the monetary unit printed on the consolidated statements.
+
+    Returns ``status`` FOUND / AMBIGUOUS / NOT_FOUND. Conversion is performed by
+    the caller only when FOUND; the original marker, page and scale are kept for
+    the review snapshot and export. No company code is used.
+    """
+    statement_pages = sorted({page for pages in roles.values() for page in pages})
+    markers = []
+    for page in statement_pages:
+        for unit, scale, marker in _unit_markers(pages.get(page, '')):
+            markers.append((page, unit, scale, marker))
+    if not markers:
+        # Some filers print the unit only in the accounting-policy note rather
+        # than above each statement (e.g. BYD 2023: 均以人民币千元为单位).
+        for page, text in pages.items():
+            for unit, scale, marker in _overall_unit_markers(text):
+                markers.append((page, unit, scale, marker))
+    if not markers:
+        # A supplement/correction may contain only the statement line and its
+        # unit marker. Scan only pages that actually look like financial tables
+        # rather than every narrative page in the annual report.
+        for page, text in pages.items():
+            if not any(term in text for term in (
+                    '合并资产负债表', '合并利润表', '合并现金流量表',
+                    '财务报表附注', '财务报表项目注释')):
+                continue
+            for unit, scale, marker in _unit_markers(text):
+                markers.append((page, unit, scale, marker))
+    if not markers:
+        return {'status': 'NOT_FOUND'}
+    units = sorted({item[1] for item in markers})
+    if len(units) > 1:
+        return {'status': 'AMBIGUOUS', 'units': units,
+                'markers': [{'page': page, 'unit': unit, 'marker': marker}
+                            for page, unit, _scale, marker in markers[:12]]}
+    page, unit, scale, marker = markers[0]
+    return {'status': 'FOUND', 'unit': unit, 'scale': scale,
+            'page': page, 'marker': marker, 'markers': len(markers)}
+
+
+@lru_cache(maxsize=64)
+def report_unit_info(filing_id: str, db_path) -> dict:
+    """Cached unit detection for one filing, safe for Agent/report helpers."""
+    pages = dict(_page_texts(filing_id, str(db_path)))
+    roles = statement_pages(filing_id, str(db_path))
+    return _detect_report_unit(pages, roles)
 
 
 def _pages_containing(filing_id: str, db_path, *markers: str) -> list[int]:
@@ -325,7 +499,8 @@ def _finance_component_hits(pages: dict[int, str], income_pages: list[int],
                 break
             if not body.startswith(label):
                 continue
-            values = _numbers(body[len(label):])
+            values = _numbers(body[len(label):],
+                              skip_note_ref=_has_note_column(pages.get(page, '')))
             if values:
                 hits.append({
                     'label': label, 'current': values[0],
@@ -384,6 +559,72 @@ def _dividend_hits(pages: tuple[tuple[int, str], ...]) -> dict[str, list[dict]]:
     return found
 
 
+_DA_COMPONENTS = (
+    '固定资产折旧', '使用权资产折旧', '投资性房地产折旧',
+    '生产性生物资产折旧', '油气资产折耗',
+    '无形资产摊销', '长期待摊费用摊销',
+)
+
+
+def _component_da_hit(pages: dict[int, str], filing_id: str,
+                      db_path) -> dict | None:
+    """Derive D&A from the disclosed cash-flow reconciliation components.
+
+    Some filers (for example BYD) do not print a single ``折旧和摊销`` line;
+    they disclose the components inside the indirect-method reconciliation
+    (``将净利润调节为经营活动现金流量``). The model's ``da`` input is the sum of
+    those disclosed components, not an invented estimate. The first consolidated
+    reconciliation block is used and every component keeps its page and source id.
+    """
+    for page in sorted(pages):
+        text = pages[page]
+        if '将净利润调节为经营活动现金流量' not in text:
+            continue
+        note_column = _has_note_column(text)
+        components: list[dict] = []
+        seen: set[str] = set()
+        for line in text.splitlines():
+            if not line.strip():
+                continue
+            body = _body(line)
+            for label in _DA_COMPONENTS:
+                if label in seen:
+                    continue
+                pos = body.find(label)
+                if pos < 0 or len(body[:pos].strip()) > 4:
+                    continue
+                values = _numbers(body[pos + len(label):],
+                                  skip_note_ref=note_column)
+                if not values:
+                    continue
+                source_id = _source_for(filing_id, page, line.strip(),
+                                        str(db_path), 'line')
+                components.append({
+                    'label': label, 'value': values[0],
+                    'prior': values[1] if len(values) > 1 else None,
+                    'page': page, 'source_id': source_id,
+                    'row': ' '.join(line.strip().split())[:160],
+                })
+                seen.add(label)
+                break
+        if not components:
+            continue
+        current = sum(float(item['value']) for item in components)
+        priors = [item['prior'] for item in components
+                  if item.get('prior') is not None]
+        first = components[0]
+        return {
+            'label': '折旧及摊销（分项合计）', 'current': current,
+            'prior': sum(float(value) for value in priors) if priors else None,
+            'page': first['page'], 'statement': 'cashflow',
+            'mode': 'component_sum',
+            'row': f"折旧及摊销分项合计（{len(components)} 项）",
+            'source_id': first.get('source_id'),
+            'components': components,
+        }
+    return None
+
+
 def _filing(company: str, year: int, db_path, as_of: str | None = None,
             kind: str = 'annual') -> dict | None:
     """Latest filing of the requested kind published on or before ``as_of``."""
@@ -413,6 +654,10 @@ def load_year(company: str, year: int, db_path, as_of: str | None = None,
                            if as_of else f'no {kind} filing']}
     pages = dict(_page_texts(filing['id'], str(db_path)))
     roles = statement_pages(filing['id'], db_path)
+    unit_info = _detect_report_unit(pages, roles)
+    unit_status = unit_info.get('status')
+    unit_scale = unit_info.get('scale', 1.0) if unit_status == 'FOUND' else 1.0
+    unit_code = unit_info.get('unit')
     highlights = highlight_pages(filing['id'], db_path)
     eps_notes = eps_note_pages(filing['id'], db_path)
     dividends = _dividend_hits(tuple(pages.items()))
@@ -441,16 +686,53 @@ def load_year(company: str, year: int, db_path, as_of: str | None = None,
                 candidates = roles.get(statement, [])
             hits: list[dict] = []
             for page in candidates:
+                note_column = _has_note_column(pages[page])
                 for text, mode in _candidate_rows(pages[page].splitlines()):
-                    matched = _match(text, labels)
+                    matched = _match(text, labels, skip_note_ref=note_column)
                     if not matched:
                         continue
                     label, numbers = matched
+                    current, flipped = _sign_normalize(field, numbers[0])
+                    prior_raw = numbers[1] if len(numbers) > 1 else None
+                    prior, prior_flipped = _sign_normalize(field, prior_raw)
                     hits.append({
-                        'label': label, 'current': numbers[0],
-                        'prior': numbers[1] if len(numbers) > 1 else None,
+                        'label': label, 'current': current,
+                        'prior': prior,
+                        'raw_current': numbers[0], 'raw_prior': prior_raw,
+                        'sign_normalized': flipped or prior_flipped,
+                        'reported_current': numbers[0] if flipped else None,
+                        'reported_prior': prior_raw if prior_flipped else None,
                         'page': page, 'statement': statement, 'mode': mode,
                         'row': ' '.join(text.strip().split())[:160]})
+            if field == 'da' and not hits:
+                component_hit = _component_da_hit(pages, filing['id'], db_path)
+                if component_hit:
+                    hits = [component_hit]
+        # Convert monetary statement fields from the report's stated unit to the
+        # model's CNY-thousand convention. EPS, share counts and per-share/percent
+        # disclosures are deliberately not scaled by the statement unit.
+        if hits and unit_for(field) == UNIT and unit_status == 'FOUND':
+            if unit_scale != 1:
+                for hit in hits:
+                    raw_current = hit.get('raw_current', hit['current'])
+                    raw_prior = hit.get('raw_prior', hit.get('prior'))
+                    hit['current'] = hit['current'] * unit_scale
+                    if hit.get('prior') is not None:
+                        hit['prior'] = hit['prior'] * unit_scale
+                    hit['unit_scaled'] = True
+                    hit['reported_current'] = raw_current
+                    hit['reported_prior'] = raw_prior
+                    hit['reported_unit'] = unit_code
+                    hit['unit_scale'] = unit_scale
+                    for component in hit.get('components') or []:
+                        component['reported_value'] = component['value']
+                        component['reported_unit'] = unit_code
+                        component['value'] = component['value'] * unit_scale
+            else:
+                for hit in hits:
+                    if hit.get('sign_normalized'):
+                        hit['reported_unit'] = unit_code
+                        hit['unit_scale'] = 1.0
         if not hits:
             values[field] = None
             missing.append(field)
@@ -466,8 +748,14 @@ def load_year(company: str, year: int, db_path, as_of: str | None = None,
             errors.append(f'{field}: secondary rows report other values {alternatives}; '
                           f'first statement row used')
         values[field] = hit['current']
-        value_status[field] = ('ACTUAL_ZERO' if hit['current'] == 0 else
-                               ('NOT_PARSEABLE' if alternatives else 'ACTUAL'))
+        if hit['mode'] == 'component_sum':
+            value_status[field] = 'DERIVED_COMPONENT_SUM'
+        else:
+            value_status[field] = ('ACTUAL_ZERO' if hit['current'] == 0 else
+                                   ('NOT_PARSEABLE' if alternatives else 'ACTUAL'))
+        source_id = (hit.get('source_id') if hit['mode'] == 'component_sum'
+                     else _source_for(filing['id'], hit['page'], hit['row'], db_path,
+                                      hit['mode']))
         meta[field] = {
             'label': hit['label'], 'page': hit['page'], 'statement': hit['statement'],
             'filing_id': filing['id'], 'published_at': filing['published_at'],
@@ -476,15 +764,34 @@ def load_year(company: str, year: int, db_path, as_of: str | None = None,
             # Comparative column of the same statement: used to detect whether a
             # later annual report restated the year we extracted.
             'prior_value': hit['prior'],
-            'source_id': _source_for(filing['id'], hit['page'], hit['row'], db_path, hit['mode']),
+            'source_id': source_id,
         }
+        if hit.get('components'):
+            meta[field]['components'] = hit['components']
+        if hit.get('sign_normalized'):
+            meta[field]['sign_normalized'] = True
+        if hit.get('unit_scaled'):
+            meta[field]['unit_scaled'] = True
+        if hit.get('sign_normalized') or hit.get('unit_scaled'):
+            if hit.get('reported_current') is not None:
+                meta[field]['reported_value'] = hit['reported_current']
+            if hit.get('reported_prior') is not None:
+                meta[field]['reported_prior_value'] = hit['reported_prior']
+            meta[field]['reported_unit'] = hit.get('reported_unit') or (
+                unit_code if unit_status == 'FOUND' else 'UNKNOWN')
+            meta[field]['unit_scale_to_cny_thousand'] = hit.get(
+                'unit_scale', unit_scale)
 
-    return {'year': year, 'filing': {'filing_id': filing['id'],
-                                     'published_at': filing['published_at'],
-                                     'kind': filing['kind'],
-                                     'sha256': filing.get('sha256')},
-            'unit': UNIT, 'values': values, 'fields': meta, 'missing': missing,
-            'value_status': value_status, 'errors': errors}
+    result = {'year': year, 'filing': {'filing_id': filing['id'],
+                                      'published_at': filing['published_at'],
+                                      'kind': filing['kind'],
+                                      'sha256': filing.get('sha256')},
+              'unit': UNIT if unit_status == 'FOUND' else 'UNKNOWN',
+              'values': values, 'fields': meta, 'missing': missing,
+              'value_status': value_status, 'errors': errors}
+    if unit_status != 'FOUND' or unit_code != UNIT:
+        result['unit_info'] = unit_info
+    return result
 
 
 def _source_for(filing_id: str, page: int, row: str, db_path,
@@ -551,6 +858,10 @@ def extract_from_filing(filing_id: str, db_path, fields=None) -> dict:
     """
     wanted = list(fields) if fields else [f for f in FIELDS]
     pages = dict(_page_texts(filing_id, str(db_path)))
+    unit_info = report_unit_info(filing_id, str(db_path))
+    unit_status = unit_info.get('status')
+    unit_scale = unit_info.get('scale', 1.0) if unit_status == 'FOUND' else 1.0
+    unit_code = unit_info.get('unit')
     results: dict[str, dict] = {}
     for field in wanted:
         spec = FIELDS.get(field)
@@ -566,6 +877,7 @@ def extract_from_filing(filing_id: str, db_path, fields=None) -> dict:
         for hit in special_hits[:1]:
             results[field] = {
                 'field': field, 'label': hit.get('label'), 'value': hit.get('current'),
+                'raw_value': hit.get('current'),
                 'page': hit.get('page'), 'filing_id': filing_id, 'match_mode': hit.get('mode'),
                 'source_id': _source_for(filing_id, hit.get('page'),
                                          hit.get('row', ''), str(db_path), hit.get('mode')),
@@ -575,13 +887,18 @@ def extract_from_filing(filing_id: str, db_path, fields=None) -> dict:
         if field in results:
             continue
         for page in sorted(pages):
+            note_column = _has_note_column(pages[page])
             for text, mode in _candidate_rows(pages[page].splitlines()):
-                matched = _match(text, labels)
+                matched = _match(text, labels, skip_note_ref=note_column)
                 if not matched:
                     continue
                 label, numbers = matched
+                value, flipped = _sign_normalize(field, numbers[0])
                 results[field] = {
-                    'field': field, 'label': label, 'value': numbers[0],
+                    'field': field, 'label': label, 'value': value,
+                    'raw_value': numbers[0],
+                    'sign_normalized': flipped,
+                    'reported_value': numbers[0] if flipped else None,
                     'page': page, 'filing_id': filing_id, 'match_mode': mode,
                     'source_id': _source_for(filing_id, page,
                                              ' '.join(text.split())[:160],
@@ -592,6 +909,20 @@ def extract_from_filing(filing_id: str, db_path, fields=None) -> dict:
                 break
             if field in results:
                 break
+    for field, item in results.items():
+        if unit_for(field) != UNIT:
+            continue
+        if unit_status == 'FOUND':
+            raw = item.get('raw_value', item.get('value'))
+            if raw is not None:
+                item['reported_value'] = raw
+            item['reported_unit'] = unit_code
+            item['unit_scale_to_cny_thousand'] = unit_scale
+            if unit_scale != 1 and item.get('value') is not None:
+                item['value'] = item['value'] * unit_scale
+                item['unit_scaled'] = True
+        else:
+            item['unit_status'] = unit_status
     return results
 
 
@@ -611,6 +942,19 @@ def load_quarter(company: str, year: int, quarter: int, db_path,
         ('31' if quarter in (1, 4) else '30')
     payload['is_ytd'] = True
     return payload
+
+
+def visible_annual_years(company: str, db_path, as_of: str | None = None) -> list[int]:
+    """Fiscal years of annual filings visible under the PIT, oldest first."""
+    with _connect(db_path) as db:
+        if as_of:
+            rows = db.execute("SELECT DISTINCT year FROM filings WHERE company=? "
+                              "AND kind='annual' AND published_at<=? ORDER BY year",
+                              (company, as_of)).fetchall()
+        else:
+            rows = db.execute("SELECT DISTINCT year FROM filings WHERE company=? "
+                              "AND kind='annual' ORDER BY year", (company,)).fetchall()
+    return sorted({int(row['year']) for row in rows if row['year'] is not None})
 
 
 def load_history(company: str, years, db_path, as_of: str | None = None) -> dict[int, dict]:
@@ -650,6 +994,25 @@ def share_capital(company: str, db_path, as_of: str | None = None) -> dict:
                         'published_at': filing['published_at'],
                         'page': row['page'], 'source_id': row['source_id'],
                         'reason': 'parsed from the annual report share-capital note'}
+        # Other filers disclose the share count in the share-capital movement
+        # table ("股份总数") rather than the Midea-specific "总股本为 X 元"
+        # sentence. The ending balance is the last large amount on that row.
+        for row in db.execute("SELECT source_id,page,text FROM chunks WHERE filing_id=? "
+                              "AND text LIKE '%股份总数%' ORDER BY page,source_id",
+                              (filing['id'],)):
+            for line in row['text'].splitlines():
+                compact = ' '.join(line.split())
+                if '股份总数' not in compact:
+                    continue
+                counts = [int(value) for value in _numbers(compact)
+                          if value >= 1_000_000 and float(value).is_integer()]
+                if not counts:
+                    continue
+                return {'shares': counts[-1],
+                        'filing_id': filing['id'],
+                        'published_at': filing['published_at'],
+                        'page': row['page'], 'source_id': row['source_id'],
+                        'reason': 'parsed from the annual report share-capital movement row'}
     return {'shares': None, 'filing_id': filing['id'],
             'published_at': filing['published_at'], 'page': None, 'source_id': None,
             'reason': 'share-capital note not parsable'}

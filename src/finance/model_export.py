@@ -11,7 +11,7 @@ import io
 import json
 import math
 
-from . import drivers, fundamentals as fundamental_module, model, statements
+from . import drivers, fundamentals as fundamental_module, model, modes, statements
 
 #: Bilingual labels for the main finance fields shown in the statements.
 FIELD_ZH = {
@@ -204,7 +204,10 @@ def _metadata_line(payload, include_hash=True):
     generated = context.get('generated_at') or datetime.datetime.now(
         datetime.timezone.utc).isoformat()
     parts = [
-        _bi('Company', '公司') + f": {payload.get('company', '000333')}",
+        _bi('Company', '公司') + ':' + ' ' + (
+            f"{payload.get('company_name')} ({payload.get('company')})"
+            if payload.get('company_name') and payload.get('company_name') != payload.get('company')
+            else str(payload.get('company') or '—')),
         _bi('Model', '模型') + f": {_source_label(payload)}",
         _bi('Data basis', '数据基础') + f": {_basis_label(payload)}",
         _bi('PIT', '研究截止日') + f": {context.get('research_pit') or payload.get('anchor', {}).get('research_as_of', '—')}",
@@ -1733,7 +1736,8 @@ def export_filename(payload, extension: str) -> str:
     model_type = {'TRADITIONAL': 'Traditional', 'AI_ASSISTED': 'AI-Assisted',
                   'WHAT_IF': 'WhatIf'}.get(source, 'Model')
     basis = context.get('data_basis') or ''
-    parts = ['Midea_000333', model_type]
+    company = str(payload.get('company') or context.get('company') or 'company')
+    parts = [f'{modes.company_slug(company)}_{company}', model_type]
     if source == 'WHAT_IF':
         base = context.get('base_model_source') or 'TRADITIONAL'
         parts.append('TraditionalBase' if base == 'TRADITIONAL' else 'AIBased')
@@ -1780,8 +1784,11 @@ def markdown_export(payload, *, comparison=None, actual=None, ai_bundle=None,
     context = payload.get('model_context') or {}
     valuation = payload.get('valuation') or {}
     assumptions = payload.get('assumptions') or {}
+    company = str(payload.get('company') or context.get('company') or '')
+    company_name = str(payload.get('company_name') or modes.company_name(company))
+    heading = company if company_name == company else f'{company_name} {company}'.strip()
     lines = [
-        '# Midea 000333 — Three-Statement Model / 美的集团三表模型',
+        f'# {heading} — Three-Statement Model / 三表模型',
         '',
         _metadata_line(payload),
         '',
@@ -1925,6 +1932,11 @@ def markdown_export(payload, *, comparison=None, actual=None, ai_bundle=None,
                          ' | '.join(str(_value(value)) for value in hist + fcst) + ' |')
         lines.append('')
     lines += ['## FCFF & DCF / FCFF 与 DCF', '']
+    if valuation.get('error'):
+        terminal = valuation.get('terminal_fcff')
+        terminal_text = 'n/a' if terminal is None else f'{terminal:,.0f}'
+        lines += [f"- DCF unavailable / DCF 不可用: {valuation['error']} "
+                  f"(terminal FCFF / 终值 FCFF: {terminal_text} CNY thousand)", '']
     for item in valuation.get('forecast') or []:
         lines.append(f"- {item.get('year')}: FCFF {_value(item.get('fcff'))}, "
                      f"PV {_value(item.get('pv_fcff'))}, discount {_value(item.get('discount_factor'))}")
@@ -2180,9 +2192,10 @@ def _sheet_sources(wb, payload, context):
         ])
     corrections = [item for item in (review.get('corrections')
                                      or manifest.get('corrections') or [])
-                   if item.get('kind') == 'SOURCE_BACKED']
+                   if item.get('kind') in ('SOURCE_BACKED', 'MANUAL_ENTRY')]
     if corrections:
-        row = _section(ws, row, _bi('Reviewed corrections', '审核修正'), 8)
+        row = _section(ws, row, _bi('Reviewed corrections / manual entries',
+                                    '审核修正 / 人工录入'), 8)
         correction_rows = []
         for item in corrections:
             year = item.get('fiscal_year')

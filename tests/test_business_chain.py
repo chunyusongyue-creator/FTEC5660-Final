@@ -127,11 +127,17 @@ def test_uploaded_filing_is_reviewed_from_the_workspace_database(client, workspa
     assert payload['anchor_year']['remaining_months'] == 3
 
 
-def test_unsupported_company_is_blocked_with_a_reason(client, workspace):
+def test_other_builtin_company_enters_review_and_pauses_on_missing_data(client, workspace):
     response = client.post('/api/review/sessions', headers={'X-Workspace-ID': workspace},
                            json={'company': '002594', 'as_of_date': DEMO_PIT})
-    assert response.status_code == 422
-    assert 'Midea' in response.json()['detail'] or '000333' in response.json()['detail']
+    assert response.status_code == 200, response.text
+    session = response.json()
+    assert session['company'] == '002594'
+    # At the demo PIT only two annual reports are visible; the real BYD extraction
+    # lacks required fields, so the unchanged review gate pauses instead of guessing.
+    assert session['years'] == [2023, 2024]
+    assert session['status'] == review.STATUS_AWAITING_SUPPLEMENT
+    assert session['missing']
 
 
 # ------------------------------------------------------------------ wiki gate

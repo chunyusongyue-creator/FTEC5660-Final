@@ -333,8 +333,13 @@ def authorize_investigation(*, run_id: str, version: int, workspace_id: str,
           f'{tool_calls_used}/{tool_call_budget} tool calls used')
 
     # 2. Company / period binding.
-    check('company_supported', company in finance.COMPANIES, company)
-    check('year_supported', int(year) in (2023, 2024, 2025), str(year))
+    try:
+        finance.normalize_company(company)
+        valid_company = True
+    except ValueError:
+        valid_company = False
+    check('company_supported', valid_company, company)
+    check('year_supported', 1900 <= int(year) <= 2100, str(year))
     check('cutoff_parseable', _is_iso_date(as_of_date), as_of_date)
 
     # 3. Tool allow-list and argument schema.
