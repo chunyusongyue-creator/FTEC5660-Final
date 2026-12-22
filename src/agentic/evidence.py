@@ -37,8 +37,18 @@ from .schemas import (
 # --------------------------------------------------------------------------- #
 
 UNIT_FACTORS = {
-    '元': 1.0, 'CNY': 1.0, '千元': 1e3, 'CNY_thousand': 1e3,
-    '万元': 1e4, 'CNY_million': 1e6, '亿元': 1e8,
+    # Amount in the stated unit -> CNY.  Only explicitly known units are listed;
+    # anything else stays UNVERIFIED instead of being guessed.
+    '元': 1.0, 'CNY': 1.0, 'CNY_yuan': 1.0,
+    '人民币元': 1.0,
+    '千元': 1e3, 'CNY_thousand': 1e3,
+    '人民币千元': 1e3,
+    '万元': 1e4, 'CNY_ten_thousand': 1e4,
+    '人民币万元': 1e4,
+    '百万元': 1e6, 'CNY_million': 1e6,
+    '人民币百万元': 1e6,
+    '亿元': 1e8, 'CNY_hundred_million': 1e8,
+    '人民币亿元': 1e8,
 }
 
 #: Evidence origins that may never justify a numeric or claim verification.
@@ -74,7 +84,7 @@ def _loads(text, default):
 
 def unit_factor(unit: str | None) -> float:
     """Normalisation factor from a disclosure unit to CNY, or 0 when unknown."""
-    return UNIT_FACTORS.get(unit or '', 0.0)
+    return UNIT_FACTORS.get(str(unit).strip() if unit is not None else '', 0.0)
 
 
 def normalise_value(raw_value: float | None, unit: str | None) -> float | None:
@@ -82,6 +92,92 @@ def normalise_value(raw_value: float | None, unit: str | None) -> float | None:
     if raw_value is None or not factor:
         return None
     return float(raw_value) * factor
+
+
+def unit_conversion_factor(from_unit: str | None,
+                           to_unit: str | None) -> float | None:
+    """Exact factor converting an amount from one known unit to another."""
+    source = unit_factor(from_unit)
+    target = unit_factor(to_unit)
+    if not source or not target:
+        return None
+    return source / target
+
+
+def verify_unit_conversion(fact: dict) -> dict:
+    """Verify disclosed amount/unit against the standardised amount/unit.
+
+    The original disclosure is ``reported_value`` in ``reported_unit``; the
+    standardised view is ``raw_value`` in ``unit``.  ``value_cny`` is the CNY
+    equivalent.  Both sides and the explicit conversion factor must agree; an
+    unsupported unit, missing unit or conflicting factor is UNVERIFIED.  Signs
+    are allowed to differ because the extractor normalises expense/tax signs
+    independently from the unit conversion.
+    """
+    reported_value = fact.get('reported_value')
+    reported_unit = fact.get('reported_unit')
+    normalized_value = fact.get('raw_value')
+    normalized_unit = fact.get('unit')
+    provided_scale = fact.get('unit_scale_to_cny_thousand')
+    result = {
+        'status': 'UNVERIFIED',
+        'verified': False,
+        'reason': '',
+        'reported_value': reported_value,
+        'reported_unit': reported_unit,
+        'normalized_value': normalized_value,
+        'normalized_unit': normalized_unit,
+        'expected_scale': None,
+        'provided_scale': provided_scale,
+    }
+    if fact.get('unit_status') not in (None, 'FOUND'):
+        result['reason'] = ('Disclosure unit is ' + str(fact.get('unit_status'))
+                            + '; it cannot be standardised')
+        return result
+    if reported_value is None or reported_unit is None:
+        result['reason'] = 'Original disclosed amount and unit are missing'
+        return result
+    if normalized_value is None or normalized_unit is None:
+        result['reason'] = 'Standardised amount and unit are missing'
+        return result
+    source_factor = unit_factor(reported_unit)
+    target_factor = unit_factor(normalized_unit)
+    if not source_factor:
+        result['reason'] = f'Unsupported original unit: {reported_unit}'
+        return result
+    if not target_factor:
+        result['reason'] = f'Unsupported standardised unit: {normalized_unit}'
+        return result
+    expected_scale = source_factor / target_factor
+    expected_to_thousand = source_factor / unit_factor('CNY_thousand')
+    result['expected_scale'] = expected_scale
+    if source_factor != target_factor and provided_scale is None:
+        result['reason'] = ('Unit conversion factor is missing for '
+                            f'{reported_unit} -> {normalized_unit}')
+        return result
+    try:
+        supplied_scale = (float(provided_scale)
+                          if provided_scale is not None else None)
+        reported_number = float(reported_value)
+        normalized_number = float(normalized_value)
+    except (TypeError, ValueError, OverflowError):
+        result['reason'] = 'Amount or conversion factor is not numeric'
+        return result
+    if supplied_scale is not None:
+        if not (supplied_scale > 0 and abs(supplied_scale - expected_to_thousand)
+                <= max(1e-12, abs(expected_to_thousand) * 1e-9)):
+            result['reason'] = ('Stored conversion factor conflicts with the '
+                                f'{reported_unit} -> {normalized_unit} units')
+            return result
+    tolerance = max(1e-6, abs(normalized_number) * 1e-9)
+    converted = abs(reported_number) * expected_scale
+    if abs(converted - abs(normalized_number)) > tolerance:
+        result['reason'] = ('Disclosed amount does not convert to the '
+                            'standardised amount with the stated factor')
+        return result
+    result.update(status='VERIFIED', verified=True,
+                  reason='Reported amount and unit convert to the standardised amount')
+    return result
 
 
 # --------------------------------------------------------------------------- #
@@ -462,12 +558,22 @@ def authorize_claim(*, run_id: str, version: int, workspace_id: str, claim: dict
         check(f'scope_known:{str(source_id)[:16]}',
               scope in ('consolidated', 'parent'), str(scope))
         scope_ok = scope_ok and scope in ('consolidated', 'parent')
-        unit_ok = unit_factor(item.get('unit')) > 0
+        has_reported = any(key in item for key in (
+            'reported_value', 'reported_unit', 'unit_scale_to_cny_thousand'))
+        if has_reported:
+            unit_check = verify_unit_conversion(item)
+            unit_ok = unit_check['verified']
+            unit_detail = (f"unit={item.get('unit')} reported_unit={item.get('reported_unit')} "
+                           + (unit_check.get('reason') or ''))
+        else:
+            # Legacy evidence without a separately stored original amount is
+            # still checked against its declared standardised unit.
+            unit_ok = unit_factor(item.get('unit')) > 0
+            unit_detail = f"unit={item.get('unit')}"
         normalised = item.get('value_cny')
         if item.get('raw_value') is not None and unit_ok and normalised is not None:
             unit_ok = abs(normalised - float(item['raw_value']) * unit_factor(item['unit'])) <= max(1.0, abs(normalised) * 1e-9)
-        check(f'unit_consistent:{str(source_id)[:16]}', unit_ok,
-              f"unit={item.get('unit')}")
+        check(f'unit_consistent:{str(source_id)[:16]}', unit_ok, unit_detail)
         units_ok = units_ok and unit_ok
 
     check('accounting_scope_known', scope_ok, 'consolidated/parent')

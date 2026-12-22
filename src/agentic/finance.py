@@ -49,35 +49,58 @@ def _statement_facts_for_year(company,year,as_of,path):
     normalized={'id':filing.get('filing_id'),'company':company,'year':int(year),
         'kind':filing.get('kind') or 'annual','published_at':filing.get('published_at'),
         'sha256':filing.get('sha256')}
+    # statements.load_year converts the disclosed monetary unit to CNY-thousand
+    # only when the report's unit marker was found.  Preserve both views:
+    # reported_value/reported_unit (what the PDF says) and raw_value/unit (the
+    # standardised view), plus the explicit conversion factor.
+    report_unit=entry.get('unit') or 'UNKNOWN'
+    standardized=report_unit=='CNY_thousand'
+    unit_status='FOUND' if standardized else (
+        (entry.get('unit_info') or {}).get('status') or 'UNKNOWN')
     facts={}
     for metric,field in _STATEMENT_FIELDS.items():
         value=entry['values'].get(field)
         if value is None:continue
         meta=(entry.get('fields') or {}).get(field) or {}
-        facts[(int(year),metric)]={
+        reported_unit=meta.get('reported_unit') or (report_unit if standardized else 'UNKNOWN')
+        reported_scale=meta.get('unit_scale_to_cny_thousand')
+        if reported_scale is None and standardized:
+            reported_scale=1.0
+        fact={
             'id':None,'filing_id':filing.get('filing_id'),'metric':metric,
             'year':int(year),'scope':'consolidated','raw_value':float(value),
-            'unit':'CNY_thousand','value':float(value)*1000.0,
+            'unit':'CNY_thousand' if standardized else 'UNKNOWN',
+            'value':float(value)*1000.0 if standardized else None,
+            'reported_value':meta.get('reported_value') if meta.get('reported_value') is not None else value,
+            'reported_unit':reported_unit,
             'page':meta.get('page'),'published_at':meta.get('published_at') or filing.get('published_at'),
             'source_id':meta.get('source_id'),'report_year':int(year)}
-        if meta.get('reported_unit'):
-            facts[(int(year),metric)]['reported_unit']=meta['reported_unit']
-        if meta.get('reported_value') is not None:
-            facts[(int(year),metric)]['reported_value']=meta['reported_value']
-        if meta.get('unit_scale_to_cny_thousand') is not None:
-            facts[(int(year),metric)]['unit_scale_to_cny_thousand']=meta['unit_scale_to_cny_thousand']
+        if reported_scale is not None:
+            fact['unit_scale_to_cny_thousand']=reported_scale
+        if not standardized:
+            fact['unit_status']=unit_status
+        facts[(int(year),metric)]=fact
         # Keep the comparative column from the same filing as a prior-year
         # fact. It is a real disclosed figure from this filing, not a mix with
         # the prior year's own annual report.
         prior=meta.get('prior_value')
         if prior is not None and meta.get('source_id'):
-            facts[(int(year)-1,metric)]={
+            prior_fact={
                 'id':None,'filing_id':filing.get('filing_id'),'metric':metric,
                 'year':int(year)-1,'scope':'consolidated','raw_value':float(prior),
-                'unit':'CNY_thousand','value':float(prior)*1000.0,
+                'unit':'CNY_thousand' if standardized else 'UNKNOWN',
+                'value':float(prior)*1000.0 if standardized else None,
+                'reported_value':(meta.get('reported_prior_value')
+                                  if meta.get('reported_prior_value') is not None else prior),
+                'reported_unit':reported_unit,
                 'page':meta.get('page'),
                 'published_at':meta.get('published_at') or filing.get('published_at'),
                 'source_id':meta.get('source_id'),'report_year':int(year)}
+            if reported_scale is not None:
+                prior_fact['unit_scale_to_cny_thousand']=reported_scale
+            if not standardized:
+                prior_fact['unit_status']=unit_status
+            facts[(int(year)-1,metric)]=prior_fact
     return facts,normalized
 
 LEGACY_UNIT_TO_CNY_THOUSAND = {
@@ -110,13 +133,16 @@ def _normalise_legacy_fact_units(rows, path):
                 scale = float(info.get('scale', 1.0))
             else:
                 row['unit_status'] = info.get('status') or 'UNKNOWN'
+                row['reported_value'] = row.get('raw_value')
+                row['reported_unit'] = original_unit or 'UNKNOWN'
                 continue
-        if original_unit == 'CNY_thousand':
-            continue
+        # Always keep the originally disclosed amount and unit, including for
+        # facts that were already in the standardised unit.  The verifier
+        # requires both views and an explicit conversion factor.
         row['reported_value'] = row.get('raw_value')
         row['reported_unit'] = original_unit
         row['unit_scale_to_cny_thousand'] = scale
-        if row.get('raw_value') is not None:
+        if original_unit != 'CNY_thousand' and row.get('raw_value') is not None:
             row['raw_value'] = float(row['raw_value']) * scale
         row['unit'] = 'CNY_thousand'
     return rows

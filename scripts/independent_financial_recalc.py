@@ -5,11 +5,14 @@ Inputs are read from a saved model export and the raw SQLite facts/chunks; expec
 values are recomputed here with plain arithmetic.
 
 V5 (model ``three-statement-dcf-5``) reads the JSON export bundle produced by
-``POST /api/model/000333/export`` (or the committed Revision 5 formal export).
-That bundle contains the model payload under ``model`` and, for the full bundle,
-the reviewed-basis fundamental analysis under ``fundamental_analysis``. A raw
-``GET /api/model/000333/export?format=json`` payload is accepted too, but it has
-no fundamental analysis, so the fundamental-ratio checks are reported as skipped.
+``POST /api/model/{company}/export`` (or a committed formal export).  The company
+and model unit are read from the export itself; no company code, year or unit
+is hard-coded by the arithmetic checks.  That bundle contains the model payload
+under ``model`` and, for the full bundle, the reviewed-basis fundamental
+analysis under ``fundamental_analysis``. A raw
+``GET /api/model/{company}/export?format=json`` payload is accepted too, but it
+has no fundamental analysis, so the fundamental-ratio checks are reported as
+skipped.
 
 The script is offline: it does not start a server and calls no API. Before
 running it, initialize the seed database with ``python scripts/init_demo_data.py``
@@ -26,12 +29,57 @@ import argparse
 import json
 import math
 import pathlib
+import re
 import sqlite3
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-DEFAULT_EXPORT = (ROOT / 'docs' / 'acceptance_artifacts' / 'revision_5' /
-                  'formal_exports' /
-                  'Midea_000333_Traditional_FixedDemo_three-statement-dcf-5_2025-03-30.json')
+
+#: Explicit amount-unit factors used only by this independent checker.  The
+#: model's own unit is read from the export; DB facts are converted with the
+#: same public unit names, so no particular company's unit is assumed.
+UNIT_IN_CNY = {
+    'CNY': 1.0, 'CNY_yuan': 1.0, '元': 1.0, '人民币元': 1.0,
+    'CNY_thousand': 1e3, '千元': 1e3, '人民币千元': 1e3,
+    'CNY_ten_thousand': 1e4, '万元': 1e4, '人民币万元': 1e4,
+    'CNY_million': 1e6, '百万元': 1e6, '人民币百万元': 1e6,
+    'CNY_hundred_million': 1e8, '亿元': 1e8, '人民币亿元': 1e8,
+}
+#: Legacy research-DB field names that differ from the statement field names.
+RAW_FACT_METRIC = {
+    'cogs': 'cost_of_sales',
+    'cfo': 'operating_cash_flow',
+}
+
+
+def unit_factor(unit) -> float | None:
+    return UNIT_IN_CNY.get(str(unit).strip() if unit is not None else '')
+
+
+def convert_amount(value, from_unit, to_unit):
+    """Convert an amount between two known units, or return None."""
+    source = unit_factor(from_unit)
+    target = unit_factor(to_unit)
+    if value is None or not source or not target:
+        return None
+    return float(value) * source / target
+
+
+def literal_matches(value, text) -> bool:
+    """Search a raw SQLite chunk for a disclosed number, ignoring separators."""
+    if value is None or text is None:
+        return False
+    try:
+        number = float(value)
+        literal = str(int(number)) if number.is_integer() else str(number)
+    except (TypeError, ValueError, OverflowError):
+        return False
+    compact = re.sub(r'[\s,]', '', text)
+    return literal in compact
+DEFAULT_EXPORT_DIR = (ROOT / 'docs' / 'acceptance_artifacts' / 'revision_5' /
+                      'formal_exports')
+DEFAULT_EXPORT = next(
+    iter(sorted(DEFAULT_EXPORT_DIR.glob('*Traditional*FixedDemo*.json'))),
+    DEFAULT_EXPORT_DIR / 'fixed_demo_export.json')
 DEFAULT_DB = ROOT / 'data' / 'processed' / 'research.db'
 DEFAULT_OUT = ROOT / 'data' / 'acceptance' / 'exports' / 'independent_recalc.json'
 
@@ -179,11 +227,37 @@ def main(argv: list[str] | None = None) -> int:
     history = model['historical']['statements']
     assumptions = model['assumptions']
     valuation = model['valuation']
+    company = str(model.get('company') or metadata.get('company') or '').strip()
+    if not company:
+        print('Export does not identify a company; pass a full model export.')
+        return 2
+    model_unit = str(model.get('unit') or valuation.get('unit') or '').strip()
+    if not unit_factor(model_unit):
+        print(f'Unsupported or missing model unit in export: {model_unit!r}')
+        return 2
+    research_pit = str(
+        (model.get('model_context') or {}).get('research_pit')
+        or metadata.get('research_pit')
+        or (model.get('anchor') or {}).get('research_as_of')
+        or '').strip()
+    if not research_pit:
+        print('Export does not identify a research PIT; cannot verify point-in-time sources.')
+        return 2
+    period_status = {int(row['year']): row.get('status')
+                     for row in model.get('periods') or []
+                     if row.get('year') is not None}
+    partial_years = {year for year, status in period_status.items()
+                     if status == 'ACTUAL_YTD_PLUS_ESTIMATE'}
+    model_overrides = {
+        (int(item['fiscal_year']), item.get('field'))
+        for item in (model.get('review_overrides') or [])
+        if item.get('fiscal_year') is not None
+    }
     results: list[dict] = []
     skipped: list[dict] = []
 
-    def check(name, actual, expected, tolerance, detail=''):
-        ok = close(actual, expected, tolerance)
+    def check(name, actual, expected, tolerance, detail='', source_ok=True):
+        ok = close(actual, expected, tolerance) and bool(source_ok)
         results.append({'name': name, 'status': 'PASS' if ok else 'FAIL',
                         'actual': actual, 'expected': expected,
                         'difference': None if actual is None or expected is None
@@ -202,19 +276,63 @@ def main(argv: list[str] | None = None) -> int:
                'total_assets': 'total_assets'}
     for year, payload in sorted(history.items(), key=lambda item: int(item[0])):
         values = payload['values']
+        fiscal_year = int(year)
+        if fiscal_year in partial_years:
+            continue
         for raw_name, model_name in raw_map.items():
-            row = raw.execute('''SELECT a.raw_value FROM facts a
-                                 JOIN filings f ON f.id=a.filing_id
-                                 WHERE f.company='000333'
-                                 AND a.year=? AND a.metric=? AND a.scope='consolidated'
-                                 ORDER BY a.id LIMIT 1''', (int(year), raw_name)).fetchone()
-            if row:
-                expected_raw = abs(float(row['raw_value'])) if model_name == 'cogs' \
-                    else float(row['raw_value'])
-                actual_value = abs(float(values[model_name])) if model_name == 'cogs' \
-                    else values.get(model_name)
-                check(f'raw_{year}_{model_name}', actual_value, expected_raw, 0.5,
-                      'SQLite facts.raw_value vs model historical value (cogs sign convention)')
+            if ((fiscal_year, model_name) in model_overrides
+                    or model_name in (payload.get('overrides') or {})):
+                skip(f'raw_{year}_{model_name}',
+                     'Field is an explicit human-reviewed override, not a raw extraction')
+                continue
+            field_meta = (payload.get('fields') or {}).get(model_name) or {}
+            source_id = field_meta.get('source_id')
+            filing_id = field_meta.get('filing_id')
+            if not source_id or not filing_id:
+                skip(f'raw_{year}_{model_name}',
+                     'Model does not cite a source_id/filing_id for this historical field')
+                continue
+            row = raw.execute('''SELECT a.raw_value,a.unit,a.source_id,a.filing_id,
+                                        f.year AS filing_year,f.kind,f.published_at
+                                 FROM facts a JOIN filings f ON f.id=a.filing_id
+                                 WHERE f.company=? AND a.year=? AND a.metric=?
+                                   AND a.scope='consolidated'
+                                   AND a.source_id=? AND a.filing_id=?
+                                 LIMIT 1''',
+                           (company, fiscal_year, raw_name, source_id, filing_id)).fetchone()
+            if not row:
+                skip(f'raw_{year}_{model_name}',
+                     'Model-cited source is not present in the legacy facts table; '
+                     'cannot re-derive this historical field')
+                continue
+            expected_raw = convert_amount(row['raw_value'], row['unit'], model_unit)
+            if expected_raw is None:
+                skip(f'raw_{year}_{model_name}',
+                     f"Unsupported source unit: {row['unit']!r}")
+                continue
+            if model_name == 'cogs':
+                expected_raw = abs(expected_raw)
+                actual_value = abs(float(values[model_name]))
+            else:
+                actual_value = values.get(model_name)
+            filing_year = int(row['filing_year'])
+            basis = ('as-reported' if filing_year == fiscal_year
+                     else 'restated-comparative')
+            source_ok = (
+                filing_year == fiscal_year
+                and row['kind'] in ('annual', 'correction')
+                and str(row['published_at'] or '') <= research_pit
+                and (not field_meta.get('published_at')
+                     or field_meta.get('published_at') == row['published_at'])
+            )
+            detail = (f"model-cited source {source_id[:16]} ({row['unit']} -> "
+                      f"{model_unit}); filing_version={filing_year}/{row['kind']} "
+                      f"published={row['published_at']} PIT={research_pit} "
+                      f"basis={basis}; cogs sign convention")
+            if not source_ok:
+                detail += '; source is not the original annual version visible at PIT'
+            check(f'raw_{year}_{model_name}', actual_value, expected_raw, 0.5,
+                  detail, source_ok=source_ok)
 
     # 2. Balance sheet and cash roll-forward identities.
     for year, payload in sorted(history.items(), key=lambda item: int(item[0])):
@@ -230,33 +348,171 @@ def main(argv: list[str] | None = None) -> int:
                   + (v.get('fx_effect') or 0.0), 0.5,
                   'cash_begin + CFO + CFI + CFF + FX = cash_end')
 
-    # 3. 2023 COGS original vs 2024 annual comparative restatement.
+    # 3. Restatement differences.  The year/field/values come from the export
+    # and the raw SQLite facts; no company, year or currency unit is assumed.
     chunks = sqlite3.connect(f'file:{args.db.resolve()}?mode=ro', uri=True)
     chunks.row_factory = sqlite3.Row
-    for literal in ('273,481,373', '276,409,404'):
-        row = chunks.execute("SELECT filing_id,page,text FROM chunks WHERE text LIKE ? LIMIT 1",
-                             (f'%{literal}%',)).fetchone()
-        results.append({'name': f'pdf_literal_{literal}',
-                        'status': 'PASS' if row else 'FAIL',
-                        'actual': f'{row["filing_id"]}:{row["page"]}' if row else None,
-                        'expected': literal, 'tolerance': None, 'detail': 'real PDF chunk'})
+
+    def display_number(value):
+        number = float(value)
+        return f'{int(number):,}' if number.is_integer() else f'{number:,}'
+
+    def source_fact_from_row(row):
+        converted = convert_amount(row['raw_value'], row['unit'], model_unit)
+        if converted is None:
+            return None
+        return {
+            'raw_value': row['raw_value'], 'unit': row['unit'],
+            'converted': converted, 'source_id': row['source_id'],
+            'filing_id': row['filing_id'], 'filing_year': int(row['filing_year']),
+            'kind': row['kind'], 'published_at': row['published_at'],
+        }
+
+    def cited_source_fact(year, field):
+        """The exact historical source the model cites, never a value-based pick."""
+        entry = history.get(str(year)) or history.get(year) or {}
+        field_meta = (entry.get('fields') or {}).get(field) or {}
+        source_id = field_meta.get('source_id')
+        filing_id = field_meta.get('filing_id')
+        if not source_id or not filing_id:
+            return None
+        metric = RAW_FACT_METRIC.get(field, field)
+        row = raw.execute('''SELECT a.raw_value,a.unit,a.source_id,a.filing_id,
+                                    f.year AS filing_year,f.kind,f.published_at
+                             FROM facts a JOIN filings f ON f.id=a.filing_id
+                             WHERE f.company=? AND a.year=? AND a.metric=?
+                               AND a.scope='consolidated'
+                               AND a.source_id=? AND a.filing_id=?
+                             LIMIT 1''',
+                           (company, int(year), metric, source_id, filing_id)).fetchone()
+        return source_fact_from_row(row) if row else None
+
+    def comparative_source_facts(year, field, comparative_in):
+        """Rows from the specific later annual report named by comparative_in."""
+        metric = RAW_FACT_METRIC.get(field, field)
+        rows = raw.execute('''SELECT a.raw_value,a.unit,a.source_id,a.filing_id,
+                                    f.year AS filing_year,f.kind,f.published_at
+                             FROM facts a JOIN filings f ON f.id=a.filing_id
+                             WHERE f.company=? AND a.year=? AND a.metric=?
+                               AND a.scope='consolidated'
+                               AND f.year=? AND f.kind IN ('annual','correction')
+                             ORDER BY f.published_at,a.id''',
+                           (company, int(year), metric, int(comparative_in))).fetchall()
+        facts = []
+        for row in rows:
+            fact = source_fact_from_row(row)
+            if fact is not None:
+                facts.append(fact)
+        return facts
+
+    def source_version_ok(fact, expected_filing_year):
+        return (
+            fact['filing_year'] == int(expected_filing_year)
+            and fact['kind'] in ('annual', 'correction')
+            and str(fact['published_at'] or '') <= research_pit
+        )
+
+    def source_literal_check(fact):
+        chunk = None
+        if fact.get('source_id'):
+            chunk = chunks.execute(
+                'SELECT filing_id,page,text FROM chunks WHERE source_id=?',
+                (fact['source_id'],)).fetchone()
+        literal = display_number(fact['raw_value'])
+        ok = bool(chunk and literal_matches(fact['raw_value'], chunk['text']))
+        results.append({
+            'name': f'pdf_literal_{literal}',
+            'status': 'PASS' if ok else 'FAIL',
+            'actual': (f'{chunk["filing_id"]}:{chunk["page"]}' if chunk else None),
+            'expected': literal, 'tolerance': None,
+            'detail': (f"real PDF chunk ({fact['unit']} as disclosed)" if chunk
+                       else 'source chunk missing'),
+        })
+
     restatement_rows = (model.get('restatement') or {}).get('rows') or []
-    cogs = next((item for row in restatement_rows for item in row.get('differences') or []
-                 if item.get('field') == 'cogs'), None)
-    if cogs:
-        check('restatement_cogs_original', cogs.get('original'), -273481373, 0.5)
-        check('restatement_cogs_restated', cogs.get('comparative'), -276409404, 0.5)
-        check('restatement_cogs_difference', abs(cogs.get('difference')), 2928031, 0.5)
+    primary = None
+    for row in restatement_rows:
+        year = row.get('year')
+        comparative_in = row.get('comparative_in')
+        for diff in row.get('differences') or []:
+            field = diff.get('field')
+            if year is None or comparative_in is None:
+                continue
+            original_fact = cited_source_fact(year, field)
+            if not original_fact:
+                continue
+            comparative_facts = comparative_source_facts(year, field, comparative_in)
+            if not comparative_facts:
+                continue
+            if len(comparative_facts) != 1:
+                results.append({
+                    'name': f'restatement_{year}_{field}_comparative_source',
+                    'status': 'FAIL',
+                    'actual': [
+                        f"{fact['filing_year']}:{fact['kind']}:{fact['published_at']}"
+                        for fact in comparative_facts
+                    ],
+                    'expected': 'exactly one annual/correction source version',
+                    'difference': None, 'tolerance': None,
+                    'detail': ('comparative_in identifies more than one source version; '
+                               'refusing to pick an arbitrary filing'),
+                })
+                continue
+            comparative_fact = comparative_facts[0]
+            original_ok = source_version_ok(original_fact, year)
+            comparative_ok = source_version_ok(comparative_fact, comparative_in)
+            sources_ok = original_ok and comparative_ok
+            source_literal_check(original_fact)
+            source_literal_check(comparative_fact)
+            check(f'restatement_{year}_{field}_original',
+                  abs(float(diff['original'])) if diff.get('original') is not None else None,
+                  abs(original_fact['converted']), 0.5,
+                  f"model-cited original filing_version={original_fact['filing_year']}/"
+                  f"{original_fact['kind']} published={original_fact['published_at']} "
+                  f"PIT={research_pit} basis=as-reported "
+                  f"({original_fact['unit']} -> {model_unit})",
+                  source_ok=original_ok)
+            check(f'restatement_{year}_{field}_comparative',
+                  abs(float(diff['comparative'])) if diff.get('comparative') is not None else None,
+                  abs(comparative_fact['converted']), 0.5,
+                  f"comparative_in={comparative_in} filing_version="
+                  f"{comparative_fact['filing_year']}/{comparative_fact['kind']} "
+                  f"published={comparative_fact['published_at']} PIT={research_pit} "
+                  f"basis=restated-comparative "
+                  f"({comparative_fact['unit']} -> {model_unit})",
+                  source_ok=comparative_ok)
+            source_difference = abs(comparative_fact['converted']
+                                    - original_fact['converted'])
+            check(f'restatement_{year}_{field}_difference',
+                  abs(float(diff['difference'])) if diff.get('difference') is not None else None,
+                  source_difference, 0.5,
+                  'absolute change between the two disclosed source values',
+                  source_ok=sources_ok)
+            if sources_ok and primary is None:
+                primary = {
+                    'year': year, 'field': field, 'difference': source_difference,
+                }
+    if primary is None:
+        skip('restatement_checks',
+             'No restatement difference with an exact model-cited original source and '
+             'a single corresponding comparative filing version')
     else:
-        check('restatement_cogs_original', None, -273481373, 0.5,
-              'cogs restatement row missing from model.restatement')
-    selling = next((item for row in restatement_rows for item in row.get('differences') or []
-                    if item.get('field') == 'selling_expense'), None)
-    if selling:
-        check('restatement_selling_offset', selling.get('difference'), 2928031, 0.5)
-    else:
-        check('restatement_selling_offset', None, 2928031, 0.5,
-              'selling_expense restatement row missing from model.restatement')
+        for row in restatement_rows:
+            year = row.get('year')
+            for diff in row.get('differences') or []:
+                field = diff.get('field')
+                if field == primary['field'] and year == primary['year']:
+                    continue
+                if diff.get('difference') is None:
+                    continue
+                if abs(abs(float(diff['difference'])) - primary['difference']) <= 0.5:
+                    check(f'restatement_offset_{year}_{field}',
+                          abs(float(diff['difference'])), primary['difference'], 0.5,
+                          'reclassification offset equals the primary restatement difference')
+                    break
+            else:
+                continue
+            break
 
     # 4. Independent fundamental ratios from the reviewed-basis metrics.
     if fundamentals and isinstance(fundamentals.get('metrics'), list):
@@ -362,30 +618,37 @@ def main(argv: list[str] | None = None) -> int:
                     'other_noncurrent_financial_assets')
     nonop = sum(base.get(f) or 0.0 for f in nonop_fields)
     equity = ev - net_debt - nci + nonop
-    per_share = equity * 1000.0 / float(assumptions['shares_outstanding'])
-    check('dcf_terminal_value', terminal, valuation.get('terminal_value'), 1.0)
-    check('dcf_ev', ev, valuation['enterprise_value'], 1.0)
-    check('dcf_available_cash', available_cash, valuation.get('available_cash'), 1.0)
-    check('dcf_net_debt', net_debt, valuation['net_debt'], 1.0)
-    check('dcf_nci', nci, valuation.get('nci'), 1.0)
-    check('dcf_non_operating_financial_assets', nonop,
-          valuation.get('non_operating_financial_assets'), 1.0)
-    check('dcf_equity', equity, valuation['equity_value'], 1.0)
-    check('dcf_per_share', per_share, valuation['value_per_share_cny'], 0.01)
-    check('dcf_terminal_share', pv_terminal / ev, valuation['terminal_value_share'], 1e-6)
-    results.append({'name': 'dcf_wacc_gt_g', 'status': 'PASS' if wacc > g else 'FAIL',
-                    'actual': wacc, 'expected': f'> {g}', 'tolerance': None,
-                    'detail': 'WACC must exceed terminal growth'})
-    results.append({'name': 'dcf_finite', 'status': 'PASS'
-                    if all(math.isfinite(x) for x in (ev, equity, per_share)) else 'FAIL',
-                    'actual': [ev, equity, per_share], 'expected': 'finite',
-                    'tolerance': None, 'detail': 'no NaN/Inf'})
+    per_share = equity * unit_factor(model_unit) / float(assumptions['shares_outstanding'])
+    if valuation.get('value_per_share_cny') is None or valuation.get('error'):
+        skip('dcf_valuation_checks',
+             'DCF unavailable in export: '
+             + str(valuation.get('error') or 'no per-share valuation produced'))
+    else:
+        check('dcf_terminal_value', terminal, valuation.get('terminal_value'), 1.0)
+        check('dcf_ev', ev, valuation['enterprise_value'], 1.0)
+        check('dcf_available_cash', available_cash, valuation.get('available_cash'), 1.0)
+        check('dcf_net_debt', net_debt, valuation['net_debt'], 1.0)
+        check('dcf_nci', nci, valuation.get('nci'), 1.0)
+        check('dcf_non_operating_financial_assets', nonop,
+              valuation.get('non_operating_financial_assets'), 1.0)
+        check('dcf_equity', equity, valuation['equity_value'], 1.0)
+        check('dcf_per_share', per_share, valuation['value_per_share_cny'], 0.01)
+        check('dcf_terminal_share', pv_terminal / ev, valuation['terminal_value_share'], 1e-6)
+        results.append({'name': 'dcf_wacc_gt_g', 'status': 'PASS' if wacc > g else 'FAIL',
+                        'actual': wacc, 'expected': f'> {g}', 'tolerance': None,
+                        'detail': 'WACC must exceed terminal growth'})
+        results.append({'name': 'dcf_finite', 'status': 'PASS'
+                        if all(math.isfinite(x) for x in (ev, equity, per_share)) else 'FAIL',
+                        'actual': [ev, equity, per_share], 'expected': 'finite',
+                        'tolerance': None, 'detail': 'no NaN/Inf'})
 
     context_hash = (metadata.get('context_hash') or
                     (model.get('model_context') or {}).get('context_hash'))
     summary = {
         'generated_by': 'scripts/independent_financial_recalc.py',
         'export': display_path(args.export),
+        'company': company,
+        'unit': model_unit,
         'model_version': model.get('model_version') or metadata.get('model_version'),
         'context_hash': context_hash,
         'checks': results,

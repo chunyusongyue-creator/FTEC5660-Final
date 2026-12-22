@@ -14,6 +14,10 @@ DATA_DB = Path(os.getenv('ALPHA_DATA_DB', str(ROOT/'data/processed/research.db')
 RUN_DB = Path(os.getenv('ALPHA_RUN_DB', str(ROOT/'data/processed/agent_runtime.db')))
 
 
+class ApprovalConflict(ValueError):
+    """The claim already has a different, preserved approval decision."""
+
+
 def utcnow():
     return datetime.now(timezone.utc).isoformat(timespec='seconds')
 
@@ -411,6 +415,34 @@ def get_wiki(wiki_id,workspace_id='default',path=None):
         item=dict(row);item['snapshot']=json.loads(item['snapshot']);return item
 
 
+def _idempotent_approval_response(db, *, event_id, wiki, workspace_id, run_id,
+                                  claim_id, source_signature):
+    """Return the already-persisted approval without writing another event."""
+    fact_ids = [row['fact_id'] for row in db.execute(
+        'SELECT fact_id FROM memory_facts WHERE workspace_id=? AND run_id=? AND claim_id=? '
+        'ORDER BY created_at,fact_id', (workspace_id, run_id, claim_id))]
+    return {
+        'event_id': event_id,
+        'approved': True,
+        'memory_method_only': True,
+        'wiki_entry_saved': bool(wiki),
+        'wiki_id': wiki['wiki_id'] if wiki else None,
+        'valid_as_of': wiki['valid_as_of'] if wiki else None,
+        'source_signature': (wiki['source_signature'] if wiki and wiki['source_signature']
+                             else source_signature),
+        'fact_memory_ids': fact_ids,
+        'idempotent': True,
+    }
+
+
+def _active_claim_wiki(db, workspace_id, run_id, claim_id):
+    return db.execute(
+        "SELECT * FROM wiki_entries WHERE workspace_id=? AND source_run=? "
+        "AND source_claim=? AND status='ACTIVE' "
+        "ORDER BY approved_at DESC,rowid DESC LIMIT 1",
+        (workspace_id, run_id, claim_id)).fetchone()
+
+
 def approve(run_id,claim_id,request_id=None,path=None):
     run=load_run(run_id,path);report=get_report(run_id,path=path)
     if not run or not report:raise ValueError('Investigation not found')
@@ -451,14 +483,48 @@ def approve(run_id,claim_id,request_id=None,path=None):
         signature_of_sources=source_fingerprint(run['company'],run['as_of_date'],data_path)
     except Exception:
         signature_of_sources=''
+    memory_existed = False
+    existing_fact_ids: set[str] = set()
     with conn(path) as db:
         db.execute('BEGIN IMMEDIATE')
         existing=db.execute('SELECT * FROM human_reviews WHERE event_id=?',(event_id,)).fetchone()
         if existing:
             if (existing['run_id'],existing['claim_id'],existing['action'])!=(run_id,claim_id,'APPROVE'):
                 raise ValueError('Idempotency key conflict')
-            return {'event_id':event_id,'approved':True,'memory_method_only':True,
-                    'wiki_entry_saved':True}
+            wiki=_active_claim_wiki(db,run['workspace_id'],run_id,claim_id)
+            return _idempotent_approval_response(
+                db,event_id=event_id,wiki=wiki,workspace_id=run['workspace_id'],
+                run_id=run_id,claim_id=claim_id,source_signature=signature_of_sources)
+        active=_active_claim_wiki(db,run['workspace_id'],run_id,claim_id)
+        if active:
+            if (int(active['source_version'])==int(report['version'])
+                    and active['signature']==found['wiki_signature']):
+                prior_event=db.execute(
+                    "SELECT event_id FROM human_reviews WHERE run_id=? AND claim_id=? "
+                    "AND action='APPROVE' ORDER BY created_at DESC,rowid DESC LIMIT 1",
+                    (run_id,claim_id)).fetchone()
+                return _idempotent_approval_response(
+                    db,event_id=(prior_event['event_id'] if prior_event else event_id),
+                    wiki=active,workspace_id=run['workspace_id'],run_id=run_id,
+                    claim_id=claim_id,source_signature=signature_of_sources)
+            raise ApprovalConflict(
+                'Claim already has an active approval for report version '
+                f"{active['source_version']}; refusing a duplicate approval for version "
+                f"{report['version']} without changing the preserved approval history")
+        prior_approval=db.execute(
+            "SELECT event_id FROM human_reviews WHERE run_id=? AND claim_id=? "
+            "AND action='APPROVE' ORDER BY created_at DESC,rowid DESC LIMIT 1",
+            (run_id,claim_id)).fetchone()
+        if prior_approval:
+            raise ApprovalConflict(
+                'Claim already has a preserved approval record; refusing a duplicate '
+                'approval instead of rolling back the earlier decision')
+        memory_existed=db.execute(
+            'SELECT 1 FROM memories WHERE source_run=? AND source_claim=?',
+            (run_id,claim_id)).fetchone() is not None
+        existing_fact_ids={row['fact_id'] for row in db.execute(
+            'SELECT fact_id FROM memory_facts WHERE workspace_id=? AND run_id=? AND claim_id=?',
+            (run['workspace_id'],run_id,claim_id))}
         db.execute('''INSERT INTO human_reviews(event_id,run_id,claim_id,action,reason,
           previous_version,next_version,created_at) VALUES(?,?,?,?,?,?,?,?)''',
           (event_id,run_id,claim_id,'APPROVE','Analyst accepted numeric verification',report['version'],None,accepted_at))
@@ -471,7 +537,7 @@ def approve(run_id,claim_id,request_id=None,path=None):
         # The separately tagged source-checked numeric claim may be reused *only*
         # with an identical data-source fingerprint. It does not imply a verified cause.
         wiki_id=uuid.uuid4().hex
-        db.execute('''INSERT OR IGNORE INTO wiki_entries(wiki_id,workspace_id,kind,anomaly_type,
+        inserted=db.execute('''INSERT OR IGNORE INTO wiki_entries(wiki_id,workspace_id,kind,anomaly_type,
           source_run,source_claim,source_version,signature,snapshot,method,approved_at,valid_as_of,
           company,source_signature,status)
           VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)''',
@@ -479,6 +545,9 @@ def approve(run_id,claim_id,request_id=None,path=None):
            found.get('rule') or 'disclosure_consistency',run_id,claim_id,
            report['version'],found['wiki_signature'],dumps(found),method,accepted_at,
            valid_as_of,run['company'],signature_of_sources,'ACTIVE'))
+        if inserted.rowcount!=1:
+            raise ApprovalConflict(
+                'A Wiki approval for this claim and report version already exists')
     # Promote the approved claim into structured Fact Memory. The human approval
     # that just happened is the authority; each *metric* value keeps its own
     # source, page and publication date so point-in-time reuse stays safe and the
@@ -533,11 +602,15 @@ def approve(run_id,claim_id,request_id=None,path=None):
         with conn(path) as db:
             db.execute('DELETE FROM wiki_entries WHERE wiki_id=?',(wiki_id,))
             db.execute('DELETE FROM human_reviews WHERE event_id=?',(event_id,))
-            db.execute('DELETE FROM memories WHERE source_run=? AND source_claim=?',
-                       (run_id,claim_id))
+            # Never delete a memory row that predated this approval attempt.
+            if not memory_existed:
+                db.execute('DELETE FROM memories WHERE source_run=? AND source_claim=?',
+                           (run_id,claim_id))
         try:
             from . import memory as _memory
             for fid in fact_ids:
+                if fid in existing_fact_ids:
+                    continue
                 _memory.revoke_fact(fid,'promotion rollback',
                                     workspace_id=run['workspace_id'],path=path)
         except Exception:

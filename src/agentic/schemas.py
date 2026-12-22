@@ -71,8 +71,9 @@ GateDecision = Literal['INVESTIGATE', 'REUSE_VERIFIED_RESULT', 'NEED_HUMAN', 'ST
 InformationGainClass = Literal['PRODUCTIVE', 'MARGINAL', 'DIMINISHING', 'NONE']
 
 EvidenceStatus = Literal[
-    'LINKED_LITERAL_MATCH',      # raw value found verbatim in the cited chunk
-    'LINKED_LITERAL_MISMATCH',   # citation exists, number does not re-match
+    'LINKED_LITERAL_MATCH',      # original disclosed value and unit conversion verified
+    'LINKED_LITERAL_MISMATCH',   # citation exists, original number does not re-match
+    'UNVERIFIED',                # unit/conversion missing, unsupported or conflicting
     'UNLINKED',                  # source_id/filing/page cannot be resolved
     'FUTURE_SOURCE',             # published after the point-in-time cutoff
     'NOT_MANUALLY_VERIFIED',

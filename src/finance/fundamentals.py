@@ -902,7 +902,9 @@ def _metrics_for_year(payload, year, ratios, assumptions, context):
     dividend_per_10 = get('dividend_per_10_shares')
     dividend_per_share = (float(dividend_per_10) / 10.0
                           if dividend_per_10 is not None else
-                          _div(cash_dividends * 1000.0, shares_outstanding))
+                          _div(cash_dividends * 1000.0, shares_outstanding)
+                          if cash_dividends is not None and shares_outstanding is not None
+                          else None)
     payout_parent = (cash_dividends / net_profit_parent
                      if cash_dividends is not None and net_profit_parent not in (None, 0)
                      and net_profit_parent > 0 else None)

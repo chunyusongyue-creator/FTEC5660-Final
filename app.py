@@ -2473,6 +2473,8 @@ def deny(run_id:str,claim_id:str,body:ChallengeInput,request:Request):
 def accept(run_id:str,claim_id:str,body:ApprovalInput,request:Request):
     require_run(run_id,request)
     try:return store.approve(run_id,claim_id,body.event_id)
+    except store.ApprovalConflict as e:
+        raise HTTPException(409,{'status':'ALREADY_APPROVED','reason':str(e)})
     except ValueError as e:raise HTTPException(422,str(e))
 @app.get('/api/evidence')
 def evidence(request:Request,source_id:str,company:str,as_of_date:date):

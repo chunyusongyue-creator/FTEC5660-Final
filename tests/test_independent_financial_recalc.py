@@ -6,6 +6,7 @@ any private WorkBuddy export or live provider call.
 """
 from __future__ import annotations
 
+import ast
 import json
 import subprocess
 import sys
@@ -68,3 +69,35 @@ def test_uploaded_composed_year_recalc_passes_without_false_2026_metrics(tmp_pat
     bridge = [item for item in result['checks']
               if item['name'].startswith('composed_bridge_2026_')]
     assert all(item['status'] == 'PASS' for item in bridge)
+
+
+def test_recalc_script_is_company_year_and_unit_neutral():
+    source = SCRIPT.read_text(encoding='utf-8')
+    tree = ast.parse(source)
+    modules = []
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Import):
+            modules.extend(alias.name for alias in node.names)
+        elif isinstance(node, ast.ImportFrom):
+            modules.append(node.module or '')
+    assert not any(name == 'src' or name.startswith('src.')
+                   for name in modules)
+    assert '000333' not in source
+    assert '273,481,373' not in source
+    assert '2928031' not in source
+    assert '* 1000.0' not in source
+
+
+def test_byd_export_recalculates_without_midea_hardcoding(tmp_path):
+    payload = model.run('002594', DB, mode='uploaded', as_of='2026-03-31')
+    analysis = fundamentals.compute(payload)
+    export = tmp_path / 'byd-export.json'
+    export.write_text(json.dumps(
+        {'model': payload, 'fundamental_analysis': analysis},
+        ensure_ascii=False, indent=1), encoding='utf-8')
+    result = _run_recalc(export, tmp_path / 'byd-recalc.json')
+    assert result['failed'] == 0
+    assert result['company'] == '002594'
+    assert result['unit'] == payload['unit']
+    assert any(item['name'] == 'dcf_valuation_checks'
+               for item in result['skipped'])

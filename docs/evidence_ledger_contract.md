@@ -50,5 +50,4 @@ Data Engine
 
 ## Integration Status
 
-Financial tool JSON serialization has been tested.
-Actual UI and verifier integration remain pending.
+Financial tool JSON serialization, verifier literal/unit matching and the local evidence ledger are tested; see `docs/development/TEST_STATUS.md` for the latest targeted runs. Real external-company and real-browser acceptance remain scoped separately.

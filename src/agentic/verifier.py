@@ -37,14 +37,62 @@ def _literal_matches(raw_value, text: str) -> bool:
     except (TypeError, ValueError, OverflowError):
         return False
     compact = text.replace(',', '').replace(' ', '').replace('\n', '').replace('\u3000', '')
-    return literal in compact
+    if literal in compact:
+        return True
+    if float(raw_value) < 0:
+        magnitude = literal.lstrip('-')
+        if f'({magnitude})' in compact or f'（{magnitude}）' in compact:
+            return True
+    return False
+
+
+def _source_match(fact: dict, text: str) -> dict:
+    """Match the original disclosed value and verify its unit conversion.
+
+    Matching the standardised amount alone is not enough: the verifier must
+    find the originally disclosed amount in the PDF and independently confirm
+    the disclosed unit converts to the standardised unit with an explicit
+    factor.  Unsupported/unknown/conflicting units are UNVERIFIED.
+    """
+    unit_check = evidence.verify_unit_conversion(fact)
+    literal = bool(text is not None and
+                   _literal_matches(fact.get('reported_value'), text))
+    if not unit_check['verified']:
+        status = 'UNVERIFIED'
+    elif not literal:
+        status = 'LINKED_LITERAL_MISMATCH'
+    else:
+        status = 'LINKED_LITERAL_MATCH'
+    return {
+        'status': status,
+        'matched': status == 'LINKED_LITERAL_MATCH',
+        'literal_verified': literal,
+        'unit_verified': unit_check['verified'],
+        'unit_reason': unit_check['reason'],
+        'unit_check': unit_check,
+    }
 
 
 def _evidence_entry(fact: dict, chunk: dict | None, matched: bool,
                     filing_sha: str | None = None,
-                    accounting_basis: str = 'as-reported') -> dict:
+                    accounting_basis: str = 'as-reported',
+                    match: dict | None = None) -> dict:
+    match = match or {}
+    unit_check = match.get('unit_check') or {}
     return {
         'machine_raw_value_literal_match': matched,
+        'machine_reported_value_literal_match': bool(
+            match.get('literal_verified',
+                      _literal_matches(fact.get('reported_value'), (chunk or {}).get('text') or ''))),
+        'unit_conversion_verified': bool(unit_check.get('verified', False)),
+        'unit_verification_status': unit_check.get('status', 'UNVERIFIED'),
+        'unit_conversion_reason': unit_check.get('reason') or '',
+        # Original disclosure and standardised view are kept separately.
+        'reported_value': fact.get('reported_value'),
+        'reported_unit': fact.get('reported_unit'),
+        'normalized_value': fact.get('raw_value'),
+        'normalized_unit': fact.get('unit'),
+        'unit_scale_to_cny_thousand': fact.get('unit_scale_to_cny_thousand'),
         'source_id': fact.get('source_id'),
         'filing_id': fact.get('filing_id'),
         'filing_sha256': filing_sha,
@@ -75,9 +123,9 @@ def _register_claim_evidence(*, run_id: str, version: int, workspace_id: str,
     for fact in facts:
         chunk = finance.source_evidence(fact.get('source_id'), company, as_of, data_path) \
             if fact.get('source_id') else None
-        matched = bool(chunk and _literal_matches(fact.get('raw_value'), chunk['text']))
-        status = ('LINKED_LITERAL_MATCH' if matched
-                  else ('UNLINKED' if chunk is None else 'LINKED_LITERAL_MISMATCH'))
+        match = _source_match(fact, chunk['text']) if chunk else {
+            'status': 'UNLINKED', 'matched': False}
+        status = match['status']
         filing = _filing(fact.get('filing_id'), data_path)
         evidence.register_fact_evidence(
             run_id=run_id, version=version, workspace_id=workspace_id,
@@ -134,13 +182,17 @@ def _rule_alert(candidate: dict, company: str, year: int, as_of: str, path) -> d
         if not chunk:
             missing.append('Unresolvable or future source ' + str(fact['source_id']))
             continue
-        matched = _literal_matches(fact['raw_value'], chunk['text'])
-        if not matched:
-            missing.append('Extracted literal not found in linked source chunk: '
+        match = _source_match(fact, chunk['text'])
+        if not match['unit_verified']:
+            missing.append('Unit conversion not verified for source '
+                           + str(fact['source_id']) + ': ' + match['unit_reason'])
+        elif not match['literal_verified']:
+            missing.append('Original disclosed literal not found in linked source chunk: '
                            + str(fact['source_id']))
         sources.append(_evidence_entry(
-            fact, chunk, matched,
-            filing_sha=(_filing(fact.get('filing_id'), path) or {}).get('sha256')))
+            fact, chunk, match['matched'],
+            filing_sha=(_filing(fact.get('filing_id'), path) or {}).get('sha256'),
+            match=match))
     if missing and numeric == 'SUPPORTED':
         numeric = 'INSUFFICIENT'
     return {
@@ -173,6 +225,7 @@ def _version_difference(candidate: dict, company: str, year: int, as_of: str,
         company, metric, financial_year, as_of, path)
     comparison = finance.compare_versions(company, metric, financial_year, as_of, path)
     sources, missing, facts = [], [], []
+    sources_verified = True
     # A later filing only carries a restated comparative when the restatement engine
     # actually matched an authoritative disclosure for this difference.
     restatement_confirmed = investigation.get('status') == 'EXPLAINED_DIFFERENCE'
@@ -182,11 +235,17 @@ def _version_difference(candidate: dict, company: str, year: int, as_of: str,
         sha = (_filing(fact['filing_id'], path) or {}).get('sha256')
         if not chunk:
             missing.append('Unresolvable or future original page')
+            sources_verified = False
             continue
-        matched = _literal_matches(fact['raw_value'], chunk['text'])
-        if not matched:
-            missing.append('Extracted literal not found in linked source chunk: '
+        match = _source_match(fact, chunk['text'])
+        if not match['unit_verified']:
+            missing.append('Unit conversion not verified for source '
+                           + str(fact['source_id']) + ': ' + match['unit_reason'])
+            sources_verified = False
+        elif not match['literal_verified']:
+            missing.append('Original disclosed literal not found in linked source chunk: '
                            + str(fact['source_id']))
+            sources_verified = False
         # The earliest published version is the original disclosure; a later one is
         # a restated comparative only when the disclosure says so.
         published = [f.get('published_at') or '' for f in comparison['versions']
@@ -194,8 +253,8 @@ def _version_difference(candidate: dict, company: str, year: int, as_of: str,
         is_later = bool(published) and fact.get('published_at') == max(published)
         basis = ('restated-comparative'
                  if (is_later and restatement_confirmed) else 'as-reported')
-        sources.append(_evidence_entry(fact, chunk, matched, filing_sha=sha,
-                                       accounting_basis=basis))
+        sources.append(_evidence_entry(fact, chunk, match['matched'], filing_sha=sha,
+                                       accounting_basis=basis, match=match))
 
     differences = investigation.get('differences') or []
     explanation = next((d for d in differences if d.get('explanation')), None)
@@ -205,8 +264,19 @@ def _version_difference(candidate: dict, company: str, year: int, as_of: str,
         unit = later.get('unit') or 'CNY_thousand'
         factor = reconciliation.UNIT_DIVISOR.get(unit, 0.0)
         adjustment_units = note.get('adjustment_in_disclosure_unit') or 0.0
+        scale_to_thousand = evidence.unit_conversion_factor(unit, 'CNY_thousand')
         sources.append({
-            'machine_raw_value_literal_match': True,
+            'machine_raw_value_literal_match': bool(note.get('matched_literal')),
+            'machine_reported_value_literal_match': bool(note.get('matched_literal')),
+            'unit_conversion_verified': bool(scale_to_thousand),
+            'unit_verification_status': ('VERIFIED' if scale_to_thousand else 'UNVERIFIED'),
+            'unit_conversion_reason': ('' if scale_to_thousand
+                                       else f'Unsupported later-filing unit: {unit}'),
+            'reported_value': adjustment_units,
+            'reported_unit': unit,
+            'normalized_value': adjustment_units,
+            'normalized_unit': unit,
+            'unit_scale_to_cny_thousand': scale_to_thousand,
             'source_id': note['source_id'],
             'filing_id': note['filing_id'],
             'filing_sha256': (_filing(note['filing_id'], path) or {}).get('sha256'),
@@ -247,8 +317,9 @@ def _version_difference(candidate: dict, company: str, year: int, as_of: str,
                    'scope; original disclosures remain the authority.']
 
     return {
-        'numeric_status': ('SUPPORTED' if abs(candidate.get('difference') or 0) > 0
-                           or differences else 'INSUFFICIENT'),
+        'numeric_status': ('SUPPORTED' if sources_verified and
+                           (abs(candidate.get('difference') or 0) > 0 or differences)
+                           else 'INSUFFICIENT'),
         'causal_status': causal,
         'explanation_status': explanation_status,
         'calculation': {
